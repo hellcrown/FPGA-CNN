@@ -1,0 +1,156 @@
+
+
+================================================================
+== Vitis HLS Report for 'split_stream_6_Pipeline_VITIS_LOOP_1028_1'
+================================================================
+* Date:           Tue Feb 24 11:27:16 2026
+
+* Version:        2024.2 (Build 5238294 on Nov  8 2024)
+* Project:        zero_dce_prj
+* Solution:       solution1 (Vivado IP Flow Target)
+* Product family: zynq
+* Target device:  xc7z020-clg400-1
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+----------+----------+------------+
+    |  Clock |  Target  | Estimated| Uncertainty|
+    +--------+----------+----------+------------+
+    |ap_clk  |  10.00 ns|  7.268 ns|     2.70 ns|
+    +--------+----------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-----+-----+------------------------------------------------+
+    |  Latency (cycles) |  Latency (absolute) |  Interval |                    Pipeline                    |
+    |   min   |   max   |    min   |    max   | min | max |                      Type                      |
+    +---------+---------+----------+----------+-----+-----+------------------------------------------------+
+    |        ?|        ?|         ?|         ?|    0|    0|  loop auto-rewind stp (delay=0 clock cycles(s))|
+    +---------+---------+----------+----------+-----+-----+------------------------------------------------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        +---------------------+---------+---------+----------+-----------+-----------+------+----------+
+        |                     |  Latency (cycles) | Iteration|  Initiation Interval  | Trip |          |
+        |      Loop Name      |   min   |   max   |  Latency |  achieved |   target  | Count| Pipelined|
+        +---------------------+---------+---------+----------+-----------+-----------+------+----------+
+        |- VITIS_LOOP_1028_1  |        ?|        ?|         2|          1|          1|     ?|       yes|
+        +---------------------+---------+---------+----------+-----------+-----------+------+----------+
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+-----+--------+-------+-----+
+|       Name      | BRAM_18K| DSP |   FF   |  LUT  | URAM|
++-----------------+---------+-----+--------+-------+-----+
+|DSP              |        -|    -|       -|      -|    -|
+|Expression       |        -|    -|       0|     83|    -|
+|FIFO             |        -|    -|       -|      -|    -|
+|Instance         |        -|    -|       -|      -|    -|
+|Memory           |        -|    -|       -|      -|    -|
+|Multiplexer      |        -|    -|       0|     63|    -|
+|Register         |        -|    -|      34|      -|    -|
++-----------------+---------+-----+--------+-------+-----+
+|Total            |        0|    0|      34|    146|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Available        |      280|  220|  106400|  53200|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Utilization (%)  |        0|    0|      ~0|     ~0|    0|
++-----------------+---------+-----+--------+-------+-----+
+
++ Detail: 
+    * Instance: 
+    N/A
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +---------------------------------------+----------+----+---+----+------------+------------+
+    |             Variable Name             | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +---------------------------------------+----------+----+---+----+------------+------------+
+    |add_ln1028_fu_96_p2                    |         +|   0|  0|  38|          31|           1|
+    |ap_block_pp0_stage0_01001_grp1         |       and|   0|  0|   2|           1|           1|
+    |icmp_ln1028_fu_90_p2                   |      icmp|   0|  0|  39|          32|          32|
+    |ap_block_state2_pp0_stage0_iter1_grp1  |        or|   0|  0|   2|           1|           1|
+    |ap_enable_pp0                          |       xor|   0|  0|   2|           1|           2|
+    +---------------------------------------+----------+----+---+----+------------+------------+
+    |Total                                  |          |   0|  0|  83|          66|          37|
+    +---------------------------------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +-------------------------+----+-----------+-----+-----------+
+    |           Name          | LUT| Input Size| Bits| Total Bits|
+    +-------------------------+----+-----------+-----+-----------+
+    |ap_done_int              |   9|          2|    1|          2|
+    |ap_enable_reg_pp0_iter1  |   9|          2|    1|          2|
+    |ap_sig_allocacmp_i_load  |   9|          2|   31|         62|
+    |i_fu_46                  |   9|          2|   31|         62|
+    |s_x2_blk_n               |   9|          2|    1|          2|
+    |s_x2_main_blk_n          |   9|          2|    1|          2|
+    |s_x2_skip_blk_n          |   9|          2|    1|          2|
+    +-------------------------+----+-----------+-----+-----------+
+    |Total                    |  63|         14|   67|        134|
+    +-------------------------+----+-----------+-----+-----------+
+
+    * Register: 
+    +-------------------------+----+----+-----+-----------+
+    |           Name          | FF | LUT| Bits| Const Bits|
+    +-------------------------+----+----+-----+-----------+
+    |ap_CS_fsm                |   1|   0|    1|          0|
+    |ap_done_reg              |   1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter1  |   1|   0|    1|          0|
+    |i_fu_46                  |  31|   0|   31|          0|
+    +-------------------------+----+----+-----+-----------+
+    |Total                    |  34|   0|   34|          0|
+    +-------------------------+----+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++--------------------------+-----+-----+------------+-------------------------------------------+--------------+
+|         RTL Ports        | Dir | Bits|  Protocol  |               Source Object               |    C Type    |
++--------------------------+-----+-----+------------+-------------------------------------------+--------------+
+|ap_clk                    |   in|    1|  ap_ctrl_hs|  split_stream.6_Pipeline_VITIS_LOOP_1028_1|  return value|
+|ap_rst                    |   in|    1|  ap_ctrl_hs|  split_stream.6_Pipeline_VITIS_LOOP_1028_1|  return value|
+|ap_start                  |   in|    1|  ap_ctrl_hs|  split_stream.6_Pipeline_VITIS_LOOP_1028_1|  return value|
+|ap_done                   |  out|    1|  ap_ctrl_hs|  split_stream.6_Pipeline_VITIS_LOOP_1028_1|  return value|
+|ap_idle                   |  out|    1|  ap_ctrl_hs|  split_stream.6_Pipeline_VITIS_LOOP_1028_1|  return value|
+|ap_ready                  |  out|    1|  ap_ctrl_hs|  split_stream.6_Pipeline_VITIS_LOOP_1028_1|  return value|
+|s_x2_dout                 |   in|  256|     ap_fifo|                                       s_x2|       pointer|
+|s_x2_empty_n              |   in|    1|     ap_fifo|                                       s_x2|       pointer|
+|s_x2_read                 |  out|    1|     ap_fifo|                                       s_x2|       pointer|
+|s_x2_num_data_valid       |   in|    3|     ap_fifo|                                       s_x2|       pointer|
+|s_x2_fifo_cap             |   in|    3|     ap_fifo|                                       s_x2|       pointer|
+|s_x2_main_din             |  out|  256|     ap_fifo|                                  s_x2_main|       pointer|
+|s_x2_main_full_n          |   in|    1|     ap_fifo|                                  s_x2_main|       pointer|
+|s_x2_main_write           |  out|    1|     ap_fifo|                                  s_x2_main|       pointer|
+|s_x2_main_num_data_valid  |   in|   32|     ap_fifo|                                  s_x2_main|       pointer|
+|s_x2_main_fifo_cap        |   in|   32|     ap_fifo|                                  s_x2_main|       pointer|
+|s_x2_skip_din             |  out|  256|     ap_fifo|                                  s_x2_skip|       pointer|
+|s_x2_skip_full_n          |   in|    1|     ap_fifo|                                  s_x2_skip|       pointer|
+|s_x2_skip_write           |  out|    1|     ap_fifo|                                  s_x2_skip|       pointer|
+|s_x2_skip_num_data_valid  |   in|   32|     ap_fifo|                                  s_x2_skip|       pointer|
+|s_x2_skip_fifo_cap        |   in|   32|     ap_fifo|                                  s_x2_skip|       pointer|
+|npix                      |   in|   32|     ap_none|                                       npix|        scalar|
++--------------------------+-----+-----+------------+-------------------------------------------+--------------+
+

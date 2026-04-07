@@ -1,0 +1,201 @@
+
+
+================================================================
+== Vitis HLS Report for 'fused_conv_block_10'
+================================================================
+* Date:           Wed Feb 25 11:11:36 2026
+
+* Version:        2024.2 (Build 5238294 on Nov  8 2024)
+* Project:        zero_dce_prj
+* Solution:       solution1 (Vivado IP Flow Target)
+* Product family: zynq
+* Target device:  xc7z020-clg400-1
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+----------+----------+------------+
+    |  Clock |  Target  | Estimated| Uncertainty|
+    +--------+----------+----------+------------+
+    |ap_clk  |  10.00 ns|  7.268 ns|     2.70 ns|
+    +--------+----------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-----+-----+----------+
+    |  Latency (cycles) |  Latency (absolute) |  Interval | Pipeline |
+    |   min   |   max   |    min   |    max   | min | max |   Type   |
+    +---------+---------+----------+----------+-----+-----+----------+
+    |        ?|        ?|         ?|         ?|    ?|    ?|  dataflow|
+    +---------+---------+----------+----------+-----+-----+----------+
+
+    + Detail: 
+        * Instance: 
+        +----------------------------------------+-------------------------------------+---------+---------+-----------+-----------+-----+-----+------------------------------------------------+
+        |                                        |                                     |  Latency (cycles) |   Latency (absolute)  |  Interval |                    Pipeline                    |
+        |                Instance                |                Module               |   min   |   max   |    min    |    max    | min | max |                      Type                      |
+        +----------------------------------------+-------------------------------------+---------+---------+-----------+-----------+-----+-----+------------------------------------------------+
+        |entry_proc26_U0                         |entry_proc26                         |        0|        0|       0 ns|       0 ns|    0|    0|                                              no|
+        |depthwise_3x3_stream_11_U0              |depthwise_3x3_stream_11              |        ?|        ?|          ?|          ?|    ?|    ?|                                              no|
+        |fused_conv_block_Block_entry_proc_3_U0  |fused_conv_block_Block_entry_proc_3  |        2|        2|  20.000 ns|  20.000 ns|    2|    2|                                              no|
+        |pointwise_1x1_stream_12_U0              |pointwise_1x1_stream_12              |        ?|        ?|          ?|          ?|    ?|    ?|                                              no|
+        |activation_and_pack_U0                  |activation_and_pack                  |        ?|        ?|          ?|          ?|    0|    0|  loop auto-rewind stp (delay=0 clock cycles(s))|
+        +----------------------------------------+-------------------------------------+---------+---------+-----------+-----------+-----+-----+------------------------------------------------+
+
+        * Loop: 
+        N/A
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+-----+--------+-------+-----+
+|       Name      | BRAM_18K| DSP |   FF   |  LUT  | URAM|
++-----------------+---------+-----+--------+-------+-----+
+|DSP              |        -|    -|       -|      -|    -|
+|Expression       |        -|    -|       0|     26|    -|
+|FIFO             |        -|    -|     891|    612|    -|
+|Instance         |        1|    9|    3102|   3612|    0|
+|Memory           |        -|    -|       -|      -|    -|
+|Multiplexer      |        -|    -|       0|     36|    -|
+|Register         |        -|    -|       4|      -|    -|
++-----------------+---------+-----+--------+-------+-----+
+|Total            |        1|    9|    3997|   4286|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Available        |      280|  220|  106400|  53200|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Utilization (%)  |       ~0|    4|       3|      8|    0|
++-----------------+---------+-----+--------+-------+-----+
+
++ Detail: 
+    * Instance: 
+    +----------------------------------------+-------------------------------------+---------+----+------+------+-----+
+    |                Instance                |                Module               | BRAM_18K| DSP|  FF  |  LUT | URAM|
+    +----------------------------------------+-------------------------------------+---------+----+------+------+-----+
+    |activation_and_pack_U0                  |activation_and_pack                  |        0|   0|   307|   748|    0|
+    |depthwise_3x3_stream_11_U0              |depthwise_3x3_stream_11              |        0|   2|  1368|  1589|    0|
+    |entry_proc26_U0                         |entry_proc26                         |        0|   0|   126|    65|    0|
+    |fused_conv_block_Block_entry_proc_3_U0  |fused_conv_block_Block_entry_proc_3  |        0|   3|   239|    88|    0|
+    |pointwise_1x1_stream_12_U0              |pointwise_1x1_stream_12              |        1|   4|  1062|  1122|    0|
+    +----------------------------------------+-------------------------------------+---------+----+------+------+-----+
+    |Total                                   |                                     |        1|   9|  3102|  3612|    0|
+    +----------------------------------------+-------------------------------------+---------+----+------+------+-----+
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    +---------------------+---------+----+----+-----+------+-----+---------+
+    |         Name        | BRAM_18K| FF | LUT| URAM| Depth| Bits| Size:D*B|
+    +---------------------+---------+----+----+-----+------+-----+---------+
+    |height_c_U           |        0|  99|   0|    -|     2|   31|       62|
+    |mul_loc_i_channel_U  |        0|  99|   0|    -|     3|   32|       96|
+    |temp_s1_i_U          |        0|  99|   0|    -|    16|  256|     4096|
+    |temp_s2_i_U          |        0|  99|   0|    -|    16|  256|     4096|
+    |tmp_1_U              |        0|  99|   0|    -|     2|   31|       62|
+    |tmp_2_U              |        0|  99|   0|    -|     2|   31|       62|
+    |tmp_3_U              |        0|  99|   0|    -|     2|   31|       62|
+    |tmp_4_U              |        0|  99|   0|    -|     2|   31|       62|
+    |width_c_U            |        0|  99|   0|    -|     2|   31|       62|
+    +---------------------+---------+----+----+-----+------+-----+---------+
+    |Total                |        0| 891|   0|    0|    47|  730|     8660|
+    +---------------------+---------+----+----+-----+------+-----+---------+
+
+    * Expression: 
+    +---------------------------------------------+----------+----+---+----+------------+------------+
+    |                Variable Name                | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +---------------------------------------------+----------+----+---+----+------------+------------+
+    |ap_channel_done_tmp_3                        |       and|   0|  0|   2|           1|           1|
+    |ap_channel_done_tmp_4                        |       and|   0|  0|   2|           1|           1|
+    |ap_idle                                      |       and|   0|  0|   2|           1|           1|
+    |ap_sync_continue                             |       and|   0|  0|   2|           1|           1|
+    |ap_sync_done                                 |       and|   0|  0|   2|           1|           1|
+    |ap_sync_ready                                |       and|   0|  0|   2|           1|           1|
+    |depthwise_3x3_stream_11_U0_ap_start          |       and|   0|  0|   2|           1|           1|
+    |entry_proc26_U0_ap_continue                  |       and|   0|  0|   2|           1|           1|
+    |entry_proc26_U0_ap_start                     |       and|   0|  0|   2|           1|           1|
+    |ap_sync_channel_write_tmp_3                  |        or|   0|  0|   2|           1|           1|
+    |ap_sync_channel_write_tmp_4                  |        or|   0|  0|   2|           1|           1|
+    |ap_sync_depthwise_3x3_stream_11_U0_ap_ready  |        or|   0|  0|   2|           1|           1|
+    |ap_sync_entry_proc26_U0_ap_ready             |        or|   0|  0|   2|           1|           1|
+    +---------------------------------------------+----------+----+---+----+------------+------------+
+    |Total                                        |          |   0|  0|  26|          13|          13|
+    +---------------------------------------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +-------------------------------------------------+----+-----------+-----+-----------+
+    |                       Name                      | LUT| Input Size| Bits| Total Bits|
+    +-------------------------------------------------+----+-----------+-----+-----------+
+    |ap_sync_reg_channel_write_tmp_3                  |   9|          2|    1|          2|
+    |ap_sync_reg_channel_write_tmp_4                  |   9|          2|    1|          2|
+    |ap_sync_reg_depthwise_3x3_stream_11_U0_ap_ready  |   9|          2|    1|          2|
+    |ap_sync_reg_entry_proc26_U0_ap_ready             |   9|          2|    1|          2|
+    +-------------------------------------------------+----+-----------+-----+-----------+
+    |Total                                            |  36|          8|    4|          8|
+    +-------------------------------------------------+----+-----------+-----+-----------+
+
+    * Register: 
+    +-------------------------------------------------+---+----+-----+-----------+
+    |                       Name                      | FF| LUT| Bits| Const Bits|
+    +-------------------------------------------------+---+----+-----+-----------+
+    |ap_sync_reg_channel_write_tmp_3                  |  1|   0|    1|          0|
+    |ap_sync_reg_channel_write_tmp_4                  |  1|   0|    1|          0|
+    |ap_sync_reg_depthwise_3x3_stream_11_U0_ap_ready  |  1|   0|    1|          0|
+    |ap_sync_reg_entry_proc26_U0_ap_ready             |  1|   0|    1|          0|
+    +-------------------------------------------------+---+----+-----+-----------+
+    |Total                                            |  4|   0|    4|          0|
+    +-------------------------------------------------+---+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++-----------------------+-----+-----+------------+---------------------+--------------+
+|       RTL Ports       | Dir | Bits|  Protocol  |    Source Object    |    C Type    |
++-----------------------+-----+-----+------------+---------------------+--------------+
+|s_in_dout              |   in|  256|     ap_fifo|                 s_in|       pointer|
+|s_in_empty_n           |   in|    1|     ap_fifo|                 s_in|       pointer|
+|s_in_read              |  out|    1|     ap_fifo|                 s_in|       pointer|
+|s_comp_din             |  out|  256|     ap_fifo|               s_comp|       pointer|
+|s_comp_full_n          |   in|    1|     ap_fifo|               s_comp|       pointer|
+|s_comp_write           |  out|    1|     ap_fifo|               s_comp|       pointer|
+|height_dout            |   in|   31|     ap_fifo|               height|       pointer|
+|height_empty_n         |   in|    1|     ap_fifo|               height|       pointer|
+|height_read            |  out|    1|     ap_fifo|               height|       pointer|
+|width_dout             |   in|   31|     ap_fifo|                width|       pointer|
+|width_empty_n          |   in|    1|     ap_fifo|                width|       pointer|
+|width_read             |  out|    1|     ap_fifo|                width|       pointer|
+|line_buf_address0      |  out|   14|   ap_memory|             line_buf|         array|
+|line_buf_ce0           |  out|    1|   ap_memory|             line_buf|         array|
+|line_buf_d0            |  out|   16|   ap_memory|             line_buf|         array|
+|line_buf_q0            |   in|   16|   ap_memory|             line_buf|         array|
+|line_buf_we0           |  out|    1|   ap_memory|             line_buf|         array|
+|line_buf_address1      |  out|   14|   ap_memory|             line_buf|         array|
+|line_buf_ce1           |  out|    1|   ap_memory|             line_buf|         array|
+|line_buf_d1            |  out|   16|   ap_memory|             line_buf|         array|
+|line_buf_q1            |   in|   16|   ap_memory|             line_buf|         array|
+|line_buf_we1           |  out|    1|   ap_memory|             line_buf|         array|
+|ap_clk                 |   in|    1|  ap_ctrl_hs|  fused_conv_block.10|  return value|
+|ap_rst                 |   in|    1|  ap_ctrl_hs|  fused_conv_block.10|  return value|
+|ap_start               |   in|    1|  ap_ctrl_hs|  fused_conv_block.10|  return value|
+|ap_done                |  out|    1|  ap_ctrl_hs|  fused_conv_block.10|  return value|
+|s_comp_dout            |   in|  256|  ap_ctrl_hs|  fused_conv_block.10|  return value|
+|s_comp_empty_n         |   in|    1|  ap_ctrl_hs|  fused_conv_block.10|  return value|
+|s_comp_read            |  out|    1|  ap_ctrl_hs|  fused_conv_block.10|  return value|
+|s_comp_num_data_valid  |   in|   32|  ap_ctrl_hs|  fused_conv_block.10|  return value|
+|s_comp_fifo_cap        |   in|   32|  ap_ctrl_hs|  fused_conv_block.10|  return value|
+|ap_ready               |  out|    1|  ap_ctrl_hs|  fused_conv_block.10|  return value|
+|ap_idle                |  out|    1|  ap_ctrl_hs|  fused_conv_block.10|  return value|
+|ap_continue            |   in|    1|  ap_ctrl_hs|  fused_conv_block.10|  return value|
++-----------------------+-----+-----+------------+---------------------+--------------+
+

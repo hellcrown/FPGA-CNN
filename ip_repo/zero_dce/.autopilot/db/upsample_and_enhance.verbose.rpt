@@ -1,0 +1,1180 @@
+
+
+================================================================
+== Vitis HLS Report for 'upsample_and_enhance'
+================================================================
+* Date:           Wed Feb 25 14:51:41 2026
+
+* Version:        2024.2 (Build 5238294 on Nov  8 2024)
+* Project:        zero_dce_prj
+* Solution:       solution1 (Vivado IP Flow Target)
+* Product family: zynq
+* Target device:  xc7z020-clg400-1
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+----------+----------+------------+
+    |  Clock |  Target  | Estimated| Uncertainty|
+    +--------+----------+----------+------------+
+    |ap_clk  |  10.00 ns|  7.936 ns|     2.70 ns|
+    +--------+----------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-----+-----+---------+
+    |  Latency (cycles) |  Latency (absolute) |  Interval | Pipeline|
+    |   min   |   max   |    min   |    max   | min | max |   Type  |
+    +---------+---------+----------+----------+-----+-----+---------+
+    |      318|        ?|  3.180 us|         ?|  318|    ?|       no|
+    +---------+---------+----------+----------+-----+-----+---------+
+
+    + Detail: 
+        * Instance: 
+        +-----------------------------+------------------+---------+----------+----------+-----------+-----+----------+---------+
+        |                             |                  |  Latency (cycles)  |  Latency (absolute)  |    Interval    | Pipeline|
+        |           Instance          |      Module      |   min   |    max   |    min   |    max    | min |    max   |   Type  |
+        +-----------------------------+------------------+---------+----------+----------+-----------+-----+----------+---------+
+        |grp_upsample_curves_fu_114   |upsample_curves   |       86|         ?|  0.860 us|          ?|   86|         ?|       no|
+        |grp_input_to_img_buf_fu_132  |input_to_img_buf  |       26|   1152023|  0.260 us|  11.520 ms|   26|   1152023|       no|
+        |grp_enhance_image_fu_146     |enhance_image     |      176|  65664005|  1.760 us|  0.657 sec|  176|  65664005|       no|
+        |grp_output_from_buf_fu_156   |output_from_buf   |       23|   1152020|  0.230 us|  11.520 ms|   23|   1152020|       no|
+        +-----------------------------+------------------+---------+----------+----------+-----------+-----+----------+---------+
+
+        * Loop: 
+        N/A
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+-----+--------+-------+-----+
+|       Name      | BRAM_18K| DSP |   FF   |  LUT  | URAM|
++-----------------+---------+-----+--------+-------+-----+
+|DSP              |        -|    -|       -|      -|    -|
+|Expression       |        -|    -|       -|      -|    -|
+|FIFO             |        -|    -|       -|      -|    -|
+|Instance         |        3|   33|   13070|  19953|    -|
+|Memory           |        -|    -|       -|      -|    -|
+|Multiplexer      |        -|    -|       0|    733|    -|
+|Register         |        -|    -|      12|      -|    -|
++-----------------+---------+-----+--------+-------+-----+
+|Total            |        3|   33|   13082|  20686|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Available        |      280|  220|  106400|  53200|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Utilization (%)  |        1|   15|      12|     38|    0|
++-----------------+---------+-----+--------+-------+-----+
+
++ Detail: 
+    * Instance: 
+    +-----------------------------+------------------+---------+----+------+-------+-----+
+    |           Instance          |      Module      | BRAM_18K| DSP|  FF  |  LUT  | URAM|
+    +-----------------------------+------------------+---------+----+------+-------+-----+
+    |grp_enhance_image_fu_146     |enhance_image     |        0|  26|  5673|  10490|    0|
+    |grp_input_to_img_buf_fu_132  |input_to_img_buf  |        0|   4|  1062|   2302|    0|
+    |grp_output_from_buf_fu_156   |output_from_buf   |        0|   0|  1767|   2982|    0|
+    |grp_upsample_curves_fu_114   |upsample_curves   |        3|   3|  4568|   4179|    0|
+    +-----------------------------+------------------+---------+----+------+-------+-----+
+    |Total                        |                  |        3|  33| 13070|  19953|    0|
+    +-----------------------------+------------------+---------+----+------+-------+-----+
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    N/A
+
+    * Multiplexer: 
+    +------------------------+----+-----------+-----+-----------+
+    |          Name          | LUT| Input Size| Bits| Total Bits|
+    +------------------------+----+-----------+-----+-----------+
+    |ap_NS_fsm               |  48|          9|    1|          9|
+    |m_axi_gmem0_0_ARVALID   |   9|          2|    1|          2|
+    |m_axi_gmem0_0_AWVALID   |   9|          2|    1|          2|
+    |m_axi_gmem0_0_BREADY    |   9|          2|    1|          2|
+    |m_axi_gmem0_0_RREADY    |   9|          2|    1|          2|
+    |m_axi_gmem0_0_WVALID    |   9|          2|    1|          2|
+    |m_axi_gmem2_0_ARADDR    |  20|          4|   64|        256|
+    |m_axi_gmem2_0_ARBURST   |  20|          4|    2|          8|
+    |m_axi_gmem2_0_ARCACHE   |  20|          4|    4|         16|
+    |m_axi_gmem2_0_ARID      |  20|          4|    1|          4|
+    |m_axi_gmem2_0_ARLEN     |  20|          4|   32|        128|
+    |m_axi_gmem2_0_ARLOCK    |  20|          4|    2|          8|
+    |m_axi_gmem2_0_ARPROT    |  20|          4|    3|         12|
+    |m_axi_gmem2_0_ARQOS     |  20|          4|    4|         16|
+    |m_axi_gmem2_0_ARREGION  |  20|          4|    4|         16|
+    |m_axi_gmem2_0_ARSIZE    |  20|          4|    3|         12|
+    |m_axi_gmem2_0_ARUSER    |  20|          4|    1|          4|
+    |m_axi_gmem2_0_ARVALID   |  20|          4|    1|          4|
+    |m_axi_gmem2_0_AWADDR    |  20|          4|   64|        256|
+    |m_axi_gmem2_0_AWBURST   |  20|          4|    2|          8|
+    |m_axi_gmem2_0_AWCACHE   |  20|          4|    4|         16|
+    |m_axi_gmem2_0_AWID      |  20|          4|    1|          4|
+    |m_axi_gmem2_0_AWLEN     |  20|          4|   32|        128|
+    |m_axi_gmem2_0_AWLOCK    |  20|          4|    2|          8|
+    |m_axi_gmem2_0_AWPROT    |  20|          4|    3|         12|
+    |m_axi_gmem2_0_AWQOS     |  20|          4|    4|         16|
+    |m_axi_gmem2_0_AWREGION  |  20|          4|    4|         16|
+    |m_axi_gmem2_0_AWSIZE    |  20|          4|    3|         12|
+    |m_axi_gmem2_0_AWUSER    |  20|          4|    1|          4|
+    |m_axi_gmem2_0_AWVALID   |  20|          4|    1|          4|
+    |m_axi_gmem2_0_BREADY    |  20|          4|    1|          4|
+    |m_axi_gmem2_0_RREADY    |  20|          4|    1|          4|
+    |m_axi_gmem2_0_WDATA     |  20|          4|  128|        512|
+    |m_axi_gmem2_0_WID       |  20|          4|    1|          4|
+    |m_axi_gmem2_0_WLAST     |  20|          4|    1|          4|
+    |m_axi_gmem2_0_WSTRB     |  20|          4|   16|         64|
+    |m_axi_gmem2_0_WUSER     |  20|          4|    1|          4|
+    |m_axi_gmem2_0_WVALID    |  20|          4|    1|          4|
+    +------------------------+----+-----------+-----+-----------+
+    |Total                   | 733|        147|  398|       1587|
+    +------------------------+----+-----------+-----+-----------+
+
+    * Register: 
+    +------------------------------------------+---+----+-----+-----------+
+    |                   Name                   | FF| LUT| Bits| Const Bits|
+    +------------------------------------------+---+----+-----+-----------+
+    |ap_CS_fsm                                 |  8|   0|    8|          0|
+    |grp_enhance_image_fu_146_ap_start_reg     |  1|   0|    1|          0|
+    |grp_input_to_img_buf_fu_132_ap_start_reg  |  1|   0|    1|          0|
+    |grp_output_from_buf_fu_156_ap_start_reg   |  1|   0|    1|          0|
+    |grp_upsample_curves_fu_114_ap_start_reg   |  1|   0|    1|          0|
+    +------------------------------------------+---+----+-----+-----------+
+    |Total                                     | 12|   0|   12|          0|
+    +------------------------------------------+---+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++------------------------+-----+-----+------------+----------------------+--------------+
+|        RTL Ports       | Dir | Bits|  Protocol  |     Source Object    |    C Type    |
++------------------------+-----+-----+------------+----------------------+--------------+
+|ap_clk                  |   in|    1|  ap_ctrl_hs|  upsample_and_enhance|  return value|
+|ap_rst                  |   in|    1|  ap_ctrl_hs|  upsample_and_enhance|  return value|
+|ap_start                |   in|    1|  ap_ctrl_hs|  upsample_and_enhance|  return value|
+|ap_done                 |  out|    1|  ap_ctrl_hs|  upsample_and_enhance|  return value|
+|ap_idle                 |  out|    1|  ap_ctrl_hs|  upsample_and_enhance|  return value|
+|ap_ready                |  out|    1|  ap_ctrl_hs|  upsample_and_enhance|  return value|
+|m_axi_gmem2_0_AWVALID   |  out|    1|       m_axi|                 gmem2|       pointer|
+|m_axi_gmem2_0_AWREADY   |   in|    1|       m_axi|                 gmem2|       pointer|
+|m_axi_gmem2_0_AWADDR    |  out|   64|       m_axi|                 gmem2|       pointer|
+|m_axi_gmem2_0_AWID      |  out|    1|       m_axi|                 gmem2|       pointer|
+|m_axi_gmem2_0_AWLEN     |  out|   32|       m_axi|                 gmem2|       pointer|
+|m_axi_gmem2_0_AWSIZE    |  out|    3|       m_axi|                 gmem2|       pointer|
+|m_axi_gmem2_0_AWBURST   |  out|    2|       m_axi|                 gmem2|       pointer|
+|m_axi_gmem2_0_AWLOCK    |  out|    2|       m_axi|                 gmem2|       pointer|
+|m_axi_gmem2_0_AWCACHE   |  out|    4|       m_axi|                 gmem2|       pointer|
+|m_axi_gmem2_0_AWPROT    |  out|    3|       m_axi|                 gmem2|       pointer|
+|m_axi_gmem2_0_AWQOS     |  out|    4|       m_axi|                 gmem2|       pointer|
+|m_axi_gmem2_0_AWREGION  |  out|    4|       m_axi|                 gmem2|       pointer|
+|m_axi_gmem2_0_AWUSER    |  out|    1|       m_axi|                 gmem2|       pointer|
+|m_axi_gmem2_0_WVALID    |  out|    1|       m_axi|                 gmem2|       pointer|
+|m_axi_gmem2_0_WREADY    |   in|    1|       m_axi|                 gmem2|       pointer|
+|m_axi_gmem2_0_WDATA     |  out|  128|       m_axi|                 gmem2|       pointer|
+|m_axi_gmem2_0_WSTRB     |  out|   16|       m_axi|                 gmem2|       pointer|
+|m_axi_gmem2_0_WLAST     |  out|    1|       m_axi|                 gmem2|       pointer|
+|m_axi_gmem2_0_WID       |  out|    1|       m_axi|                 gmem2|       pointer|
+|m_axi_gmem2_0_WUSER     |  out|    1|       m_axi|                 gmem2|       pointer|
+|m_axi_gmem2_0_ARVALID   |  out|    1|       m_axi|                 gmem2|       pointer|
+|m_axi_gmem2_0_ARREADY   |   in|    1|       m_axi|                 gmem2|       pointer|
+|m_axi_gmem2_0_ARADDR    |  out|   64|       m_axi|                 gmem2|       pointer|
+|m_axi_gmem2_0_ARID      |  out|    1|       m_axi|                 gmem2|       pointer|
+|m_axi_gmem2_0_ARLEN     |  out|   32|       m_axi|                 gmem2|       pointer|
+|m_axi_gmem2_0_ARSIZE    |  out|    3|       m_axi|                 gmem2|       pointer|
+|m_axi_gmem2_0_ARBURST   |  out|    2|       m_axi|                 gmem2|       pointer|
+|m_axi_gmem2_0_ARLOCK    |  out|    2|       m_axi|                 gmem2|       pointer|
+|m_axi_gmem2_0_ARCACHE   |  out|    4|       m_axi|                 gmem2|       pointer|
+|m_axi_gmem2_0_ARPROT    |  out|    3|       m_axi|                 gmem2|       pointer|
+|m_axi_gmem2_0_ARQOS     |  out|    4|       m_axi|                 gmem2|       pointer|
+|m_axi_gmem2_0_ARREGION  |  out|    4|       m_axi|                 gmem2|       pointer|
+|m_axi_gmem2_0_ARUSER    |  out|    1|       m_axi|                 gmem2|       pointer|
+|m_axi_gmem2_0_RVALID    |   in|    1|       m_axi|                 gmem2|       pointer|
+|m_axi_gmem2_0_RREADY    |  out|    1|       m_axi|                 gmem2|       pointer|
+|m_axi_gmem2_0_RDATA     |   in|  128|       m_axi|                 gmem2|       pointer|
+|m_axi_gmem2_0_RLAST     |   in|    1|       m_axi|                 gmem2|       pointer|
+|m_axi_gmem2_0_RID       |   in|    1|       m_axi|                 gmem2|       pointer|
+|m_axi_gmem2_0_RFIFONUM  |   in|    9|       m_axi|                 gmem2|       pointer|
+|m_axi_gmem2_0_RUSER     |   in|    1|       m_axi|                 gmem2|       pointer|
+|m_axi_gmem2_0_RRESP     |   in|    2|       m_axi|                 gmem2|       pointer|
+|m_axi_gmem2_0_BVALID    |   in|    1|       m_axi|                 gmem2|       pointer|
+|m_axi_gmem2_0_BREADY    |  out|    1|       m_axi|                 gmem2|       pointer|
+|m_axi_gmem2_0_BRESP     |   in|    2|       m_axi|                 gmem2|       pointer|
+|m_axi_gmem2_0_BID       |   in|    1|       m_axi|                 gmem2|       pointer|
+|m_axi_gmem2_0_BUSER     |   in|    1|       m_axi|                 gmem2|       pointer|
+|curve_low               |   in|   64|     ap_none|             curve_low|        scalar|
+|curve_high              |   in|   64|     ap_none|            curve_high|        scalar|
+|img_buf                 |   in|   64|     ap_none|               img_buf|        scalar|
+|m_axi_gmem0_0_AWVALID   |  out|    1|       m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_0_AWREADY   |   in|    1|       m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_0_AWADDR    |  out|   64|       m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_0_AWID      |  out|    1|       m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_0_AWLEN     |  out|   32|       m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_0_AWSIZE    |  out|    3|       m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_0_AWBURST   |  out|    2|       m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_0_AWLOCK    |  out|    2|       m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_0_AWCACHE   |  out|    4|       m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_0_AWPROT    |  out|    3|       m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_0_AWQOS     |  out|    4|       m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_0_AWREGION  |  out|    4|       m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_0_AWUSER    |  out|    1|       m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_0_WVALID    |  out|    1|       m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_0_WREADY    |   in|    1|       m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_0_WDATA     |  out|   32|       m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_0_WSTRB     |  out|    4|       m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_0_WLAST     |  out|    1|       m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_0_WID       |  out|    1|       m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_0_WUSER     |  out|    1|       m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_0_ARVALID   |  out|    1|       m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_0_ARREADY   |   in|    1|       m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_0_ARADDR    |  out|   64|       m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_0_ARID      |  out|    1|       m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_0_ARLEN     |  out|   32|       m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_0_ARSIZE    |  out|    3|       m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_0_ARBURST   |  out|    2|       m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_0_ARLOCK    |  out|    2|       m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_0_ARCACHE   |  out|    4|       m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_0_ARPROT    |  out|    3|       m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_0_ARQOS     |  out|    4|       m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_0_ARREGION  |  out|    4|       m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_0_ARUSER    |  out|    1|       m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_0_RVALID    |   in|    1|       m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_0_RREADY    |  out|    1|       m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_0_RDATA     |   in|   32|       m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_0_RLAST     |   in|    1|       m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_0_RID       |   in|    1|       m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_0_RFIFONUM  |   in|    9|       m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_0_RUSER     |   in|    1|       m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_0_RRESP     |   in|    2|       m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_0_BVALID    |   in|    1|       m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_0_BREADY    |  out|    1|       m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_0_BRESP     |   in|    2|       m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_0_BID       |   in|    1|       m_axi|                 gmem0|       pointer|
+|m_axi_gmem0_0_BUSER     |   in|    1|       m_axi|                 gmem0|       pointer|
+|in_img                  |   in|   64|     ap_none|                in_img|        scalar|
+|out_img                 |   in|   64|     ap_none|               out_img|        scalar|
+|low_h                   |   in|   31|     ap_none|                 low_h|        scalar|
+|low_w                   |   in|   31|     ap_none|                 low_w|        scalar|
+|high_h                  |   in|    9|     ap_none|                high_h|        scalar|
+|high_w                  |   in|   10|     ap_none|                high_w|        scalar|
++------------------------+-----+-----+------------+----------------------+--------------+
+
+============================================================
++ Verbose Summary: Synthesis Manager
+============================================================
+InlineROM: 1
+ExposeGlobal: 0
+============================================================
++ Verbose Summary: CDFG Model
+============================================================
+IsTopModel: 0
+ResetActiveHigh: 1
+IsCombinational: 2
+IsDatapathOnly: 2
+HasWiredReturn: 1
+HasMFsm: 0
+HasVarLatency: 1
+IsPipeline: 0
+IsRtlPipelined: 0
+IsInstanceOverlapped: 0
+IsDontTouch: 0
+HasImplIP: 0
+IsGatedGlobalClock: 0
+
+
+============================================================
++ Verbose Summary: Schedule
+============================================================
+* Number of FSM states : 8
+* Pipeline : 0
+* Dataflow Pipeline: 0
+
+* FSM state transitions: 
+1 --> 2 
+2 --> 3 
+3 --> 4 
+4 --> 5 
+5 --> 6 
+6 --> 7 
+7 --> 8 
+8 --> 
+
+* FSM state operations: 
+
+State 1 <SV = 0> <Delay = 0.00>
+ST_1 : Operation 9 [1/1] (0.00ns)   --->   "%high_w_read = read i10 @_ssdm_op_Read.ap_auto.i10, i10 %high_w"   --->   Operation 9 'read' 'high_w_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 10 [1/1] (0.00ns)   --->   "%high_h_read = read i9 @_ssdm_op_Read.ap_auto.i9, i9 %high_h"   --->   Operation 10 'read' 'high_h_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 11 [1/1] (0.00ns)   --->   "%low_w_read = read i31 @_ssdm_op_Read.ap_auto.i31, i31 %low_w"   --->   Operation 11 'read' 'low_w_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 12 [1/1] (0.00ns)   --->   "%low_h_read = read i31 @_ssdm_op_Read.ap_auto.i31, i31 %low_h"   --->   Operation 12 'read' 'low_h_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 13 [1/1] (0.00ns)   --->   "%curve_high_read = read i64 @_ssdm_op_Read.ap_auto.i64, i64 %curve_high"   --->   Operation 13 'read' 'curve_high_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 14 [1/1] (0.00ns)   --->   "%curve_low_read = read i64 @_ssdm_op_Read.ap_auto.i64, i64 %curve_low"   --->   Operation 14 'read' 'curve_low_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 15 [2/2] (0.00ns)   --->   "%call_ln1121 = call void @upsample_curves, i128 %gmem2, i64 %curve_low_read, i64 %curve_high_read, i31 %low_h_read, i31 %low_w_read, i9 %high_h_read, i10 %high_w_read" [code/zero_dce.cpp:1121]   --->   Operation 15 'call' 'call_ln1121' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
+
+State 2 <SV = 1> <Delay = 1.82>
+ST_2 : Operation 16 [1/2] (1.82ns)   --->   "%call_ln1121 = call void @upsample_curves, i128 %gmem2, i64 %curve_low_read, i64 %curve_high_read, i31 %low_h_read, i31 %low_w_read, i9 %high_h_read, i10 %high_w_read" [code/zero_dce.cpp:1121]   --->   Operation 16 'call' 'call_ln1121' <Predicate = true> <Delay = 1.82> <CoreType = "Generic">   --->   Generic Core
+
+State 3 <SV = 2> <Delay = 4.52>
+ST_3 : Operation 17 [1/1] (0.00ns)   --->   "%in_img_read = read i64 @_ssdm_op_Read.ap_auto.i64, i64 %in_img"   --->   Operation 17 'read' 'in_img_read' <Predicate = true> <Delay = 0.00>
+ST_3 : Operation 18 [1/1] (0.00ns)   --->   "%img_buf_read = read i64 @_ssdm_op_Read.ap_auto.i64, i64 %img_buf"   --->   Operation 18 'read' 'img_buf_read' <Predicate = true> <Delay = 0.00>
+ST_3 : Operation 19 [2/2] (4.52ns)   --->   "%call_ln1122 = call void @input_to_img_buf, i32 %gmem0, i64 %in_img_read, i128 %gmem2, i64 %img_buf_read, i9 %high_h_read, i10 %high_w_read" [code/zero_dce.cpp:1122]   --->   Operation 19 'call' 'call_ln1122' <Predicate = true> <Delay = 4.52> <CoreType = "Generic">   --->   Generic Core
+
+State 4 <SV = 3> <Delay = 0.00>
+ST_4 : Operation 20 [1/2] (0.00ns)   --->   "%call_ln1122 = call void @input_to_img_buf, i32 %gmem0, i64 %in_img_read, i128 %gmem2, i64 %img_buf_read, i9 %high_h_read, i10 %high_w_read" [code/zero_dce.cpp:1122]   --->   Operation 20 'call' 'call_ln1122' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
+
+State 5 <SV = 4> <Delay = 4.52>
+ST_5 : Operation 21 [2/2] (4.52ns)   --->   "%call_ln1123 = call void @enhance_image, i128 %gmem2, i64 %img_buf_read, i64 %curve_high_read, i9 %high_h_read, i10 %high_w_read" [code/zero_dce.cpp:1123]   --->   Operation 21 'call' 'call_ln1123' <Predicate = true> <Delay = 4.52> <CoreType = "Generic">   --->   Generic Core
+
+State 6 <SV = 5> <Delay = 0.00>
+ST_6 : Operation 22 [1/2] (0.00ns)   --->   "%call_ln1123 = call void @enhance_image, i128 %gmem2, i64 %img_buf_read, i64 %curve_high_read, i9 %high_h_read, i10 %high_w_read" [code/zero_dce.cpp:1123]   --->   Operation 22 'call' 'call_ln1123' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
+
+State 7 <SV = 6> <Delay = 4.52>
+ST_7 : Operation 23 [1/1] (0.00ns)   --->   "%out_img_read = read i64 @_ssdm_op_Read.ap_auto.i64, i64 %out_img"   --->   Operation 23 'read' 'out_img_read' <Predicate = true> <Delay = 0.00>
+ST_7 : Operation 24 [2/2] (4.52ns)   --->   "%call_ln1124 = call void @output_from_buf, i128 %gmem2, i64 %img_buf_read, i32 %gmem0, i64 %out_img_read, i9 %high_h_read, i10 %high_w_read" [code/zero_dce.cpp:1124]   --->   Operation 24 'call' 'call_ln1124' <Predicate = true> <Delay = 4.52> <CoreType = "Generic">   --->   Generic Core
+
+State 8 <SV = 7> <Delay = 0.00>
+ST_8 : Operation 25 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i128 %gmem2, void @empty_10, i32 0, i32 0, void @empty_13, i32 0, i32 12000, void @empty_22, void @empty_47, void @empty_13, i32 16, i32 16, i32 16, i32 16, void @empty_13, void @empty_13, i32 4294967295, i32 0, i32 0"   --->   Operation 25 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_8 : Operation 26 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i32 %gmem0, void @empty_10, i32 0, i32 0, void @empty_13, i32 0, i32 192000, void @empty_16, void @empty_47, void @empty_13, i32 16, i32 16, i32 16, i32 16, void @empty_13, void @empty_13, i32 4294967295, i32 0, i32 0"   --->   Operation 26 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_8 : Operation 27 [1/2] (0.00ns)   --->   "%call_ln1124 = call void @output_from_buf, i128 %gmem2, i64 %img_buf_read, i32 %gmem0, i64 %out_img_read, i9 %high_h_read, i10 %high_w_read" [code/zero_dce.cpp:1124]   --->   Operation 27 'call' 'call_ln1124' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
+ST_8 : Operation 28 [1/1] (0.00ns)   --->   "%ret_ln1125 = ret" [code/zero_dce.cpp:1125]   --->   Operation 28 'ret' 'ret_ln1125' <Predicate = true> <Delay = 0.00>
+
+
+============================================================
++ Verbose Summary: Binding
+============================================================
+STG Binding: 
+---------------- STG Properties BEGIN ----------------
+- Is combinational: 0
+- Is one-state seq: 0
+- Is datapath-only: 0
+- Is pipelined: 0
+- Is top level: 0
+Port [ Return ] is wired: 1; IO mode=ap_ctrl_hs:ce=0
+Port [ gmem2]:  wired=1; compound=1; hidden=0; nouse=0; global=0; static=0; extern=0; dir=2; type=4; pingpong=0; private_global=0; IO mode=m_axi:ce=0
+Port [ curve_low]:  wired=1; compound=0; hidden=0; nouse=0; global=0; static=0; extern=0; dir=0; type=0; pingpong=0; private_global=0; IO mode=ap_none:ce=0
+Port [ curve_high]:  wired=1; compound=0; hidden=0; nouse=0; global=0; static=0; extern=0; dir=0; type=0; pingpong=0; private_global=0; IO mode=ap_none:ce=0
+Port [ img_buf]:  wired=1; compound=0; hidden=0; nouse=0; global=0; static=0; extern=0; dir=0; type=0; pingpong=0; private_global=0; IO mode=ap_none:ce=0
+Port [ gmem0]:  wired=1; compound=1; hidden=0; nouse=0; global=0; static=0; extern=0; dir=2; type=4; pingpong=0; private_global=0; IO mode=m_axi:ce=0
+Port [ in_img]:  wired=1; compound=0; hidden=0; nouse=0; global=0; static=0; extern=0; dir=0; type=0; pingpong=0; private_global=0; IO mode=ap_none:ce=0
+Port [ out_img]:  wired=1; compound=0; hidden=0; nouse=0; global=0; static=0; extern=0; dir=0; type=0; pingpong=0; private_global=0; IO mode=ap_none:ce=0
+Port [ low_h]:  wired=1; compound=0; hidden=0; nouse=0; global=0; static=0; extern=0; dir=0; type=0; pingpong=0; private_global=0; IO mode=ap_none:ce=0
+Port [ low_w]:  wired=1; compound=0; hidden=0; nouse=0; global=0; static=0; extern=0; dir=0; type=0; pingpong=0; private_global=0; IO mode=ap_none:ce=0
+Port [ high_h]:  wired=1; compound=0; hidden=0; nouse=0; global=0; static=0; extern=0; dir=0; type=0; pingpong=0; private_global=0; IO mode=ap_none:ce=0
+Port [ high_w]:  wired=1; compound=0; hidden=0; nouse=0; global=0; static=0; extern=0; dir=0; type=0; pingpong=0; private_global=0; IO mode=ap_none:ce=0
+---------------- STG Properties END ------------------
+
+---------------- Datapath Model BEGIN ----------------
+
+<LifeTime>
+<method=bitvector/>
+high_w_read       (read         ) [ 001111111]
+high_h_read       (read         ) [ 001111111]
+low_w_read        (read         ) [ 001000000]
+low_h_read        (read         ) [ 001000000]
+curve_high_read   (read         ) [ 001111100]
+curve_low_read    (read         ) [ 001000000]
+call_ln1121       (call         ) [ 000000000]
+in_img_read       (read         ) [ 000010000]
+img_buf_read      (read         ) [ 000011111]
+call_ln1122       (call         ) [ 000000000]
+call_ln1123       (call         ) [ 000000000]
+out_img_read      (read         ) [ 000000001]
+specinterface_ln0 (specinterface) [ 000000000]
+specinterface_ln0 (specinterface) [ 000000000]
+call_ln1124       (call         ) [ 000000000]
+ret_ln1125        (ret          ) [ 000000000]
+</LifeTime>
+
+<model>
+
+<comp_list>
+<comp id="0" class="1000" name="gmem2">
+<pin_list>
+<pin id="1" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="gmem2"/><MemPortTyVec>2 </MemPortTyVec>
+</StgValue>
+</bind>
+</comp>
+
+<comp id="2" class="1000" name="curve_low">
+<pin_list>
+<pin id="3" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="curve_low"/></StgValue>
+</bind>
+</comp>
+
+<comp id="4" class="1000" name="curve_high">
+<pin_list>
+<pin id="5" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="curve_high"/></StgValue>
+</bind>
+</comp>
+
+<comp id="6" class="1000" name="img_buf">
+<pin_list>
+<pin id="7" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="img_buf"/></StgValue>
+</bind>
+</comp>
+
+<comp id="8" class="1000" name="gmem0">
+<pin_list>
+<pin id="9" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="gmem0"/><MemPortTyVec>2 </MemPortTyVec>
+</StgValue>
+</bind>
+</comp>
+
+<comp id="10" class="1000" name="in_img">
+<pin_list>
+<pin id="11" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="in_img"/></StgValue>
+</bind>
+</comp>
+
+<comp id="12" class="1000" name="out_img">
+<pin_list>
+<pin id="13" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="out_img"/></StgValue>
+</bind>
+</comp>
+
+<comp id="14" class="1000" name="low_h">
+<pin_list>
+<pin id="15" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="low_h"/></StgValue>
+</bind>
+</comp>
+
+<comp id="16" class="1000" name="low_w">
+<pin_list>
+<pin id="17" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="low_w"/></StgValue>
+</bind>
+</comp>
+
+<comp id="18" class="1000" name="high_h">
+<pin_list>
+<pin id="19" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="high_h"/></StgValue>
+</bind>
+</comp>
+
+<comp id="20" class="1000" name="high_w">
+<pin_list>
+<pin id="21" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="high_w"/></StgValue>
+</bind>
+</comp>
+
+<comp id="22" class="1001" name="const_22">
+<pin_list>
+<pin id="23" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="_ssdm_op_Read.ap_auto.i10"/></StgValue>
+</bind>
+</comp>
+
+<comp id="24" class="1001" name="const_24">
+<pin_list>
+<pin id="25" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="_ssdm_op_Read.ap_auto.i9"/></StgValue>
+</bind>
+</comp>
+
+<comp id="26" class="1001" name="const_26">
+<pin_list>
+<pin id="27" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="_ssdm_op_Read.ap_auto.i31"/></StgValue>
+</bind>
+</comp>
+
+<comp id="28" class="1001" name="const_28">
+<pin_list>
+<pin id="29" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="_ssdm_op_Read.ap_auto.i64"/></StgValue>
+</bind>
+</comp>
+
+<comp id="30" class="1001" name="const_30">
+<pin_list>
+<pin id="31" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="upsample_curves"/></StgValue>
+</bind>
+</comp>
+
+<comp id="32" class="1001" name="const_32">
+<pin_list>
+<pin id="33" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="input_to_img_buf"/></StgValue>
+</bind>
+</comp>
+
+<comp id="34" class="1001" name="const_34">
+<pin_list>
+<pin id="35" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="enhance_image"/></StgValue>
+</bind>
+</comp>
+
+<comp id="36" class="1001" name="const_36">
+<pin_list>
+<pin id="37" dir="1" index="0" bw="1" slack="0"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="output_from_buf"/></StgValue>
+</bind>
+</comp>
+
+<comp id="38" class="1001" name="const_38">
+<pin_list>
+<pin id="39" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="_ssdm_op_SpecInterface"/></StgValue>
+</bind>
+</comp>
+
+<comp id="40" class="1001" name="const_40">
+<pin_list>
+<pin id="41" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="empty_10"/></StgValue>
+</bind>
+</comp>
+
+<comp id="42" class="1001" name="const_42">
+<pin_list>
+<pin id="43" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name=""/></StgValue>
+</bind>
+</comp>
+
+<comp id="44" class="1001" name="const_44">
+<pin_list>
+<pin id="45" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="empty_13"/></StgValue>
+</bind>
+</comp>
+
+<comp id="46" class="1001" name="const_46">
+<pin_list>
+<pin id="47" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name=""/></StgValue>
+</bind>
+</comp>
+
+<comp id="48" class="1001" name="const_48">
+<pin_list>
+<pin id="49" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="empty_22"/></StgValue>
+</bind>
+</comp>
+
+<comp id="50" class="1001" name="const_50">
+<pin_list>
+<pin id="51" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="empty_47"/></StgValue>
+</bind>
+</comp>
+
+<comp id="52" class="1001" name="const_52">
+<pin_list>
+<pin id="53" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name=""/></StgValue>
+</bind>
+</comp>
+
+<comp id="54" class="1001" name="const_54">
+<pin_list>
+<pin id="55" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name=""/></StgValue>
+</bind>
+</comp>
+
+<comp id="56" class="1001" name="const_56">
+<pin_list>
+<pin id="57" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name=""/></StgValue>
+</bind>
+</comp>
+
+<comp id="58" class="1001" name="const_58">
+<pin_list>
+<pin id="59" dir="1" index="0" bw="1" slack="2147483647"/>
+</pin_list>
+<bind>
+<StgValue><ssdm name="empty_16"/></StgValue>
+</bind>
+</comp>
+
+<comp id="60" class="1004" name="high_w_read_read_fu_60">
+<pin_list>
+<pin id="61" dir="0" index="0" bw="10" slack="0"/>
+<pin id="62" dir="0" index="1" bw="10" slack="0"/>
+<pin id="63" dir="1" index="2" bw="10" slack="0"/>
+</pin_list>
+<bind>
+<opcode="read(1150) " fcode="read"/>
+<opset="high_w_read/1 "/>
+</bind>
+</comp>
+
+<comp id="66" class="1004" name="high_h_read_read_fu_66">
+<pin_list>
+<pin id="67" dir="0" index="0" bw="9" slack="0"/>
+<pin id="68" dir="0" index="1" bw="9" slack="0"/>
+<pin id="69" dir="1" index="2" bw="9" slack="0"/>
+</pin_list>
+<bind>
+<opcode="read(1150) " fcode="read"/>
+<opset="high_h_read/1 "/>
+</bind>
+</comp>
+
+<comp id="72" class="1004" name="low_w_read_read_fu_72">
+<pin_list>
+<pin id="73" dir="0" index="0" bw="31" slack="0"/>
+<pin id="74" dir="0" index="1" bw="31" slack="0"/>
+<pin id="75" dir="1" index="2" bw="31" slack="0"/>
+</pin_list>
+<bind>
+<opcode="read(1150) " fcode="read"/>
+<opset="low_w_read/1 "/>
+</bind>
+</comp>
+
+<comp id="78" class="1004" name="low_h_read_read_fu_78">
+<pin_list>
+<pin id="79" dir="0" index="0" bw="31" slack="0"/>
+<pin id="80" dir="0" index="1" bw="31" slack="0"/>
+<pin id="81" dir="1" index="2" bw="31" slack="0"/>
+</pin_list>
+<bind>
+<opcode="read(1150) " fcode="read"/>
+<opset="low_h_read/1 "/>
+</bind>
+</comp>
+
+<comp id="84" class="1004" name="curve_high_read_read_fu_84">
+<pin_list>
+<pin id="85" dir="0" index="0" bw="64" slack="0"/>
+<pin id="86" dir="0" index="1" bw="64" slack="0"/>
+<pin id="87" dir="1" index="2" bw="64" slack="0"/>
+</pin_list>
+<bind>
+<opcode="read(1150) " fcode="read"/>
+<opset="curve_high_read/1 "/>
+</bind>
+</comp>
+
+<comp id="90" class="1004" name="curve_low_read_read_fu_90">
+<pin_list>
+<pin id="91" dir="0" index="0" bw="64" slack="0"/>
+<pin id="92" dir="0" index="1" bw="64" slack="0"/>
+<pin id="93" dir="1" index="2" bw="64" slack="0"/>
+</pin_list>
+<bind>
+<opcode="read(1150) " fcode="read"/>
+<opset="curve_low_read/1 "/>
+</bind>
+</comp>
+
+<comp id="96" class="1004" name="in_img_read_read_fu_96">
+<pin_list>
+<pin id="97" dir="0" index="0" bw="64" slack="0"/>
+<pin id="98" dir="0" index="1" bw="64" slack="0"/>
+<pin id="99" dir="1" index="2" bw="64" slack="0"/>
+</pin_list>
+<bind>
+<opcode="read(1150) " fcode="read"/>
+<opset="in_img_read/3 "/>
+</bind>
+</comp>
+
+<comp id="102" class="1004" name="img_buf_read_read_fu_102">
+<pin_list>
+<pin id="103" dir="0" index="0" bw="64" slack="0"/>
+<pin id="104" dir="0" index="1" bw="64" slack="0"/>
+<pin id="105" dir="1" index="2" bw="64" slack="0"/>
+</pin_list>
+<bind>
+<opcode="read(1150) " fcode="read"/>
+<opset="img_buf_read/3 "/>
+</bind>
+</comp>
+
+<comp id="108" class="1004" name="out_img_read_read_fu_108">
+<pin_list>
+<pin id="109" dir="0" index="0" bw="64" slack="0"/>
+<pin id="110" dir="0" index="1" bw="64" slack="0"/>
+<pin id="111" dir="1" index="2" bw="64" slack="0"/>
+</pin_list>
+<bind>
+<opcode="read(1150) " fcode="read"/>
+<opset="out_img_read/7 "/>
+</bind>
+</comp>
+
+<comp id="114" class="1004" name="grp_upsample_curves_fu_114">
+<pin_list>
+<pin id="115" dir="0" index="0" bw="0" slack="0"/>
+<pin id="116" dir="0" index="1" bw="128" slack="0"/>
+<pin id="117" dir="0" index="2" bw="64" slack="0"/>
+<pin id="118" dir="0" index="3" bw="64" slack="0"/>
+<pin id="119" dir="0" index="4" bw="31" slack="0"/>
+<pin id="120" dir="0" index="5" bw="31" slack="0"/>
+<pin id="121" dir="0" index="6" bw="9" slack="0"/>
+<pin id="122" dir="0" index="7" bw="10" slack="0"/>
+<pin id="123" dir="1" index="8" bw="0" slack="2147483647"/>
+</pin_list>
+<bind>
+<opcode="call(48) " fcode="call"/>
+<opset="call_ln1121/1 "/>
+</bind>
+</comp>
+
+<comp id="132" class="1004" name="grp_input_to_img_buf_fu_132">
+<pin_list>
+<pin id="133" dir="0" index="0" bw="0" slack="0"/>
+<pin id="134" dir="0" index="1" bw="32" slack="0"/>
+<pin id="135" dir="0" index="2" bw="64" slack="0"/>
+<pin id="136" dir="0" index="3" bw="128" slack="0"/>
+<pin id="137" dir="0" index="4" bw="64" slack="0"/>
+<pin id="138" dir="0" index="5" bw="9" slack="2"/>
+<pin id="139" dir="0" index="6" bw="10" slack="2"/>
+<pin id="140" dir="1" index="7" bw="0" slack="2147483647"/>
+</pin_list>
+<bind>
+<opcode="call(48) " fcode="call"/>
+<opset="call_ln1122/3 "/>
+</bind>
+</comp>
+
+<comp id="146" class="1004" name="grp_enhance_image_fu_146">
+<pin_list>
+<pin id="147" dir="0" index="0" bw="0" slack="0"/>
+<pin id="148" dir="0" index="1" bw="128" slack="0"/>
+<pin id="149" dir="0" index="2" bw="64" slack="2"/>
+<pin id="150" dir="0" index="3" bw="64" slack="4"/>
+<pin id="151" dir="0" index="4" bw="9" slack="4"/>
+<pin id="152" dir="0" index="5" bw="10" slack="4"/>
+<pin id="153" dir="1" index="6" bw="0" slack="2147483647"/>
+</pin_list>
+<bind>
+<opcode="call(48) " fcode="call"/>
+<opset="call_ln1123/5 "/>
+</bind>
+</comp>
+
+<comp id="156" class="1004" name="grp_output_from_buf_fu_156">
+<pin_list>
+<pin id="157" dir="0" index="0" bw="0" slack="0"/>
+<pin id="158" dir="0" index="1" bw="128" slack="0"/>
+<pin id="159" dir="0" index="2" bw="64" slack="4"/>
+<pin id="160" dir="0" index="3" bw="32" slack="0"/>
+<pin id="161" dir="0" index="4" bw="64" slack="0"/>
+<pin id="162" dir="0" index="5" bw="9" slack="6"/>
+<pin id="163" dir="0" index="6" bw="10" slack="6"/>
+<pin id="164" dir="1" index="7" bw="0" slack="2147483647"/>
+</pin_list>
+<bind>
+<opcode="call(48) " fcode="call"/>
+<opset="call_ln1124/7 "/>
+</bind>
+</comp>
+
+<comp id="169" class="1005" name="high_w_read_reg_169">
+<pin_list>
+<pin id="170" dir="0" index="0" bw="10" slack="1"/>
+<pin id="171" dir="1" index="1" bw="10" slack="1"/>
+</pin_list>
+<bind>
+<opset="high_w_read "/>
+</bind>
+</comp>
+
+<comp id="177" class="1005" name="high_h_read_reg_177">
+<pin_list>
+<pin id="178" dir="0" index="0" bw="9" slack="1"/>
+<pin id="179" dir="1" index="1" bw="9" slack="1"/>
+</pin_list>
+<bind>
+<opset="high_h_read "/>
+</bind>
+</comp>
+
+<comp id="185" class="1005" name="low_w_read_reg_185">
+<pin_list>
+<pin id="186" dir="0" index="0" bw="31" slack="1"/>
+<pin id="187" dir="1" index="1" bw="31" slack="1"/>
+</pin_list>
+<bind>
+<opset="low_w_read "/>
+</bind>
+</comp>
+
+<comp id="190" class="1005" name="low_h_read_reg_190">
+<pin_list>
+<pin id="191" dir="0" index="0" bw="31" slack="1"/>
+<pin id="192" dir="1" index="1" bw="31" slack="1"/>
+</pin_list>
+<bind>
+<opset="low_h_read "/>
+</bind>
+</comp>
+
+<comp id="195" class="1005" name="curve_high_read_reg_195">
+<pin_list>
+<pin id="196" dir="0" index="0" bw="64" slack="1"/>
+<pin id="197" dir="1" index="1" bw="64" slack="1"/>
+</pin_list>
+<bind>
+<opset="curve_high_read "/>
+</bind>
+</comp>
+
+<comp id="201" class="1005" name="curve_low_read_reg_201">
+<pin_list>
+<pin id="202" dir="0" index="0" bw="64" slack="1"/>
+<pin id="203" dir="1" index="1" bw="64" slack="1"/>
+</pin_list>
+<bind>
+<opset="curve_low_read "/>
+</bind>
+</comp>
+
+<comp id="206" class="1005" name="in_img_read_reg_206">
+<pin_list>
+<pin id="207" dir="0" index="0" bw="64" slack="1"/>
+<pin id="208" dir="1" index="1" bw="64" slack="1"/>
+</pin_list>
+<bind>
+<opset="in_img_read "/>
+</bind>
+</comp>
+
+<comp id="211" class="1005" name="img_buf_read_reg_211">
+<pin_list>
+<pin id="212" dir="0" index="0" bw="64" slack="1"/>
+<pin id="213" dir="1" index="1" bw="64" slack="1"/>
+</pin_list>
+<bind>
+<opset="img_buf_read "/>
+</bind>
+</comp>
+
+<comp id="218" class="1005" name="out_img_read_reg_218">
+<pin_list>
+<pin id="219" dir="0" index="0" bw="64" slack="1"/>
+<pin id="220" dir="1" index="1" bw="64" slack="1"/>
+</pin_list>
+<bind>
+<opset="out_img_read "/>
+</bind>
+</comp>
+
+</comp_list>
+
+<net_list>
+<net id="64"><net_src comp="22" pin="0"/><net_sink comp="60" pin=0"/></net>
+
+<net id="65"><net_src comp="20" pin="0"/><net_sink comp="60" pin=1"/></net>
+
+<net id="70"><net_src comp="24" pin="0"/><net_sink comp="66" pin=0"/></net>
+
+<net id="71"><net_src comp="18" pin="0"/><net_sink comp="66" pin=1"/></net>
+
+<net id="76"><net_src comp="26" pin="0"/><net_sink comp="72" pin=0"/></net>
+
+<net id="77"><net_src comp="16" pin="0"/><net_sink comp="72" pin=1"/></net>
+
+<net id="82"><net_src comp="26" pin="0"/><net_sink comp="78" pin=0"/></net>
+
+<net id="83"><net_src comp="14" pin="0"/><net_sink comp="78" pin=1"/></net>
+
+<net id="88"><net_src comp="28" pin="0"/><net_sink comp="84" pin=0"/></net>
+
+<net id="89"><net_src comp="4" pin="0"/><net_sink comp="84" pin=1"/></net>
+
+<net id="94"><net_src comp="28" pin="0"/><net_sink comp="90" pin=0"/></net>
+
+<net id="95"><net_src comp="2" pin="0"/><net_sink comp="90" pin=1"/></net>
+
+<net id="100"><net_src comp="28" pin="0"/><net_sink comp="96" pin=0"/></net>
+
+<net id="101"><net_src comp="10" pin="0"/><net_sink comp="96" pin=1"/></net>
+
+<net id="106"><net_src comp="28" pin="0"/><net_sink comp="102" pin=0"/></net>
+
+<net id="107"><net_src comp="6" pin="0"/><net_sink comp="102" pin=1"/></net>
+
+<net id="112"><net_src comp="28" pin="0"/><net_sink comp="108" pin=0"/></net>
+
+<net id="113"><net_src comp="12" pin="0"/><net_sink comp="108" pin=1"/></net>
+
+<net id="124"><net_src comp="30" pin="0"/><net_sink comp="114" pin=0"/></net>
+
+<net id="125"><net_src comp="0" pin="0"/><net_sink comp="114" pin=1"/></net>
+
+<net id="126"><net_src comp="90" pin="2"/><net_sink comp="114" pin=2"/></net>
+
+<net id="127"><net_src comp="84" pin="2"/><net_sink comp="114" pin=3"/></net>
+
+<net id="128"><net_src comp="78" pin="2"/><net_sink comp="114" pin=4"/></net>
+
+<net id="129"><net_src comp="72" pin="2"/><net_sink comp="114" pin=5"/></net>
+
+<net id="130"><net_src comp="66" pin="2"/><net_sink comp="114" pin=6"/></net>
+
+<net id="131"><net_src comp="60" pin="2"/><net_sink comp="114" pin=7"/></net>
+
+<net id="141"><net_src comp="32" pin="0"/><net_sink comp="132" pin=0"/></net>
+
+<net id="142"><net_src comp="8" pin="0"/><net_sink comp="132" pin=1"/></net>
+
+<net id="143"><net_src comp="96" pin="2"/><net_sink comp="132" pin=2"/></net>
+
+<net id="144"><net_src comp="0" pin="0"/><net_sink comp="132" pin=3"/></net>
+
+<net id="145"><net_src comp="102" pin="2"/><net_sink comp="132" pin=4"/></net>
+
+<net id="154"><net_src comp="34" pin="0"/><net_sink comp="146" pin=0"/></net>
+
+<net id="155"><net_src comp="0" pin="0"/><net_sink comp="146" pin=1"/></net>
+
+<net id="165"><net_src comp="36" pin="0"/><net_sink comp="156" pin=0"/></net>
+
+<net id="166"><net_src comp="0" pin="0"/><net_sink comp="156" pin=1"/></net>
+
+<net id="167"><net_src comp="8" pin="0"/><net_sink comp="156" pin=3"/></net>
+
+<net id="168"><net_src comp="108" pin="2"/><net_sink comp="156" pin=4"/></net>
+
+<net id="172"><net_src comp="60" pin="2"/><net_sink comp="169" pin=0"/></net>
+
+<net id="173"><net_src comp="169" pin="1"/><net_sink comp="114" pin=7"/></net>
+
+<net id="174"><net_src comp="169" pin="1"/><net_sink comp="132" pin=6"/></net>
+
+<net id="175"><net_src comp="169" pin="1"/><net_sink comp="146" pin=5"/></net>
+
+<net id="176"><net_src comp="169" pin="1"/><net_sink comp="156" pin=6"/></net>
+
+<net id="180"><net_src comp="66" pin="2"/><net_sink comp="177" pin=0"/></net>
+
+<net id="181"><net_src comp="177" pin="1"/><net_sink comp="114" pin=6"/></net>
+
+<net id="182"><net_src comp="177" pin="1"/><net_sink comp="132" pin=5"/></net>
+
+<net id="183"><net_src comp="177" pin="1"/><net_sink comp="146" pin=4"/></net>
+
+<net id="184"><net_src comp="177" pin="1"/><net_sink comp="156" pin=5"/></net>
+
+<net id="188"><net_src comp="72" pin="2"/><net_sink comp="185" pin=0"/></net>
+
+<net id="189"><net_src comp="185" pin="1"/><net_sink comp="114" pin=5"/></net>
+
+<net id="193"><net_src comp="78" pin="2"/><net_sink comp="190" pin=0"/></net>
+
+<net id="194"><net_src comp="190" pin="1"/><net_sink comp="114" pin=4"/></net>
+
+<net id="198"><net_src comp="84" pin="2"/><net_sink comp="195" pin=0"/></net>
+
+<net id="199"><net_src comp="195" pin="1"/><net_sink comp="114" pin=3"/></net>
+
+<net id="200"><net_src comp="195" pin="1"/><net_sink comp="146" pin=3"/></net>
+
+<net id="204"><net_src comp="90" pin="2"/><net_sink comp="201" pin=0"/></net>
+
+<net id="205"><net_src comp="201" pin="1"/><net_sink comp="114" pin=2"/></net>
+
+<net id="209"><net_src comp="96" pin="2"/><net_sink comp="206" pin=0"/></net>
+
+<net id="210"><net_src comp="206" pin="1"/><net_sink comp="132" pin=2"/></net>
+
+<net id="214"><net_src comp="102" pin="2"/><net_sink comp="211" pin=0"/></net>
+
+<net id="215"><net_src comp="211" pin="1"/><net_sink comp="132" pin=4"/></net>
+
+<net id="216"><net_src comp="211" pin="1"/><net_sink comp="146" pin=2"/></net>
+
+<net id="217"><net_src comp="211" pin="1"/><net_sink comp="156" pin=2"/></net>
+
+<net id="221"><net_src comp="108" pin="2"/><net_sink comp="218" pin=0"/></net>
+
+<net id="222"><net_src comp="218" pin="1"/><net_sink comp="156" pin=4"/></net>
+
+</net_list>
+
+</model> 
+---------------- Datapath Model END ------------------
+
+* FSMD analyzer results:
+  - Output states:
+	Port: gmem2 | {1 2 3 4 5 6 }
+	Port: gmem0 | {7 8 }
+ - Input state : 
+	Port: upsample_and_enhance : gmem2 | {1 2 5 6 7 8 }
+	Port: upsample_and_enhance : curve_low | {1 }
+	Port: upsample_and_enhance : curve_high | {1 }
+	Port: upsample_and_enhance : img_buf | {3 }
+	Port: upsample_and_enhance : gmem0 | {3 4 }
+	Port: upsample_and_enhance : in_img | {3 }
+	Port: upsample_and_enhance : out_img | {7 }
+	Port: upsample_and_enhance : low_h | {1 }
+	Port: upsample_and_enhance : low_w | {1 }
+	Port: upsample_and_enhance : high_h | {1 }
+	Port: upsample_and_enhance : high_w | {1 }
+  - Chain level:
+	State 1
+	State 2
+	State 3
+	State 4
+	State 5
+	State 6
+	State 7
+	State 8
+
+
+============================================================
++ Verbose Summary: Datapath Resource usage 
+============================================================
+
+* Functional unit list:
+|----------|-----------------------------|---------|---------|---------|---------|---------|
+| Operation|       Functional Unit       |   BRAM  |   DSP   |  Delay  |    FF   |   LUT   |
+|----------|-----------------------------|---------|---------|---------|---------|---------|
+|          |  grp_upsample_curves_fu_114 |    3    |    3    | 19.1753 |   5329  |   3392  |
+|   call   | grp_input_to_img_buf_fu_132 |    0    |    4    |  14.292 |   1427  |   709   |
+|          |   grp_enhance_image_fu_146  |    0    |    26   | 24.1899 |   9042  |   8226  |
+|          |  grp_output_from_buf_fu_156 |    0    |    0    |  11.116 |   1897  |   2269  |
+|----------|-----------------------------|---------|---------|---------|---------|---------|
+|          |    high_w_read_read_fu_60   |    0    |    0    |    0    |    0    |    0    |
+|          |    high_h_read_read_fu_66   |    0    |    0    |    0    |    0    |    0    |
+|          |    low_w_read_read_fu_72    |    0    |    0    |    0    |    0    |    0    |
+|          |    low_h_read_read_fu_78    |    0    |    0    |    0    |    0    |    0    |
+|   read   |  curve_high_read_read_fu_84 |    0    |    0    |    0    |    0    |    0    |
+|          |  curve_low_read_read_fu_90  |    0    |    0    |    0    |    0    |    0    |
+|          |    in_img_read_read_fu_96   |    0    |    0    |    0    |    0    |    0    |
+|          |   img_buf_read_read_fu_102  |    0    |    0    |    0    |    0    |    0    |
+|          |   out_img_read_read_fu_108  |    0    |    0    |    0    |    0    |    0    |
+|----------|-----------------------------|---------|---------|---------|---------|---------|
+|   Total  |                             |    3    |    33   | 68.7732 |  17695  |  14596  |
+|----------|-----------------------------|---------|---------|---------|---------|---------|
+
+Memories:
+N/A
+
+* Register list:
++-----------------------+--------+
+|                       |   FF   |
++-----------------------+--------+
+|curve_high_read_reg_195|   64   |
+| curve_low_read_reg_201|   64   |
+|  high_h_read_reg_177  |    9   |
+|  high_w_read_reg_169  |   10   |
+|  img_buf_read_reg_211 |   64   |
+|  in_img_read_reg_206  |   64   |
+|   low_h_read_reg_190  |   31   |
+|   low_w_read_reg_185  |   31   |
+|  out_img_read_reg_218 |   64   |
++-----------------------+--------+
+|         Total         |   401  |
++-----------------------+--------+
+
+* Multiplexer (MUX) list: 
+|-----------------------------|------|------|------|--------||---------||---------||---------|
+|             Comp            |  Pin | Size |  BW  | S x BW ||  Delay  ||    FF   ||   LUT   |
+|-----------------------------|------|------|------|--------||---------||---------||---------|
+|  grp_upsample_curves_fu_114 |  p2  |   2  |  64  |   128  ||    0    ||    9    |
+|  grp_upsample_curves_fu_114 |  p3  |   2  |  64  |   128  ||    0    ||    9    |
+|  grp_upsample_curves_fu_114 |  p4  |   2  |  31  |   62   ||    0    ||    9    |
+|  grp_upsample_curves_fu_114 |  p5  |   2  |  31  |   62   ||    0    ||    9    |
+|  grp_upsample_curves_fu_114 |  p6  |   2  |   9  |   18   ||    0    ||    9    |
+|  grp_upsample_curves_fu_114 |  p7  |   2  |  10  |   20   ||    0    ||    9    |
+| grp_input_to_img_buf_fu_132 |  p2  |   2  |  64  |   128  ||    0    ||    9    |
+| grp_input_to_img_buf_fu_132 |  p4  |   2  |  64  |   128  ||    0    ||    9    |
+|  grp_output_from_buf_fu_156 |  p4  |   2  |  64  |   128  ||    0    ||    9    |
+|-----------------------------|------|------|------|--------||---------||---------||---------|
+|            Total            |      |      |      |   802  ||  14.292 ||    0    ||    81   |
+|-----------------------------|------|------|------|--------||---------||---------||---------|
+
+
+
+* Summary:
++-----------+--------+--------+--------+--------+--------+
+|           |  BRAM  |   DSP  |  Delay |   FF   |   LUT  |
++-----------+--------+--------+--------+--------+--------+
+|  Function |    3   |   33   |   68   |  17695 |  14596 |
+|   Memory  |    -   |    -   |    -   |    -   |    -   |
+|Multiplexer|    -   |    -   |   14   |    0   |   81   |
+|  Register |    -   |    -   |    -   |   401  |    -   |
++-----------+--------+--------+--------+--------+--------+
+|   Total   |    3   |   33   |   83   |  18096 |  14677 |
++-----------+--------+--------+--------+--------+--------+

@@ -1,0 +1,49 @@
+# Vivado generated files and directories
+*.cache/
+*.runs/
+*.ip_user_files/
+*.hw/
+*.sdk/
+*.sim/
+*.srcs/
+*.xpr
+*.xpr*
+*.jou
+*.log
+*.str
+*.pb
+*.xml
+*.dcp
+*.bit
+*.ltx
+*.hwdef
+*.sysdef
+*.bd
+*.tcl~
+
+# Simulation files
+*.wdb
+*.wcfg
+*.vcd
+*.vcd*
+
+# Implementation results
+*.routed
+*.routed*
+*.route
+*.route*
+*.phys_opt
+*.phys_opt*
+*.power
+*.power*
+*.timing
+*.timing*
+*.util
+*.util*
+
+# Other large files
+*.zip
+*.tar
+*.tar.gz
+*.7z
+*.pdf

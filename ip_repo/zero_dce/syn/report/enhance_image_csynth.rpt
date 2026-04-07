@@ -1,0 +1,180 @@
+
+
+================================================================
+== Vitis HLS Report for 'enhance_image'
+================================================================
+* Date:           Wed Feb 25 14:51:41 2026
+
+* Version:        2024.2 (Build 5238294 on Nov  8 2024)
+* Project:        zero_dce_prj
+* Solution:       solution1 (Vivado IP Flow Target)
+* Product family: zynq
+* Target device:  xc7z020-clg400-1
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+----------+----------+------------+
+    |  Clock |  Target  | Estimated| Uncertainty|
+    +--------+----------+----------+------------+
+    |ap_clk  |  10.00 ns|  7.936 ns|     2.70 ns|
+    +--------+----------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+----------+----------+-----------+-----+----------+---------+
+    |  Latency (cycles)  |  Latency (absolute)  |    Interval    | Pipeline|
+    |   min   |    max   |    min   |    max    | min |    max   |   Type  |
+    +---------+----------+----------+-----------+-----+----------+---------+
+    |      176|  65664005|  1.760 us|  0.657 sec|  176|  65664005|       no|
+    +---------+----------+----------+-----------+-----+----------+---------+
+
+    + Detail: 
+        * Instance: 
+        +---------------------------------------------------+-----------------------------------------+---------+----------+----------+-----------+-----+----------+------------------------------------------------+
+        |                                                   |                                         |  Latency (cycles)  |  Latency (absolute)  |    Interval    |                    Pipeline                    |
+        |                      Instance                     |                  Module                 |   min   |    max   |    min   |    max    | min |    max   |                      Type                      |
+        +---------------------------------------------------+-----------------------------------------+---------+----------+----------+-----------+-----+----------+------------------------------------------------+
+        |grp_enhance_image_Pipeline_VITIS_LOOP_610_1_fu_60  |enhance_image_Pipeline_VITIS_LOOP_610_1  |      174|  65664003|  1.740 us|  0.657 sec|  173|  65664002|  loop auto-rewind stp (delay=0 clock cycles(s))|
+        +---------------------------------------------------+-----------------------------------------+---------+----------+----------+-----------+-----+----------+------------------------------------------------+
+
+        * Loop: 
+        N/A
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+-----+--------+-------+-----+
+|       Name      | BRAM_18K| DSP |   FF   |  LUT  | URAM|
++-----------------+---------+-----+--------+-------+-----+
+|DSP              |        -|    -|       -|      -|    -|
+|Expression       |        -|    -|       -|      -|    -|
+|FIFO             |        -|    -|       -|      -|    -|
+|Instance         |        -|   26|    5650|  10470|    -|
+|Memory           |        -|    -|       -|      -|    -|
+|Multiplexer      |        -|    -|       0|     20|    -|
+|Register         |        -|    -|      23|      -|    -|
++-----------------+---------+-----+--------+-------+-----+
+|Total            |        0|   26|    5673|  10490|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Available        |      280|  220|  106400|  53200|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Utilization (%)  |        0|   11|       5|     19|    0|
++-----------------+---------+-----+--------+-------+-----+
+
++ Detail: 
+    * Instance: 
+    +---------------------------------------------------+-----------------------------------------+---------+----+------+-------+-----+
+    |                      Instance                     |                  Module                 | BRAM_18K| DSP|  FF  |  LUT  | URAM|
+    +---------------------------------------------------+-----------------------------------------+---------+----+------+-------+-----+
+    |grp_enhance_image_Pipeline_VITIS_LOOP_610_1_fu_60  |enhance_image_Pipeline_VITIS_LOOP_610_1  |        0|  26|  5650|  10407|    0|
+    |mul_10ns_9ns_19_1_1_U1690                          |mul_10ns_9ns_19_1_1                      |        0|   0|     0|     63|    0|
+    +---------------------------------------------------+-----------------------------------------+---------+----+------+-------+-----+
+    |Total                                              |                                         |        0|  26|  5650|  10470|    0|
+    +---------------------------------------------------+-----------------------------------------+---------+----+------+-------+-----+
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    N/A
+
+    * Multiplexer: 
+    +-----------+----+-----------+-----+-----------+
+    |    Name   | LUT| Input Size| Bits| Total Bits|
+    +-----------+----+-----------+-----+-----------+
+    |ap_NS_fsm  |  20|          4|    1|          4|
+    +-----------+----+-----------+-----+-----------+
+    |Total      |  20|          4|    1|          4|
+    +-----------+----+-----------+-----+-----------+
+
+    * Register: 
+    +----------------------------------------------------------------+----+----+-----+-----------+
+    |                              Name                              | FF | LUT| Bits| Const Bits|
+    +----------------------------------------------------------------+----+----+-----+-----------+
+    |ap_CS_fsm                                                       |   3|   0|    3|          0|
+    |grp_enhance_image_Pipeline_VITIS_LOOP_610_1_fu_60_ap_start_reg  |   1|   0|    1|          0|
+    |npix_reg_85                                                     |  19|   0|   19|          0|
+    +----------------------------------------------------------------+----+----+-----+-----------+
+    |Total                                                           |  23|   0|   23|          0|
+    +----------------------------------------------------------------+----+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++------------------------+-----+-----+------------+---------------+--------------+
+|        RTL Ports       | Dir | Bits|  Protocol  | Source Object |    C Type    |
++------------------------+-----+-----+------------+---------------+--------------+
+|ap_clk                  |   in|    1|  ap_ctrl_hs|  enhance_image|  return value|
+|ap_rst                  |   in|    1|  ap_ctrl_hs|  enhance_image|  return value|
+|ap_start                |   in|    1|  ap_ctrl_hs|  enhance_image|  return value|
+|ap_done                 |  out|    1|  ap_ctrl_hs|  enhance_image|  return value|
+|ap_idle                 |  out|    1|  ap_ctrl_hs|  enhance_image|  return value|
+|ap_ready                |  out|    1|  ap_ctrl_hs|  enhance_image|  return value|
+|m_axi_gmem2_0_AWVALID   |  out|    1|       m_axi|          gmem2|       pointer|
+|m_axi_gmem2_0_AWREADY   |   in|    1|       m_axi|          gmem2|       pointer|
+|m_axi_gmem2_0_AWADDR    |  out|   64|       m_axi|          gmem2|       pointer|
+|m_axi_gmem2_0_AWID      |  out|    1|       m_axi|          gmem2|       pointer|
+|m_axi_gmem2_0_AWLEN     |  out|   32|       m_axi|          gmem2|       pointer|
+|m_axi_gmem2_0_AWSIZE    |  out|    3|       m_axi|          gmem2|       pointer|
+|m_axi_gmem2_0_AWBURST   |  out|    2|       m_axi|          gmem2|       pointer|
+|m_axi_gmem2_0_AWLOCK    |  out|    2|       m_axi|          gmem2|       pointer|
+|m_axi_gmem2_0_AWCACHE   |  out|    4|       m_axi|          gmem2|       pointer|
+|m_axi_gmem2_0_AWPROT    |  out|    3|       m_axi|          gmem2|       pointer|
+|m_axi_gmem2_0_AWQOS     |  out|    4|       m_axi|          gmem2|       pointer|
+|m_axi_gmem2_0_AWREGION  |  out|    4|       m_axi|          gmem2|       pointer|
+|m_axi_gmem2_0_AWUSER    |  out|    1|       m_axi|          gmem2|       pointer|
+|m_axi_gmem2_0_WVALID    |  out|    1|       m_axi|          gmem2|       pointer|
+|m_axi_gmem2_0_WREADY    |   in|    1|       m_axi|          gmem2|       pointer|
+|m_axi_gmem2_0_WDATA     |  out|  128|       m_axi|          gmem2|       pointer|
+|m_axi_gmem2_0_WSTRB     |  out|   16|       m_axi|          gmem2|       pointer|
+|m_axi_gmem2_0_WLAST     |  out|    1|       m_axi|          gmem2|       pointer|
+|m_axi_gmem2_0_WID       |  out|    1|       m_axi|          gmem2|       pointer|
+|m_axi_gmem2_0_WUSER     |  out|    1|       m_axi|          gmem2|       pointer|
+|m_axi_gmem2_0_ARVALID   |  out|    1|       m_axi|          gmem2|       pointer|
+|m_axi_gmem2_0_ARREADY   |   in|    1|       m_axi|          gmem2|       pointer|
+|m_axi_gmem2_0_ARADDR    |  out|   64|       m_axi|          gmem2|       pointer|
+|m_axi_gmem2_0_ARID      |  out|    1|       m_axi|          gmem2|       pointer|
+|m_axi_gmem2_0_ARLEN     |  out|   32|       m_axi|          gmem2|       pointer|
+|m_axi_gmem2_0_ARSIZE    |  out|    3|       m_axi|          gmem2|       pointer|
+|m_axi_gmem2_0_ARBURST   |  out|    2|       m_axi|          gmem2|       pointer|
+|m_axi_gmem2_0_ARLOCK    |  out|    2|       m_axi|          gmem2|       pointer|
+|m_axi_gmem2_0_ARCACHE   |  out|    4|       m_axi|          gmem2|       pointer|
+|m_axi_gmem2_0_ARPROT    |  out|    3|       m_axi|          gmem2|       pointer|
+|m_axi_gmem2_0_ARQOS     |  out|    4|       m_axi|          gmem2|       pointer|
+|m_axi_gmem2_0_ARREGION  |  out|    4|       m_axi|          gmem2|       pointer|
+|m_axi_gmem2_0_ARUSER    |  out|    1|       m_axi|          gmem2|       pointer|
+|m_axi_gmem2_0_RVALID    |   in|    1|       m_axi|          gmem2|       pointer|
+|m_axi_gmem2_0_RREADY    |  out|    1|       m_axi|          gmem2|       pointer|
+|m_axi_gmem2_0_RDATA     |   in|  128|       m_axi|          gmem2|       pointer|
+|m_axi_gmem2_0_RLAST     |   in|    1|       m_axi|          gmem2|       pointer|
+|m_axi_gmem2_0_RID       |   in|    1|       m_axi|          gmem2|       pointer|
+|m_axi_gmem2_0_RFIFONUM  |   in|    9|       m_axi|          gmem2|       pointer|
+|m_axi_gmem2_0_RUSER     |   in|    1|       m_axi|          gmem2|       pointer|
+|m_axi_gmem2_0_RRESP     |   in|    2|       m_axi|          gmem2|       pointer|
+|m_axi_gmem2_0_BVALID    |   in|    1|       m_axi|          gmem2|       pointer|
+|m_axi_gmem2_0_BREADY    |  out|    1|       m_axi|          gmem2|       pointer|
+|m_axi_gmem2_0_BRESP     |   in|    2|       m_axi|          gmem2|       pointer|
+|m_axi_gmem2_0_BID       |   in|    1|       m_axi|          gmem2|       pointer|
+|m_axi_gmem2_0_BUSER     |   in|    1|       m_axi|          gmem2|       pointer|
+|img_buf                 |   in|   64|     ap_none|        img_buf|        scalar|
+|curve_buf               |   in|   64|     ap_none|      curve_buf|        scalar|
+|height                  |   in|    9|     ap_none|         height|        scalar|
+|width                   |   in|   10|     ap_none|          width|        scalar|
++------------------------+-----+-----+------------+---------------+--------------+
+

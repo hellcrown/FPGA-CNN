@@ -1,0 +1,158 @@
+
+
+================================================================
+== Vitis HLS Report for 'enhance_image_Pipeline_VITIS_LOOP_833_1'
+================================================================
+* Date:           Tue Feb 24 18:22:56 2026
+
+* Version:        2024.2 (Build 5238294 on Nov  8 2024)
+* Project:        zero_dce_prj
+* Solution:       solution1 (Vivado IP Flow Target)
+* Product family: zynq
+* Target device:  xc7z020-clg400-1
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+---------+----------+------------+
+    |  Clock |  Target | Estimated| Uncertainty|
+    +--------+---------+----------+------------+
+    |ap_clk  |  7.50 ns|  5.475 ns|     2.03 ns|
+    +--------+---------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+-----------+----------+-----+--------+------------------------------------------------+
+    |  Latency (cycles) |  Latency (absolute)  |   Interval   |                    Pipeline                    |
+    |   min   |   max   |    min    |    max   | min |   max  |                      Type                      |
+    +---------+---------+-----------+----------+-----+--------+------------------------------------------------+
+    |        4|   192003|  30.000 ns|  1.440 ms|    2|  192001|  loop auto-rewind stp (delay=0 clock cycles(s))|
+    +---------+---------+-----------+----------+-----+--------+------------------------------------------------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        +--------------------+---------+---------+----------+-----------+-----------+------------+----------+
+        |                    |  Latency (cycles) | Iteration|  Initiation Interval  |    Trip    |          |
+        |      Loop Name     |   min   |   max   |  Latency |  achieved |   target  |    Count   | Pipelined|
+        +--------------------+---------+---------+----------+-----------+-----------+------------+----------+
+        |- VITIS_LOOP_833_1  |        2|   192001|         3|          1|          1|  1 ~ 192000|       yes|
+        +--------------------+---------+---------+----------+-----------+-----------+------------+----------+
+
+============================================================
++ Verbose Summary: Synthesis Manager
+============================================================
+InlineROM: 1
+ExposeGlobal: 0
+============================================================
++ Verbose Summary: CDFG Model
+============================================================
+IsTopModel: 0
+ResetActiveHigh: 1
+IsCombinational: 0
+IsDatapathOnly: 0
+HasWiredReturn: 1
+HasMFsm: 2
+HasVarLatency: 1
+IsPipeline: 0
+IsRtlPipelined: 0
+IsInstanceOverlapped: 0
+IsDontTouch: 0
+HasImplIP: 0
+IsGatedGlobalClock: 0
+
++ Individual pipeline summary: 
+  * Pipeline-0: initiation interval (II) = 1, depth = 3
+
+
+============================================================
++ Verbose Summary: Schedule
+============================================================
+* Number of FSM states : 3
+* Pipeline : 1
+  Pipeline-0 : II = 1, D = 3, States = { 1 2 3 }
+* Dataflow Pipeline: 0
+
+* FSM state transitions: 
+1 --> 2 
+2 --> 3 
+3 --> 
+
+* FSM state operations: 
+
+State 1 <SV = 0> <Delay = 5.31>
+ST_1 : Operation 6 [1/1] (0.00ns)   --->   "%w = alloca i32 1" [code/zero_dce.cpp:833]   --->   Operation 6 'alloca' 'w' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 7 [1/1] (0.00ns)   --->   "%sext_ln833_1_read = read i62 @_ssdm_op_Read.ap_auto.i62, i62 %sext_ln833_1"   --->   Operation 7 'read' 'sext_ln833_1_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 8 [1/1] (0.00ns)   --->   "%sext_ln833_read = read i62 @_ssdm_op_Read.ap_auto.i62, i62 %sext_ln833"   --->   Operation 8 'read' 'sext_ln833_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 9 [1/1] (0.00ns)   --->   "%trunc_ln_read = read i18 @_ssdm_op_Read.ap_auto.i18, i18 %trunc_ln"   --->   Operation 9 'read' 'trunc_ln_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 10 [1/1] (0.00ns)   --->   "%sext_ln833_1_cast = sext i62 %sext_ln833_1_read"   --->   Operation 10 'sext' 'sext_ln833_1_cast' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 11 [1/1] (0.00ns)   --->   "%sext_ln833_cast = sext i62 %sext_ln833_read"   --->   Operation 11 'sext' 'sext_ln833_cast' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 12 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i32 %gmem_out, void @empty_33, i32 0, i32 0, void @empty_7, i32 0, i32 192000, void @empty_4, void @empty_5, void @empty_7, i32 16, i32 16, i32 16, i32 16, void @empty_7, void @empty_7, i32 4294967295, i32 0, i32 0"   --->   Operation 12 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 13 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i32 %gmem_in, void @empty_33, i32 0, i32 0, void @empty_7, i32 0, i32 192000, void @empty_31, void @empty_5, void @empty_7, i32 16, i32 16, i32 16, i32 16, void @empty_7, void @empty_7, i32 4294967295, i32 0, i32 0"   --->   Operation 13 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 14 [1/1] (1.58ns)   --->   "%store_ln833 = store i18 0, i18 %w" [code/zero_dce.cpp:833]   --->   Operation 14 'store' 'store_ln833' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 15 [1/1] (0.00ns)   --->   "%br_ln0 = br void %for.inc"   --->   Operation 15 'br' 'br_ln0' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 16 [1/1] (0.00ns)   --->   "%w_1 = load i18 %w" [code/zero_dce.cpp:833]   --->   Operation 16 'load' 'w_1' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 17 [1/1] (2.13ns)   --->   "%icmp_ln833 = icmp_eq  i18 %w_1, i18 %trunc_ln_read" [code/zero_dce.cpp:833]   --->   Operation 17 'icmp' 'icmp_ln833' <Predicate = true> <Delay = 2.13> <CoreInst = "Cmp">   --->   Core 9 'Cmp' <Latency = 0> <II = 1> <Delay = 2.13> <FuncUnit> <Opcode : 'seteq' 'setne' 'setle' 'setge' 'setlt' 'setgt'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 18 [1/1] (0.00ns)   --->   "%speclooptripcount_ln0 = speclooptripcount void @_ssdm_op_SpecLoopTripCount, i64 1, i64 192000, i64 0"   --->   Operation 18 'speclooptripcount' 'speclooptripcount_ln0' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 19 [1/1] (2.13ns)   --->   "%add_ln833 = add i18 %w_1, i18 1" [code/zero_dce.cpp:833]   --->   Operation 19 'add' 'add_ln833' <Predicate = true> <Delay = 2.13> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 2.13> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 20 [1/1] (0.00ns)   --->   "%br_ln833 = br i1 %icmp_ln833, void %for.inc.split, void %for.end.loopexit.exitStub" [code/zero_dce.cpp:833]   --->   Operation 20 'br' 'br_ln833' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 21 [1/1] (1.58ns)   --->   "%store_ln833 = store i18 %add_ln833, i18 %w" [code/zero_dce.cpp:833]   --->   Operation 21 'store' 'store_ln833' <Predicate = (!icmp_ln833)> <Delay = 1.58>
+
+State 2 <SV = 1> <Delay = 5.47>
+ST_2 : Operation 22 [1/1] (0.00ns)   --->   "%gmem_in_addr = getelementptr i32 %gmem_in, i64 %sext_ln833_cast" [code/zero_dce.cpp:833]   --->   Operation 22 'getelementptr' 'gmem_in_addr' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 23 [1/1] (5.47ns)   --->   "%gmem_in_addr_read = read i32 @_ssdm_op_Read.m_axi.p1i32, i32 %gmem_in_addr" [code/zero_dce.cpp:836]   --->   Operation 23 'read' 'gmem_in_addr_read' <Predicate = true> <Delay = 5.47> <CoreInst = "m_axi">   --->   Core 111 'm_axi' <Latency = 3> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_2 : Operation 29 [1/1] (1.58ns)   --->   "%ret_ln0 = ret"   --->   Operation 29 'ret' 'ret_ln0' <Predicate = (icmp_ln833)> <Delay = 1.58>
+
+State 3 <SV = 2> <Delay = 5.47>
+ST_3 : Operation 24 [1/1] (0.00ns)   --->   "%gmem_out_addr = getelementptr i32 %gmem_out, i64 %sext_ln833_1_cast" [code/zero_dce.cpp:833]   --->   Operation 24 'getelementptr' 'gmem_out_addr' <Predicate = true> <Delay = 0.00>
+ST_3 : Operation 25 [1/1] (0.00ns)   --->   "%specpipeline_ln834 = specpipeline void @_ssdm_op_SpecPipeline, i32 1, i32 0, i32 0, i32 0, void @empty_7" [code/zero_dce.cpp:834]   --->   Operation 25 'specpipeline' 'specpipeline_ln834' <Predicate = true> <Delay = 0.00>
+ST_3 : Operation 26 [1/1] (0.00ns)   --->   "%specloopname_ln833 = specloopname void @_ssdm_op_SpecLoopName, void @empty_34" [code/zero_dce.cpp:833]   --->   Operation 26 'specloopname' 'specloopname_ln833' <Predicate = true> <Delay = 0.00>
+ST_3 : Operation 27 [1/1] (5.47ns)   --->   "%write_ln836 = write void @_ssdm_op_Write.m_axi.p1i32, i32 %gmem_out_addr, i32 %gmem_in_addr_read, i4 15" [code/zero_dce.cpp:836]   --->   Operation 27 'write' 'write_ln836' <Predicate = true> <Delay = 5.47> <CoreInst = "m_axi">   --->   Core 111 'm_axi' <Latency = 5> <II = 1> <Delay = 1.00> <Adapter> <Opcode : 'read' 'write' 'readreq' 'writereq' 'writeresp'>
+ST_3 : Operation 28 [1/1] (0.00ns)   --->   "%br_ln833 = br void %for.inc" [code/zero_dce.cpp:833]   --->   Operation 28 'br' 'br_ln833' <Predicate = true> <Delay = 0.00>
+
+
+============================================================
++ Verbose Summary: Timing violations
+============================================================
+Target clock period: 7.500ns, clock uncertainty: 2.025ns.
+
+ <State 1>: 5.312ns
+The critical path consists of the following:
+	'store' operation 0 bit ('store_ln833', code/zero_dce.cpp:833) of constant 0 on local variable 'w', code/zero_dce.cpp:833 [14]  (1.588 ns)
+	'load' operation 18 bit ('w', code/zero_dce.cpp:833) on local variable 'w', code/zero_dce.cpp:833 [17]  (0.000 ns)
+	'icmp' operation 1 bit ('icmp_ln833', code/zero_dce.cpp:833) [18]  (2.136 ns)
+	'store' operation 0 bit ('store_ln833', code/zero_dce.cpp:833) of variable 'add_ln833', code/zero_dce.cpp:833 on local variable 'w', code/zero_dce.cpp:833 [29]  (1.588 ns)
+
+ <State 2>: 5.475ns
+The critical path consists of the following:
+	'getelementptr' operation 32 bit ('gmem_in_addr', code/zero_dce.cpp:833) [23]  (0.000 ns)
+	bus read operation ('gmem_in_addr_read', code/zero_dce.cpp:836) on port 'gmem_in' (code/zero_dce.cpp:836) [27]  (5.475 ns)
+
+ <State 3>: 5.475ns
+The critical path consists of the following:
+	'getelementptr' operation 32 bit ('gmem_out_addr', code/zero_dce.cpp:833) [24]  (0.000 ns)
+	bus write operation ('write_ln836', code/zero_dce.cpp:836) on port 'gmem_out' (code/zero_dce.cpp:836) [28]  (5.475 ns)
+
+
+============================================================
++ Verbose Summary: Binding
+============================================================
+N/A
+* FSMD analyzer results:
+  - Output states:
+ - Input state : 
+  - Chain level:
+	State 1
+	State 2
+	State 3
+
+
+============================================================
++ Verbose Summary: Datapath Resource usage 
+============================================================
+N/A

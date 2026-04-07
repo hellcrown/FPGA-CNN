@@ -1,0 +1,458 @@
+
+
+================================================================
+== Vitis HLS Report for 'depthwise_3x3_linebuffer_200_16_Pipeline_VITIS_LOOP_520_6'
+================================================================
+* Date:           Wed Feb 25 10:10:08 2026
+
+* Version:        2024.2 (Build 5238294 on Nov  8 2024)
+* Project:        zero_dce_prj
+* Solution:       solution1 (Vivado IP Flow Target)
+* Product family: zynq
+* Target device:  xc7z020-clg400-1
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+----------+----------+------------+
+    |  Clock |  Target  | Estimated| Uncertainty|
+    +--------+----------+----------+------------+
+    |ap_clk  |  10.00 ns|  4.956 ns|     2.70 ns|
+    +--------+----------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-----+-----+------------------------------------------------+
+    |  Latency (cycles) |  Latency (absolute) |  Interval |                    Pipeline                    |
+    |   min   |   max   |    min   |    max   | min | max |                      Type                      |
+    +---------+---------+----------+----------+-----+-----+------------------------------------------------+
+    |       10|       10|  0.100 us|  0.100 us|    9|    9|  loop auto-rewind stp (delay=0 clock cycles(s))|
+    +---------+---------+----------+----------+-----+-----+------------------------------------------------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        +--------------------+---------+---------+----------+-----------+-----------+------+----------+
+        |                    |  Latency (cycles) | Iteration|  Initiation Interval  | Trip |          |
+        |      Loop Name     |   min   |   max   |  Latency |  achieved |   target  | Count| Pipelined|
+        +--------------------+---------+---------+----------+-----------+-----------+------+----------+
+        |- VITIS_LOOP_520_6  |        8|        8|         2|          1|          1|     8|       yes|
+        +--------------------+---------+---------+----------+-----------+-----------+------+----------+
+
+============================================================
++ Verbose Summary: Synthesis Manager
+============================================================
+InlineROM: 1
+ExposeGlobal: 0
+============================================================
++ Verbose Summary: CDFG Model
+============================================================
+IsTopModel: 0
+ResetActiveHigh: 1
+IsCombinational: 0
+IsDatapathOnly: 0
+HasWiredReturn: 1
+HasMFsm: 2
+HasVarLatency: 1
+IsPipeline: 0
+IsRtlPipelined: 0
+IsInstanceOverlapped: 0
+IsDontTouch: 0
+HasImplIP: 0
+IsGatedGlobalClock: 0
+
++ Individual pipeline summary: 
+  * Pipeline-0: initiation interval (II) = 1, depth = 2
+
+
+============================================================
++ Verbose Summary: Schedule
+============================================================
+* Number of FSM states : 2
+* Pipeline : 1
+  Pipeline-0 : II = 1, D = 2, States = { 1 2 }
+* Dataflow Pipeline: 0
+
+* FSM state transitions: 
+1 --> 2 
+2 --> 
+
+* FSM state operations: 
+
+State 1 <SV = 0> <Delay = 4.95>
+ST_1 : Operation 5 [1/1] (0.00ns)   --->   "%ch = alloca i32 1" [code/zero_dce.cpp:520]   --->   Operation 5 'alloca' 'ch' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 6 [1/1] (0.00ns)   --->   "%window_540 = alloca i32 1"   --->   Operation 6 'alloca' 'window_540' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 7 [1/1] (0.00ns)   --->   "%window_541 = alloca i32 1"   --->   Operation 7 'alloca' 'window_541' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 8 [1/1] (0.00ns)   --->   "%window_542 = alloca i32 1"   --->   Operation 8 'alloca' 'window_542' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 9 [1/1] (0.00ns)   --->   "%window_543 = alloca i32 1"   --->   Operation 9 'alloca' 'window_543' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 10 [1/1] (0.00ns)   --->   "%window_544 = alloca i32 1"   --->   Operation 10 'alloca' 'window_544' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 11 [1/1] (0.00ns)   --->   "%window_545 = alloca i32 1"   --->   Operation 11 'alloca' 'window_545' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 12 [1/1] (0.00ns)   --->   "%window_546 = alloca i32 1"   --->   Operation 12 'alloca' 'window_546' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 13 [1/1] (0.00ns)   --->   "%window_547 = alloca i32 1"   --->   Operation 13 'alloca' 'window_547' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 14 [1/1] (0.00ns)   --->   "%window_548 = alloca i32 1"   --->   Operation 14 'alloca' 'window_548' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 15 [1/1] (0.00ns)   --->   "%window_549 = alloca i32 1"   --->   Operation 15 'alloca' 'window_549' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 16 [1/1] (0.00ns)   --->   "%window_550 = alloca i32 1"   --->   Operation 16 'alloca' 'window_550' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 17 [1/1] (0.00ns)   --->   "%window_551 = alloca i32 1"   --->   Operation 17 'alloca' 'window_551' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 18 [1/1] (0.00ns)   --->   "%window_552 = alloca i32 1"   --->   Operation 18 'alloca' 'window_552' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 19 [1/1] (0.00ns)   --->   "%window_553 = alloca i32 1"   --->   Operation 19 'alloca' 'window_553' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 20 [1/1] (0.00ns)   --->   "%window_554 = alloca i32 1"   --->   Operation 20 'alloca' 'window_554' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 21 [1/1] (0.00ns)   --->   "%window_555 = alloca i32 1"   --->   Operation 21 'alloca' 'window_555' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 22 [1/1] (0.00ns)   --->   "%window_556 = alloca i32 1"   --->   Operation 22 'alloca' 'window_556' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 23 [1/1] (0.00ns)   --->   "%window_557 = alloca i32 1"   --->   Operation 23 'alloca' 'window_557' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 24 [1/1] (0.00ns)   --->   "%window_558 = alloca i32 1"   --->   Operation 24 'alloca' 'window_558' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 25 [1/1] (0.00ns)   --->   "%window_559 = alloca i32 1"   --->   Operation 25 'alloca' 'window_559' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 26 [1/1] (0.00ns)   --->   "%window_560 = alloca i32 1"   --->   Operation 26 'alloca' 'window_560' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 27 [1/1] (0.00ns)   --->   "%window_561 = alloca i32 1"   --->   Operation 27 'alloca' 'window_561' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 28 [1/1] (0.00ns)   --->   "%window_562 = alloca i32 1"   --->   Operation 28 'alloca' 'window_562' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 29 [1/1] (0.00ns)   --->   "%window_563 = alloca i32 1"   --->   Operation 29 'alloca' 'window_563' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 30 [1/1] (0.00ns)   --->   "%window_564 = alloca i32 1"   --->   Operation 30 'alloca' 'window_564' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 31 [1/1] (0.00ns)   --->   "%window_565 = alloca i32 1"   --->   Operation 31 'alloca' 'window_565' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 32 [1/1] (0.00ns)   --->   "%window_566 = alloca i32 1"   --->   Operation 32 'alloca' 'window_566' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 33 [1/1] (0.00ns)   --->   "%window_567 = alloca i32 1"   --->   Operation 33 'alloca' 'window_567' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 34 [1/1] (0.00ns)   --->   "%window_568 = alloca i32 1"   --->   Operation 34 'alloca' 'window_568' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 35 [1/1] (0.00ns)   --->   "%window_569 = alloca i32 1"   --->   Operation 35 'alloca' 'window_569' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 36 [1/1] (0.00ns)   --->   "%window_570 = alloca i32 1"   --->   Operation 36 'alloca' 'window_570' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 37 [1/1] (0.00ns)   --->   "%window_571 = alloca i32 1"   --->   Operation 37 'alloca' 'window_571' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 38 [1/1] (0.00ns)   --->   "%window_572 = alloca i32 1"   --->   Operation 38 'alloca' 'window_572' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 39 [1/1] (0.00ns)   --->   "%window_573 = alloca i32 1"   --->   Operation 39 'alloca' 'window_573' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 40 [1/1] (0.00ns)   --->   "%window_574 = alloca i32 1"   --->   Operation 40 'alloca' 'window_574' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 41 [1/1] (0.00ns)   --->   "%window_575 = alloca i32 1"   --->   Operation 41 'alloca' 'window_575' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 42 [1/1] (0.00ns)   --->   "%window_576 = alloca i32 1"   --->   Operation 42 'alloca' 'window_576' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 43 [1/1] (0.00ns)   --->   "%window_577 = alloca i32 1"   --->   Operation 43 'alloca' 'window_577' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 44 [1/1] (0.00ns)   --->   "%window_578 = alloca i32 1"   --->   Operation 44 'alloca' 'window_578' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 45 [1/1] (0.00ns)   --->   "%window_579 = alloca i32 1"   --->   Operation 45 'alloca' 'window_579' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 46 [1/1] (0.00ns)   --->   "%window_580 = alloca i32 1"   --->   Operation 46 'alloca' 'window_580' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 47 [1/1] (0.00ns)   --->   "%window_581 = alloca i32 1"   --->   Operation 47 'alloca' 'window_581' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 48 [1/1] (0.00ns)   --->   "%window_582 = alloca i32 1"   --->   Operation 48 'alloca' 'window_582' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 49 [1/1] (0.00ns)   --->   "%window_583 = alloca i32 1"   --->   Operation 49 'alloca' 'window_583' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 50 [1/1] (0.00ns)   --->   "%window_584 = alloca i32 1"   --->   Operation 50 'alloca' 'window_584' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 51 [1/1] (0.00ns)   --->   "%window_585 = alloca i32 1"   --->   Operation 51 'alloca' 'window_585' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 52 [1/1] (0.00ns)   --->   "%window_586 = alloca i32 1"   --->   Operation 52 'alloca' 'window_586' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 53 [1/1] (0.00ns)   --->   "%window_587 = alloca i32 1"   --->   Operation 53 'alloca' 'window_587' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 54 [1/1] (0.00ns)   --->   "%window_439_load_read = read i16 @_ssdm_op_Read.ap_auto.i16, i16 %window_439_load"   --->   Operation 54 'read' 'window_439_load_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 55 [1/1] (0.00ns)   --->   "%window_487_load_read = read i16 @_ssdm_op_Read.ap_auto.i16, i16 %window_487_load"   --->   Operation 55 'read' 'window_487_load_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 56 [1/1] (0.00ns)   --->   "%window_535_load_read = read i16 @_ssdm_op_Read.ap_auto.i16, i16 %window_535_load"   --->   Operation 56 'read' 'window_535_load_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 57 [1/1] (0.00ns)   --->   "%window_440_load_read = read i16 @_ssdm_op_Read.ap_auto.i16, i16 %window_440_load"   --->   Operation 57 'read' 'window_440_load_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 58 [1/1] (0.00ns)   --->   "%window_488_load_read = read i16 @_ssdm_op_Read.ap_auto.i16, i16 %window_488_load"   --->   Operation 58 'read' 'window_488_load_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 59 [1/1] (0.00ns)   --->   "%window_536_load_read = read i16 @_ssdm_op_Read.ap_auto.i16, i16 %window_536_load"   --->   Operation 59 'read' 'window_536_load_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 60 [1/1] (0.00ns)   --->   "%window_437_load_read = read i16 @_ssdm_op_Read.ap_auto.i16, i16 %window_437_load"   --->   Operation 60 'read' 'window_437_load_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 61 [1/1] (0.00ns)   --->   "%window_485_load_read = read i16 @_ssdm_op_Read.ap_auto.i16, i16 %window_485_load"   --->   Operation 61 'read' 'window_485_load_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 62 [1/1] (0.00ns)   --->   "%window_533_load_read = read i16 @_ssdm_op_Read.ap_auto.i16, i16 %window_533_load"   --->   Operation 62 'read' 'window_533_load_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 63 [1/1] (0.00ns)   --->   "%window_438_load_read = read i16 @_ssdm_op_Read.ap_auto.i16, i16 %window_438_load"   --->   Operation 63 'read' 'window_438_load_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 64 [1/1] (0.00ns)   --->   "%window_486_load_read = read i16 @_ssdm_op_Read.ap_auto.i16, i16 %window_486_load"   --->   Operation 64 'read' 'window_486_load_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 65 [1/1] (0.00ns)   --->   "%window_534_load_read = read i16 @_ssdm_op_Read.ap_auto.i16, i16 %window_534_load"   --->   Operation 65 'read' 'window_534_load_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 66 [1/1] (0.00ns)   --->   "%window_435_load_read = read i16 @_ssdm_op_Read.ap_auto.i16, i16 %window_435_load"   --->   Operation 66 'read' 'window_435_load_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 67 [1/1] (0.00ns)   --->   "%window_483_load_read = read i16 @_ssdm_op_Read.ap_auto.i16, i16 %window_483_load"   --->   Operation 67 'read' 'window_483_load_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 68 [1/1] (0.00ns)   --->   "%window_531_load_read = read i16 @_ssdm_op_Read.ap_auto.i16, i16 %window_531_load"   --->   Operation 68 'read' 'window_531_load_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 69 [1/1] (0.00ns)   --->   "%window_436_load_1_read = read i16 @_ssdm_op_Read.ap_auto.i16, i16 %window_436_load_1"   --->   Operation 69 'read' 'window_436_load_1_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 70 [1/1] (0.00ns)   --->   "%window_484_load_1_read = read i16 @_ssdm_op_Read.ap_auto.i16, i16 %window_484_load_1"   --->   Operation 70 'read' 'window_484_load_1_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 71 [1/1] (0.00ns)   --->   "%window_532_load_1_read = read i16 @_ssdm_op_Read.ap_auto.i16, i16 %window_532_load_1"   --->   Operation 71 'read' 'window_532_load_1_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 72 [1/1] (0.00ns)   --->   "%window_433_load_read = read i16 @_ssdm_op_Read.ap_auto.i16, i16 %window_433_load"   --->   Operation 72 'read' 'window_433_load_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 73 [1/1] (0.00ns)   --->   "%window_481_load_read = read i16 @_ssdm_op_Read.ap_auto.i16, i16 %window_481_load"   --->   Operation 73 'read' 'window_481_load_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 74 [1/1] (0.00ns)   --->   "%window_529_load_read = read i16 @_ssdm_op_Read.ap_auto.i16, i16 %window_529_load"   --->   Operation 74 'read' 'window_529_load_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 75 [1/1] (0.00ns)   --->   "%window_434_load_1_read = read i16 @_ssdm_op_Read.ap_auto.i16, i16 %window_434_load_1"   --->   Operation 75 'read' 'window_434_load_1_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 76 [1/1] (0.00ns)   --->   "%window_482_load_1_read = read i16 @_ssdm_op_Read.ap_auto.i16, i16 %window_482_load_1"   --->   Operation 76 'read' 'window_482_load_1_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 77 [1/1] (0.00ns)   --->   "%window_530_load_1_read = read i16 @_ssdm_op_Read.ap_auto.i16, i16 %window_530_load_1"   --->   Operation 77 'read' 'window_530_load_1_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 78 [1/1] (0.00ns)   --->   "%window_431_load_read = read i16 @_ssdm_op_Read.ap_auto.i16, i16 %window_431_load"   --->   Operation 78 'read' 'window_431_load_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 79 [1/1] (0.00ns)   --->   "%window_479_load_read = read i16 @_ssdm_op_Read.ap_auto.i16, i16 %window_479_load"   --->   Operation 79 'read' 'window_479_load_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 80 [1/1] (0.00ns)   --->   "%window_527_load_read = read i16 @_ssdm_op_Read.ap_auto.i16, i16 %window_527_load"   --->   Operation 80 'read' 'window_527_load_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 81 [1/1] (0.00ns)   --->   "%window_432_load_1_read = read i16 @_ssdm_op_Read.ap_auto.i16, i16 %window_432_load_1"   --->   Operation 81 'read' 'window_432_load_1_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 82 [1/1] (0.00ns)   --->   "%window_480_load_1_read = read i16 @_ssdm_op_Read.ap_auto.i16, i16 %window_480_load_1"   --->   Operation 82 'read' 'window_480_load_1_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 83 [1/1] (0.00ns)   --->   "%window_528_load_1_read = read i16 @_ssdm_op_Read.ap_auto.i16, i16 %window_528_load_1"   --->   Operation 83 'read' 'window_528_load_1_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 84 [1/1] (0.00ns)   --->   "%window_429_load_1_read = read i16 @_ssdm_op_Read.ap_auto.i16, i16 %window_429_load_1"   --->   Operation 84 'read' 'window_429_load_1_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 85 [1/1] (0.00ns)   --->   "%window_477_load_1_read = read i16 @_ssdm_op_Read.ap_auto.i16, i16 %window_477_load_1"   --->   Operation 85 'read' 'window_477_load_1_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 86 [1/1] (0.00ns)   --->   "%window_525_load_1_read = read i16 @_ssdm_op_Read.ap_auto.i16, i16 %window_525_load_1"   --->   Operation 86 'read' 'window_525_load_1_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 87 [1/1] (0.00ns)   --->   "%window_430_load_1_read = read i16 @_ssdm_op_Read.ap_auto.i16, i16 %window_430_load_1"   --->   Operation 87 'read' 'window_430_load_1_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 88 [1/1] (0.00ns)   --->   "%window_478_load_1_read = read i16 @_ssdm_op_Read.ap_auto.i16, i16 %window_478_load_1"   --->   Operation 88 'read' 'window_478_load_1_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 89 [1/1] (0.00ns)   --->   "%window_526_load_1_read = read i16 @_ssdm_op_Read.ap_auto.i16, i16 %window_526_load_1"   --->   Operation 89 'read' 'window_526_load_1_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 90 [1/1] (0.00ns)   --->   "%window_427_load_1_read = read i16 @_ssdm_op_Read.ap_auto.i16, i16 %window_427_load_1"   --->   Operation 90 'read' 'window_427_load_1_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 91 [1/1] (0.00ns)   --->   "%window_475_load_1_read = read i16 @_ssdm_op_Read.ap_auto.i16, i16 %window_475_load_1"   --->   Operation 91 'read' 'window_475_load_1_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 92 [1/1] (0.00ns)   --->   "%window_523_load_1_read = read i16 @_ssdm_op_Read.ap_auto.i16, i16 %window_523_load_1"   --->   Operation 92 'read' 'window_523_load_1_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 93 [1/1] (0.00ns)   --->   "%window_428_load_1_read = read i16 @_ssdm_op_Read.ap_auto.i16, i16 %window_428_load_1"   --->   Operation 93 'read' 'window_428_load_1_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 94 [1/1] (0.00ns)   --->   "%window_476_load_1_read = read i16 @_ssdm_op_Read.ap_auto.i16, i16 %window_476_load_1"   --->   Operation 94 'read' 'window_476_load_1_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 95 [1/1] (0.00ns)   --->   "%window_524_load_1_read = read i16 @_ssdm_op_Read.ap_auto.i16, i16 %window_524_load_1"   --->   Operation 95 'read' 'window_524_load_1_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 96 [1/1] (0.00ns)   --->   "%window_441_load_read = read i16 @_ssdm_op_Read.ap_auto.i16, i16 %window_441_load"   --->   Operation 96 'read' 'window_441_load_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 97 [1/1] (0.00ns)   --->   "%window_489_load_read = read i16 @_ssdm_op_Read.ap_auto.i16, i16 %window_489_load"   --->   Operation 97 'read' 'window_489_load_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 98 [1/1] (0.00ns)   --->   "%window_537_load_read = read i16 @_ssdm_op_Read.ap_auto.i16, i16 %window_537_load"   --->   Operation 98 'read' 'window_537_load_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 99 [1/1] (0.00ns)   --->   "%window_442_load_read = read i16 @_ssdm_op_Read.ap_auto.i16, i16 %window_442_load"   --->   Operation 99 'read' 'window_442_load_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 100 [1/1] (0.00ns)   --->   "%window_490_load_read = read i16 @_ssdm_op_Read.ap_auto.i16, i16 %window_490_load"   --->   Operation 100 'read' 'window_490_load_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 101 [1/1] (0.00ns)   --->   "%window_538_load_read = read i16 @_ssdm_op_Read.ap_auto.i16, i16 %window_538_load"   --->   Operation 101 'read' 'window_538_load_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 102 [1/1] (1.58ns)   --->   "%store_ln0 = store i16 %window_538_load_read, i16 %window_587"   --->   Operation 102 'store' 'store_ln0' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 103 [1/1] (1.58ns)   --->   "%store_ln0 = store i16 %window_490_load_read, i16 %window_586"   --->   Operation 103 'store' 'store_ln0' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 104 [1/1] (1.58ns)   --->   "%store_ln0 = store i16 %window_442_load_read, i16 %window_585"   --->   Operation 104 'store' 'store_ln0' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 105 [1/1] (1.58ns)   --->   "%store_ln0 = store i16 %window_537_load_read, i16 %window_584"   --->   Operation 105 'store' 'store_ln0' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 106 [1/1] (1.58ns)   --->   "%store_ln0 = store i16 %window_489_load_read, i16 %window_583"   --->   Operation 106 'store' 'store_ln0' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 107 [1/1] (1.58ns)   --->   "%store_ln0 = store i16 %window_441_load_read, i16 %window_582"   --->   Operation 107 'store' 'store_ln0' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 108 [1/1] (1.58ns)   --->   "%store_ln0 = store i16 %window_524_load_1_read, i16 %window_581"   --->   Operation 108 'store' 'store_ln0' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 109 [1/1] (1.58ns)   --->   "%store_ln0 = store i16 %window_476_load_1_read, i16 %window_580"   --->   Operation 109 'store' 'store_ln0' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 110 [1/1] (1.58ns)   --->   "%store_ln0 = store i16 %window_428_load_1_read, i16 %window_579"   --->   Operation 110 'store' 'store_ln0' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 111 [1/1] (1.58ns)   --->   "%store_ln0 = store i16 %window_523_load_1_read, i16 %window_578"   --->   Operation 111 'store' 'store_ln0' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 112 [1/1] (1.58ns)   --->   "%store_ln0 = store i16 %window_475_load_1_read, i16 %window_577"   --->   Operation 112 'store' 'store_ln0' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 113 [1/1] (1.58ns)   --->   "%store_ln0 = store i16 %window_427_load_1_read, i16 %window_576"   --->   Operation 113 'store' 'store_ln0' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 114 [1/1] (1.58ns)   --->   "%store_ln0 = store i16 %window_526_load_1_read, i16 %window_575"   --->   Operation 114 'store' 'store_ln0' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 115 [1/1] (1.58ns)   --->   "%store_ln0 = store i16 %window_478_load_1_read, i16 %window_574"   --->   Operation 115 'store' 'store_ln0' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 116 [1/1] (1.58ns)   --->   "%store_ln0 = store i16 %window_430_load_1_read, i16 %window_573"   --->   Operation 116 'store' 'store_ln0' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 117 [1/1] (1.58ns)   --->   "%store_ln0 = store i16 %window_525_load_1_read, i16 %window_572"   --->   Operation 117 'store' 'store_ln0' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 118 [1/1] (1.58ns)   --->   "%store_ln0 = store i16 %window_477_load_1_read, i16 %window_571"   --->   Operation 118 'store' 'store_ln0' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 119 [1/1] (1.58ns)   --->   "%store_ln0 = store i16 %window_429_load_1_read, i16 %window_570"   --->   Operation 119 'store' 'store_ln0' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 120 [1/1] (1.58ns)   --->   "%store_ln0 = store i16 %window_528_load_1_read, i16 %window_569"   --->   Operation 120 'store' 'store_ln0' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 121 [1/1] (1.58ns)   --->   "%store_ln0 = store i16 %window_480_load_1_read, i16 %window_568"   --->   Operation 121 'store' 'store_ln0' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 122 [1/1] (1.58ns)   --->   "%store_ln0 = store i16 %window_432_load_1_read, i16 %window_567"   --->   Operation 122 'store' 'store_ln0' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 123 [1/1] (1.58ns)   --->   "%store_ln0 = store i16 %window_527_load_read, i16 %window_566"   --->   Operation 123 'store' 'store_ln0' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 124 [1/1] (1.58ns)   --->   "%store_ln0 = store i16 %window_479_load_read, i16 %window_565"   --->   Operation 124 'store' 'store_ln0' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 125 [1/1] (1.58ns)   --->   "%store_ln0 = store i16 %window_431_load_read, i16 %window_564"   --->   Operation 125 'store' 'store_ln0' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 126 [1/1] (1.58ns)   --->   "%store_ln0 = store i16 %window_530_load_1_read, i16 %window_563"   --->   Operation 126 'store' 'store_ln0' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 127 [1/1] (1.58ns)   --->   "%store_ln0 = store i16 %window_482_load_1_read, i16 %window_562"   --->   Operation 127 'store' 'store_ln0' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 128 [1/1] (1.58ns)   --->   "%store_ln0 = store i16 %window_434_load_1_read, i16 %window_561"   --->   Operation 128 'store' 'store_ln0' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 129 [1/1] (1.58ns)   --->   "%store_ln0 = store i16 %window_529_load_read, i16 %window_560"   --->   Operation 129 'store' 'store_ln0' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 130 [1/1] (1.58ns)   --->   "%store_ln0 = store i16 %window_481_load_read, i16 %window_559"   --->   Operation 130 'store' 'store_ln0' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 131 [1/1] (1.58ns)   --->   "%store_ln0 = store i16 %window_433_load_read, i16 %window_558"   --->   Operation 131 'store' 'store_ln0' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 132 [1/1] (1.58ns)   --->   "%store_ln0 = store i16 %window_532_load_1_read, i16 %window_557"   --->   Operation 132 'store' 'store_ln0' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 133 [1/1] (1.58ns)   --->   "%store_ln0 = store i16 %window_484_load_1_read, i16 %window_556"   --->   Operation 133 'store' 'store_ln0' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 134 [1/1] (1.58ns)   --->   "%store_ln0 = store i16 %window_436_load_1_read, i16 %window_555"   --->   Operation 134 'store' 'store_ln0' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 135 [1/1] (1.58ns)   --->   "%store_ln0 = store i16 %window_531_load_read, i16 %window_554"   --->   Operation 135 'store' 'store_ln0' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 136 [1/1] (1.58ns)   --->   "%store_ln0 = store i16 %window_483_load_read, i16 %window_553"   --->   Operation 136 'store' 'store_ln0' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 137 [1/1] (1.58ns)   --->   "%store_ln0 = store i16 %window_435_load_read, i16 %window_552"   --->   Operation 137 'store' 'store_ln0' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 138 [1/1] (1.58ns)   --->   "%store_ln0 = store i16 %window_534_load_read, i16 %window_551"   --->   Operation 138 'store' 'store_ln0' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 139 [1/1] (1.58ns)   --->   "%store_ln0 = store i16 %window_486_load_read, i16 %window_550"   --->   Operation 139 'store' 'store_ln0' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 140 [1/1] (1.58ns)   --->   "%store_ln0 = store i16 %window_438_load_read, i16 %window_549"   --->   Operation 140 'store' 'store_ln0' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 141 [1/1] (1.58ns)   --->   "%store_ln0 = store i16 %window_533_load_read, i16 %window_548"   --->   Operation 141 'store' 'store_ln0' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 142 [1/1] (1.58ns)   --->   "%store_ln0 = store i16 %window_485_load_read, i16 %window_547"   --->   Operation 142 'store' 'store_ln0' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 143 [1/1] (1.58ns)   --->   "%store_ln0 = store i16 %window_437_load_read, i16 %window_546"   --->   Operation 143 'store' 'store_ln0' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 144 [1/1] (1.58ns)   --->   "%store_ln0 = store i16 %window_536_load_read, i16 %window_545"   --->   Operation 144 'store' 'store_ln0' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 145 [1/1] (1.58ns)   --->   "%store_ln0 = store i16 %window_488_load_read, i16 %window_544"   --->   Operation 145 'store' 'store_ln0' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 146 [1/1] (1.58ns)   --->   "%store_ln0 = store i16 %window_440_load_read, i16 %window_543"   --->   Operation 146 'store' 'store_ln0' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 147 [1/1] (1.58ns)   --->   "%store_ln0 = store i16 %window_535_load_read, i16 %window_542"   --->   Operation 147 'store' 'store_ln0' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 148 [1/1] (1.58ns)   --->   "%store_ln0 = store i16 %window_487_load_read, i16 %window_541"   --->   Operation 148 'store' 'store_ln0' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 149 [1/1] (1.58ns)   --->   "%store_ln0 = store i16 %window_439_load_read, i16 %window_540"   --->   Operation 149 'store' 'store_ln0' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 150 [1/1] (1.58ns)   --->   "%store_ln520 = store i5 0, i5 %ch" [code/zero_dce.cpp:520]   --->   Operation 150 'store' 'store_ln520' <Predicate = true> <Delay = 1.58>
+ST_1 : Operation 151 [1/1] (0.00ns)   --->   "%br_ln0 = br void %for.inc111.i"   --->   Operation 151 'br' 'br_ln0' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 152 [1/1] (0.00ns)   --->   "%ch_2 = load i5 %ch" [code/zero_dce.cpp:520]   --->   Operation 152 'load' 'ch_2' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 153 [1/1] (0.00ns)   --->   "%tmp = bitselect i1 @_ssdm_op_BitSelect.i1.i5.i32, i5 %ch_2, i32 4" [code/zero_dce.cpp:520]   --->   Operation 153 'bitselect' 'tmp' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 154 [1/1] (0.00ns)   --->   "%br_ln520 = br i1 %tmp, void %for.inc111.split.i, void %for.end113.i.exitStub" [code/zero_dce.cpp:520]   --->   Operation 154 'br' 'br_ln520' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 155 [1/1] (0.00ns)   --->   "%zext_ln520 = zext i5 %ch_2" [code/zero_dce.cpp:520]   --->   Operation 155 'zext' 'zext_ln520' <Predicate = (!tmp)> <Delay = 0.00>
+ST_1 : Operation 156 [1/1] (0.00ns)   --->   "%trunc_ln520 = trunc i5 %ch_2" [code/zero_dce.cpp:520]   --->   Operation 156 'trunc' 'trunc_ln520' <Predicate = (!tmp)> <Delay = 0.00>
+ST_1 : Operation 157 [1/1] (0.00ns)   --->   "%top_pixel_addr = getelementptr i16 %top_pixel, i64 0, i64 %zext_ln520" [code/zero_dce.cpp:522]   --->   Operation 157 'getelementptr' 'top_pixel_addr' <Predicate = (!tmp)> <Delay = 0.00>
+ST_1 : Operation 158 [2/2] (2.32ns)   --->   "%top_pixel_load = load i4 %top_pixel_addr" [code/zero_dce.cpp:522]   --->   Operation 158 'load' 'top_pixel_load' <Predicate = (!tmp)> <Delay = 2.32> <CoreInst = "RAM">   --->   Core 81 'RAM' <Latency = 1> <II = 1> <Delay = 2.32> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 16> <RAM>
+ST_1 : Operation 159 [1/1] (0.00ns)   --->   "%mid_pixel_addr = getelementptr i16 %mid_pixel, i64 0, i64 %zext_ln520" [code/zero_dce.cpp:523]   --->   Operation 159 'getelementptr' 'mid_pixel_addr' <Predicate = (!tmp)> <Delay = 0.00>
+ST_1 : Operation 160 [2/2] (2.32ns)   --->   "%mid_pixel_load = load i4 %mid_pixel_addr" [code/zero_dce.cpp:523]   --->   Operation 160 'load' 'mid_pixel_load' <Predicate = (!tmp)> <Delay = 2.32> <CoreInst = "RAM">   --->   Core 81 'RAM' <Latency = 1> <II = 1> <Delay = 2.32> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 16> <RAM>
+ST_1 : Operation 161 [1/1] (0.00ns)   --->   "%new_pixel_addr = getelementptr i16 %new_pixel, i64 0, i64 %zext_ln520" [code/zero_dce.cpp:524]   --->   Operation 161 'getelementptr' 'new_pixel_addr' <Predicate = (!tmp)> <Delay = 0.00>
+ST_1 : Operation 162 [2/2] (2.32ns)   --->   "%new_pixel_load = load i4 %new_pixel_addr" [code/zero_dce.cpp:524]   --->   Operation 162 'load' 'new_pixel_load' <Predicate = (!tmp)> <Delay = 2.32> <CoreInst = "RAM">   --->   Core 81 'RAM' <Latency = 1> <II = 1> <Delay = 2.32> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 16> <RAM>
+ST_1 : Operation 163 [1/1] (0.00ns)   --->   "%tmp_s = partselect i3 @_ssdm_op_PartSelect.i3.i5.i32.i32, i5 %ch_2, i32 1, i32 3" [code/zero_dce.cpp:520]   --->   Operation 163 'partselect' 'tmp_s' <Predicate = (!tmp)> <Delay = 0.00>
+ST_1 : Operation 164 [1/1] (0.00ns)   --->   "%or_ln = bitconcatenate i4 @_ssdm_op_BitConcatenate.i4.i3.i1, i3 %tmp_s, i1 1" [code/zero_dce.cpp:520]   --->   Operation 164 'bitconcatenate' 'or_ln' <Predicate = (!tmp)> <Delay = 0.00>
+ST_1 : Operation 165 [1/1] (0.00ns)   --->   "%zext_ln522 = zext i4 %or_ln" [code/zero_dce.cpp:522]   --->   Operation 165 'zext' 'zext_ln522' <Predicate = (!tmp)> <Delay = 0.00>
+ST_1 : Operation 166 [1/1] (0.00ns)   --->   "%top_pixel_addr_1 = getelementptr i16 %top_pixel, i64 0, i64 %zext_ln522" [code/zero_dce.cpp:522]   --->   Operation 166 'getelementptr' 'top_pixel_addr_1' <Predicate = (!tmp)> <Delay = 0.00>
+ST_1 : Operation 167 [2/2] (2.32ns)   --->   "%top_pixel_load_1 = load i4 %top_pixel_addr_1" [code/zero_dce.cpp:522]   --->   Operation 167 'load' 'top_pixel_load_1' <Predicate = (!tmp)> <Delay = 2.32> <CoreInst = "RAM">   --->   Core 81 'RAM' <Latency = 1> <II = 1> <Delay = 2.32> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 16> <RAM>
+ST_1 : Operation 168 [1/1] (0.00ns)   --->   "%mid_pixel_addr_1 = getelementptr i16 %mid_pixel, i64 0, i64 %zext_ln522" [code/zero_dce.cpp:523]   --->   Operation 168 'getelementptr' 'mid_pixel_addr_1' <Predicate = (!tmp)> <Delay = 0.00>
+ST_1 : Operation 169 [2/2] (2.32ns)   --->   "%mid_pixel_load_1 = load i4 %mid_pixel_addr_1" [code/zero_dce.cpp:523]   --->   Operation 169 'load' 'mid_pixel_load_1' <Predicate = (!tmp)> <Delay = 2.32> <CoreInst = "RAM">   --->   Core 81 'RAM' <Latency = 1> <II = 1> <Delay = 2.32> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 16> <RAM>
+ST_1 : Operation 170 [1/1] (0.00ns)   --->   "%new_pixel_addr_1 = getelementptr i16 %new_pixel, i64 0, i64 %zext_ln522" [code/zero_dce.cpp:524]   --->   Operation 170 'getelementptr' 'new_pixel_addr_1' <Predicate = (!tmp)> <Delay = 0.00>
+ST_1 : Operation 171 [2/2] (2.32ns)   --->   "%new_pixel_load_1 = load i4 %new_pixel_addr_1" [code/zero_dce.cpp:524]   --->   Operation 171 'load' 'new_pixel_load_1' <Predicate = (!tmp)> <Delay = 2.32> <CoreInst = "RAM">   --->   Core 81 'RAM' <Latency = 1> <II = 1> <Delay = 2.32> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 16> <RAM>
+ST_1 : Operation 172 [1/1] (1.73ns)   --->   "%switch_ln522 = switch i4 %trunc_ln520, void %arrayidx11021.1.case.15.i, i4 0, void %arrayidx11021.1.case.1.i, i4 2, void %arrayidx11021.1.case.3.i, i4 4, void %arrayidx11021.1.case.5.i, i4 6, void %arrayidx11021.1.case.7.i, i4 8, void %arrayidx11021.1.case.9.i, i4 10, void %arrayidx11021.1.case.11.i, i4 12, void %for.inc111.split.i.arrayidx11021.1.exit.i_crit_edge" [code/zero_dce.cpp:522]   --->   Operation 172 'switch' 'switch_ln522' <Predicate = (!tmp)> <Delay = 1.73>
+ST_1 : Operation 173 [1/1] (1.78ns)   --->   "%add_ln520 = add i5 %ch_2, i5 2" [code/zero_dce.cpp:520]   --->   Operation 173 'add' 'add_ln520' <Predicate = (!tmp)> <Delay = 1.78> <CoreInst = "Adder">   --->   Core 1 'Adder' <Latency = 0> <II = 1> <Delay = 1.78> <FuncUnit> <Opcode : 'add' 'sub'> <InPorts = 2> <OutPorts = 1>
+ST_1 : Operation 174 [1/1] (1.58ns)   --->   "%store_ln520 = store i5 %add_ln520, i5 %ch" [code/zero_dce.cpp:520]   --->   Operation 174 'store' 'store_ln520' <Predicate = (!tmp)> <Delay = 1.58>
+ST_1 : Operation 175 [1/1] (0.00ns)   --->   "%br_ln520 = br void %for.inc111.i" [code/zero_dce.cpp:520]   --->   Operation 175 'br' 'br_ln520' <Predicate = (!tmp)> <Delay = 0.00>
+ST_1 : Operation 241 [1/1] (0.00ns)   --->   "%window_540_load = load i16 %window_540"   --->   Operation 241 'load' 'window_540_load' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 242 [1/1] (0.00ns)   --->   "%window_541_load = load i16 %window_541"   --->   Operation 242 'load' 'window_541_load' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 243 [1/1] (0.00ns)   --->   "%window_542_load = load i16 %window_542"   --->   Operation 243 'load' 'window_542_load' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 244 [1/1] (0.00ns)   --->   "%window_543_load = load i16 %window_543"   --->   Operation 244 'load' 'window_543_load' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 245 [1/1] (0.00ns)   --->   "%window_544_load = load i16 %window_544"   --->   Operation 245 'load' 'window_544_load' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 246 [1/1] (0.00ns)   --->   "%window_545_load = load i16 %window_545"   --->   Operation 246 'load' 'window_545_load' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 247 [1/1] (0.00ns)   --->   "%window_546_load = load i16 %window_546"   --->   Operation 247 'load' 'window_546_load' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 248 [1/1] (0.00ns)   --->   "%window_547_load = load i16 %window_547"   --->   Operation 248 'load' 'window_547_load' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 249 [1/1] (0.00ns)   --->   "%window_548_load = load i16 %window_548"   --->   Operation 249 'load' 'window_548_load' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 250 [1/1] (0.00ns)   --->   "%window_549_load = load i16 %window_549"   --->   Operation 250 'load' 'window_549_load' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 251 [1/1] (0.00ns)   --->   "%window_550_load = load i16 %window_550"   --->   Operation 251 'load' 'window_550_load' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 252 [1/1] (0.00ns)   --->   "%window_551_load = load i16 %window_551"   --->   Operation 252 'load' 'window_551_load' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 253 [1/1] (0.00ns)   --->   "%window_552_load = load i16 %window_552"   --->   Operation 253 'load' 'window_552_load' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 254 [1/1] (0.00ns)   --->   "%window_553_load = load i16 %window_553"   --->   Operation 254 'load' 'window_553_load' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 255 [1/1] (0.00ns)   --->   "%window_554_load = load i16 %window_554"   --->   Operation 255 'load' 'window_554_load' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 256 [1/1] (0.00ns)   --->   "%window_555_load = load i16 %window_555"   --->   Operation 256 'load' 'window_555_load' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 257 [1/1] (0.00ns)   --->   "%window_556_load = load i16 %window_556"   --->   Operation 257 'load' 'window_556_load' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 258 [1/1] (0.00ns)   --->   "%window_557_load = load i16 %window_557"   --->   Operation 258 'load' 'window_557_load' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 259 [1/1] (0.00ns)   --->   "%window_558_load = load i16 %window_558"   --->   Operation 259 'load' 'window_558_load' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 260 [1/1] (0.00ns)   --->   "%window_559_load = load i16 %window_559"   --->   Operation 260 'load' 'window_559_load' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 261 [1/1] (0.00ns)   --->   "%window_560_load = load i16 %window_560"   --->   Operation 261 'load' 'window_560_load' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 262 [1/1] (0.00ns)   --->   "%window_561_load = load i16 %window_561"   --->   Operation 262 'load' 'window_561_load' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 263 [1/1] (0.00ns)   --->   "%window_562_load = load i16 %window_562"   --->   Operation 263 'load' 'window_562_load' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 264 [1/1] (0.00ns)   --->   "%window_563_load = load i16 %window_563"   --->   Operation 264 'load' 'window_563_load' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 265 [1/1] (0.00ns)   --->   "%window_564_load = load i16 %window_564"   --->   Operation 265 'load' 'window_564_load' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 266 [1/1] (0.00ns)   --->   "%window_565_load = load i16 %window_565"   --->   Operation 266 'load' 'window_565_load' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 267 [1/1] (0.00ns)   --->   "%window_566_load = load i16 %window_566"   --->   Operation 267 'load' 'window_566_load' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 268 [1/1] (0.00ns)   --->   "%window_567_load = load i16 %window_567"   --->   Operation 268 'load' 'window_567_load' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 269 [1/1] (0.00ns)   --->   "%window_568_load = load i16 %window_568"   --->   Operation 269 'load' 'window_568_load' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 270 [1/1] (0.00ns)   --->   "%window_569_load = load i16 %window_569"   --->   Operation 270 'load' 'window_569_load' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 271 [1/1] (0.00ns)   --->   "%window_570_load = load i16 %window_570"   --->   Operation 271 'load' 'window_570_load' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 272 [1/1] (0.00ns)   --->   "%window_571_load = load i16 %window_571"   --->   Operation 272 'load' 'window_571_load' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 273 [1/1] (0.00ns)   --->   "%window_572_load = load i16 %window_572"   --->   Operation 273 'load' 'window_572_load' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 274 [1/1] (0.00ns)   --->   "%window_573_load = load i16 %window_573"   --->   Operation 274 'load' 'window_573_load' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 275 [1/1] (0.00ns)   --->   "%window_574_load = load i16 %window_574"   --->   Operation 275 'load' 'window_574_load' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 276 [1/1] (0.00ns)   --->   "%window_575_load = load i16 %window_575"   --->   Operation 276 'load' 'window_575_load' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 277 [1/1] (0.00ns)   --->   "%window_576_load = load i16 %window_576"   --->   Operation 277 'load' 'window_576_load' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 278 [1/1] (0.00ns)   --->   "%window_577_load = load i16 %window_577"   --->   Operation 278 'load' 'window_577_load' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 279 [1/1] (0.00ns)   --->   "%window_578_load = load i16 %window_578"   --->   Operation 279 'load' 'window_578_load' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 280 [1/1] (0.00ns)   --->   "%window_579_load = load i16 %window_579"   --->   Operation 280 'load' 'window_579_load' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 281 [1/1] (0.00ns)   --->   "%window_580_load = load i16 %window_580"   --->   Operation 281 'load' 'window_580_load' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 282 [1/1] (0.00ns)   --->   "%window_581_load = load i16 %window_581"   --->   Operation 282 'load' 'window_581_load' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 283 [1/1] (0.00ns)   --->   "%window_582_load = load i16 %window_582"   --->   Operation 283 'load' 'window_582_load' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 284 [1/1] (0.00ns)   --->   "%window_583_load = load i16 %window_583"   --->   Operation 284 'load' 'window_583_load' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 285 [1/1] (0.00ns)   --->   "%window_584_load = load i16 %window_584"   --->   Operation 285 'load' 'window_584_load' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 286 [1/1] (0.00ns)   --->   "%window_585_load = load i16 %window_585"   --->   Operation 286 'load' 'window_585_load' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 287 [1/1] (0.00ns)   --->   "%window_586_load = load i16 %window_586"   --->   Operation 287 'load' 'window_586_load' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 288 [1/1] (0.00ns)   --->   "%window_587_load = load i16 %window_587"   --->   Operation 288 'load' 'window_587_load' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 289 [1/1] (0.00ns)   --->   "%write_ln0 = write void @_ssdm_op_Write.ap_auto.i16P0A, i16 %window_587_out, i16 %window_587_load"   --->   Operation 289 'write' 'write_ln0' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 290 [1/1] (0.00ns)   --->   "%write_ln0 = write void @_ssdm_op_Write.ap_auto.i16P0A, i16 %window_586_out, i16 %window_586_load"   --->   Operation 290 'write' 'write_ln0' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 291 [1/1] (0.00ns)   --->   "%write_ln0 = write void @_ssdm_op_Write.ap_auto.i16P0A, i16 %window_585_out, i16 %window_585_load"   --->   Operation 291 'write' 'write_ln0' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 292 [1/1] (0.00ns)   --->   "%write_ln0 = write void @_ssdm_op_Write.ap_auto.i16P0A, i16 %window_584_out, i16 %window_584_load"   --->   Operation 292 'write' 'write_ln0' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 293 [1/1] (0.00ns)   --->   "%write_ln0 = write void @_ssdm_op_Write.ap_auto.i16P0A, i16 %window_583_out, i16 %window_583_load"   --->   Operation 293 'write' 'write_ln0' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 294 [1/1] (0.00ns)   --->   "%write_ln0 = write void @_ssdm_op_Write.ap_auto.i16P0A, i16 %window_582_out, i16 %window_582_load"   --->   Operation 294 'write' 'write_ln0' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 295 [1/1] (0.00ns)   --->   "%write_ln0 = write void @_ssdm_op_Write.ap_auto.i16P0A, i16 %window_581_out, i16 %window_581_load"   --->   Operation 295 'write' 'write_ln0' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 296 [1/1] (0.00ns)   --->   "%write_ln0 = write void @_ssdm_op_Write.ap_auto.i16P0A, i16 %window_580_out, i16 %window_580_load"   --->   Operation 296 'write' 'write_ln0' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 297 [1/1] (0.00ns)   --->   "%write_ln0 = write void @_ssdm_op_Write.ap_auto.i16P0A, i16 %window_579_out, i16 %window_579_load"   --->   Operation 297 'write' 'write_ln0' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 298 [1/1] (0.00ns)   --->   "%write_ln0 = write void @_ssdm_op_Write.ap_auto.i16P0A, i16 %window_578_out, i16 %window_578_load"   --->   Operation 298 'write' 'write_ln0' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 299 [1/1] (0.00ns)   --->   "%write_ln0 = write void @_ssdm_op_Write.ap_auto.i16P0A, i16 %window_577_out, i16 %window_577_load"   --->   Operation 299 'write' 'write_ln0' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 300 [1/1] (0.00ns)   --->   "%write_ln0 = write void @_ssdm_op_Write.ap_auto.i16P0A, i16 %window_576_out, i16 %window_576_load"   --->   Operation 300 'write' 'write_ln0' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 301 [1/1] (0.00ns)   --->   "%write_ln0 = write void @_ssdm_op_Write.ap_auto.i16P0A, i16 %window_575_out, i16 %window_575_load"   --->   Operation 301 'write' 'write_ln0' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 302 [1/1] (0.00ns)   --->   "%write_ln0 = write void @_ssdm_op_Write.ap_auto.i16P0A, i16 %window_574_out, i16 %window_574_load"   --->   Operation 302 'write' 'write_ln0' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 303 [1/1] (0.00ns)   --->   "%write_ln0 = write void @_ssdm_op_Write.ap_auto.i16P0A, i16 %window_573_out, i16 %window_573_load"   --->   Operation 303 'write' 'write_ln0' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 304 [1/1] (0.00ns)   --->   "%write_ln0 = write void @_ssdm_op_Write.ap_auto.i16P0A, i16 %window_572_out, i16 %window_572_load"   --->   Operation 304 'write' 'write_ln0' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 305 [1/1] (0.00ns)   --->   "%write_ln0 = write void @_ssdm_op_Write.ap_auto.i16P0A, i16 %window_571_out, i16 %window_571_load"   --->   Operation 305 'write' 'write_ln0' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 306 [1/1] (0.00ns)   --->   "%write_ln0 = write void @_ssdm_op_Write.ap_auto.i16P0A, i16 %window_570_out, i16 %window_570_load"   --->   Operation 306 'write' 'write_ln0' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 307 [1/1] (0.00ns)   --->   "%write_ln0 = write void @_ssdm_op_Write.ap_auto.i16P0A, i16 %window_569_out, i16 %window_569_load"   --->   Operation 307 'write' 'write_ln0' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 308 [1/1] (0.00ns)   --->   "%write_ln0 = write void @_ssdm_op_Write.ap_auto.i16P0A, i16 %window_568_out, i16 %window_568_load"   --->   Operation 308 'write' 'write_ln0' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 309 [1/1] (0.00ns)   --->   "%write_ln0 = write void @_ssdm_op_Write.ap_auto.i16P0A, i16 %window_567_out, i16 %window_567_load"   --->   Operation 309 'write' 'write_ln0' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 310 [1/1] (0.00ns)   --->   "%write_ln0 = write void @_ssdm_op_Write.ap_auto.i16P0A, i16 %window_566_out, i16 %window_566_load"   --->   Operation 310 'write' 'write_ln0' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 311 [1/1] (0.00ns)   --->   "%write_ln0 = write void @_ssdm_op_Write.ap_auto.i16P0A, i16 %window_565_out, i16 %window_565_load"   --->   Operation 311 'write' 'write_ln0' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 312 [1/1] (0.00ns)   --->   "%write_ln0 = write void @_ssdm_op_Write.ap_auto.i16P0A, i16 %window_564_out, i16 %window_564_load"   --->   Operation 312 'write' 'write_ln0' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 313 [1/1] (0.00ns)   --->   "%write_ln0 = write void @_ssdm_op_Write.ap_auto.i16P0A, i16 %window_563_out, i16 %window_563_load"   --->   Operation 313 'write' 'write_ln0' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 314 [1/1] (0.00ns)   --->   "%write_ln0 = write void @_ssdm_op_Write.ap_auto.i16P0A, i16 %window_562_out, i16 %window_562_load"   --->   Operation 314 'write' 'write_ln0' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 315 [1/1] (0.00ns)   --->   "%write_ln0 = write void @_ssdm_op_Write.ap_auto.i16P0A, i16 %window_561_out, i16 %window_561_load"   --->   Operation 315 'write' 'write_ln0' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 316 [1/1] (0.00ns)   --->   "%write_ln0 = write void @_ssdm_op_Write.ap_auto.i16P0A, i16 %window_560_out, i16 %window_560_load"   --->   Operation 316 'write' 'write_ln0' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 317 [1/1] (0.00ns)   --->   "%write_ln0 = write void @_ssdm_op_Write.ap_auto.i16P0A, i16 %window_559_out, i16 %window_559_load"   --->   Operation 317 'write' 'write_ln0' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 318 [1/1] (0.00ns)   --->   "%write_ln0 = write void @_ssdm_op_Write.ap_auto.i16P0A, i16 %window_558_out, i16 %window_558_load"   --->   Operation 318 'write' 'write_ln0' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 319 [1/1] (0.00ns)   --->   "%write_ln0 = write void @_ssdm_op_Write.ap_auto.i16P0A, i16 %window_557_out, i16 %window_557_load"   --->   Operation 319 'write' 'write_ln0' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 320 [1/1] (0.00ns)   --->   "%write_ln0 = write void @_ssdm_op_Write.ap_auto.i16P0A, i16 %window_556_out, i16 %window_556_load"   --->   Operation 320 'write' 'write_ln0' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 321 [1/1] (0.00ns)   --->   "%write_ln0 = write void @_ssdm_op_Write.ap_auto.i16P0A, i16 %window_555_out, i16 %window_555_load"   --->   Operation 321 'write' 'write_ln0' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 322 [1/1] (0.00ns)   --->   "%write_ln0 = write void @_ssdm_op_Write.ap_auto.i16P0A, i16 %window_554_out, i16 %window_554_load"   --->   Operation 322 'write' 'write_ln0' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 323 [1/1] (0.00ns)   --->   "%write_ln0 = write void @_ssdm_op_Write.ap_auto.i16P0A, i16 %window_553_out, i16 %window_553_load"   --->   Operation 323 'write' 'write_ln0' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 324 [1/1] (0.00ns)   --->   "%write_ln0 = write void @_ssdm_op_Write.ap_auto.i16P0A, i16 %window_552_out, i16 %window_552_load"   --->   Operation 324 'write' 'write_ln0' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 325 [1/1] (0.00ns)   --->   "%write_ln0 = write void @_ssdm_op_Write.ap_auto.i16P0A, i16 %window_551_out, i16 %window_551_load"   --->   Operation 325 'write' 'write_ln0' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 326 [1/1] (0.00ns)   --->   "%write_ln0 = write void @_ssdm_op_Write.ap_auto.i16P0A, i16 %window_550_out, i16 %window_550_load"   --->   Operation 326 'write' 'write_ln0' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 327 [1/1] (0.00ns)   --->   "%write_ln0 = write void @_ssdm_op_Write.ap_auto.i16P0A, i16 %window_549_out, i16 %window_549_load"   --->   Operation 327 'write' 'write_ln0' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 328 [1/1] (0.00ns)   --->   "%write_ln0 = write void @_ssdm_op_Write.ap_auto.i16P0A, i16 %window_548_out, i16 %window_548_load"   --->   Operation 328 'write' 'write_ln0' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 329 [1/1] (0.00ns)   --->   "%write_ln0 = write void @_ssdm_op_Write.ap_auto.i16P0A, i16 %window_547_out, i16 %window_547_load"   --->   Operation 329 'write' 'write_ln0' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 330 [1/1] (0.00ns)   --->   "%write_ln0 = write void @_ssdm_op_Write.ap_auto.i16P0A, i16 %window_546_out, i16 %window_546_load"   --->   Operation 330 'write' 'write_ln0' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 331 [1/1] (0.00ns)   --->   "%write_ln0 = write void @_ssdm_op_Write.ap_auto.i16P0A, i16 %window_545_out, i16 %window_545_load"   --->   Operation 331 'write' 'write_ln0' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 332 [1/1] (0.00ns)   --->   "%write_ln0 = write void @_ssdm_op_Write.ap_auto.i16P0A, i16 %window_544_out, i16 %window_544_load"   --->   Operation 332 'write' 'write_ln0' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 333 [1/1] (0.00ns)   --->   "%write_ln0 = write void @_ssdm_op_Write.ap_auto.i16P0A, i16 %window_543_out, i16 %window_543_load"   --->   Operation 333 'write' 'write_ln0' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 334 [1/1] (0.00ns)   --->   "%write_ln0 = write void @_ssdm_op_Write.ap_auto.i16P0A, i16 %window_542_out, i16 %window_542_load"   --->   Operation 334 'write' 'write_ln0' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 335 [1/1] (0.00ns)   --->   "%write_ln0 = write void @_ssdm_op_Write.ap_auto.i16P0A, i16 %window_541_out, i16 %window_541_load"   --->   Operation 335 'write' 'write_ln0' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 336 [1/1] (0.00ns)   --->   "%write_ln0 = write void @_ssdm_op_Write.ap_auto.i16P0A, i16 %window_540_out, i16 %window_540_load"   --->   Operation 336 'write' 'write_ln0' <Predicate = (tmp)> <Delay = 0.00>
+ST_1 : Operation 337 [1/1] (1.58ns)   --->   "%ret_ln0 = ret"   --->   Operation 337 'ret' 'ret_ln0' <Predicate = (tmp)> <Delay = 1.58>
+
+State 2 <SV = 1> <Delay = 3.91>
+ST_2 : Operation 176 [1/1] (0.00ns)   --->   "%specpipeline_ln520 = specpipeline void @_ssdm_op_SpecPipeline, i32 4294967295, i32 0, i32 0, i32 0, void @empty_2" [code/zero_dce.cpp:520]   --->   Operation 176 'specpipeline' 'specpipeline_ln520' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 177 [1/1] (0.00ns)   --->   "%speclooptripcount_ln520 = speclooptripcount void @_ssdm_op_SpecLoopTripCount, i64 8, i64 8, i64 8" [code/zero_dce.cpp:520]   --->   Operation 177 'speclooptripcount' 'speclooptripcount_ln520' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 178 [1/1] (0.00ns)   --->   "%specloopname_ln520 = specloopname void @_ssdm_op_SpecLoopName, void @empty_40" [code/zero_dce.cpp:520]   --->   Operation 178 'specloopname' 'specloopname_ln520' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 179 [1/2] ( I:2.32ns O:2.32ns )   --->   "%top_pixel_load = load i4 %top_pixel_addr" [code/zero_dce.cpp:522]   --->   Operation 179 'load' 'top_pixel_load' <Predicate = true> <Delay = 2.32> <CoreInst = "RAM">   --->   Core 81 'RAM' <Latency = 1> <II = 1> <Delay = 2.32> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 16> <RAM>
+ST_2 : Operation 180 [1/2] ( I:2.32ns O:2.32ns )   --->   "%mid_pixel_load = load i4 %mid_pixel_addr" [code/zero_dce.cpp:523]   --->   Operation 180 'load' 'mid_pixel_load' <Predicate = true> <Delay = 2.32> <CoreInst = "RAM">   --->   Core 81 'RAM' <Latency = 1> <II = 1> <Delay = 2.32> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 16> <RAM>
+ST_2 : Operation 181 [1/2] ( I:2.32ns O:2.32ns )   --->   "%new_pixel_load = load i4 %new_pixel_addr" [code/zero_dce.cpp:524]   --->   Operation 181 'load' 'new_pixel_load' <Predicate = true> <Delay = 2.32> <CoreInst = "RAM">   --->   Core 81 'RAM' <Latency = 1> <II = 1> <Delay = 2.32> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 16> <RAM>
+ST_2 : Operation 182 [1/2] ( I:2.32ns O:2.32ns )   --->   "%top_pixel_load_1 = load i4 %top_pixel_addr_1" [code/zero_dce.cpp:522]   --->   Operation 182 'load' 'top_pixel_load_1' <Predicate = true> <Delay = 2.32> <CoreInst = "RAM">   --->   Core 81 'RAM' <Latency = 1> <II = 1> <Delay = 2.32> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 16> <RAM>
+ST_2 : Operation 183 [1/2] ( I:2.32ns O:2.32ns )   --->   "%mid_pixel_load_1 = load i4 %mid_pixel_addr_1" [code/zero_dce.cpp:523]   --->   Operation 183 'load' 'mid_pixel_load_1' <Predicate = true> <Delay = 2.32> <CoreInst = "RAM">   --->   Core 81 'RAM' <Latency = 1> <II = 1> <Delay = 2.32> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 16> <RAM>
+ST_2 : Operation 184 [1/2] ( I:2.32ns O:2.32ns )   --->   "%new_pixel_load_1 = load i4 %new_pixel_addr_1" [code/zero_dce.cpp:524]   --->   Operation 184 'load' 'new_pixel_load_1' <Predicate = true> <Delay = 2.32> <CoreInst = "RAM">   --->   Core 81 'RAM' <Latency = 1> <II = 1> <Delay = 2.32> <Storage> <Opcode : 'load' 'store'> <Ports = 2> <Width = 16> <Depth = 16> <RAM>
+ST_2 : Operation 185 [1/1] (1.58ns)   --->   "%store_ln524 = store i16 %new_pixel_load_1, i16 %window_545" [code/zero_dce.cpp:524]   --->   Operation 185 'store' 'store_ln524' <Predicate = (trunc_ln520 == 12)> <Delay = 1.58>
+ST_2 : Operation 186 [1/1] (1.58ns)   --->   "%store_ln523 = store i16 %mid_pixel_load_1, i16 %window_544" [code/zero_dce.cpp:523]   --->   Operation 186 'store' 'store_ln523' <Predicate = (trunc_ln520 == 12)> <Delay = 1.58>
+ST_2 : Operation 187 [1/1] (1.58ns)   --->   "%store_ln522 = store i16 %top_pixel_load_1, i16 %window_543" [code/zero_dce.cpp:522]   --->   Operation 187 'store' 'store_ln522' <Predicate = (trunc_ln520 == 12)> <Delay = 1.58>
+ST_2 : Operation 188 [1/1] (1.58ns)   --->   "%store_ln524 = store i16 %new_pixel_load, i16 %window_542" [code/zero_dce.cpp:524]   --->   Operation 188 'store' 'store_ln524' <Predicate = (trunc_ln520 == 12)> <Delay = 1.58>
+ST_2 : Operation 189 [1/1] (1.58ns)   --->   "%store_ln523 = store i16 %mid_pixel_load, i16 %window_541" [code/zero_dce.cpp:523]   --->   Operation 189 'store' 'store_ln523' <Predicate = (trunc_ln520 == 12)> <Delay = 1.58>
+ST_2 : Operation 190 [1/1] (1.58ns)   --->   "%store_ln522 = store i16 %top_pixel_load, i16 %window_540" [code/zero_dce.cpp:522]   --->   Operation 190 'store' 'store_ln522' <Predicate = (trunc_ln520 == 12)> <Delay = 1.58>
+ST_2 : Operation 191 [1/1] (0.00ns)   --->   "%br_ln522 = br void %arrayidx11021.1.exit.i" [code/zero_dce.cpp:522]   --->   Operation 191 'br' 'br_ln522' <Predicate = (trunc_ln520 == 12)> <Delay = 0.00>
+ST_2 : Operation 192 [1/1] (1.58ns)   --->   "%store_ln524 = store i16 %new_pixel_load_1, i16 %window_551" [code/zero_dce.cpp:524]   --->   Operation 192 'store' 'store_ln524' <Predicate = (trunc_ln520 == 10)> <Delay = 1.58>
+ST_2 : Operation 193 [1/1] (1.58ns)   --->   "%store_ln523 = store i16 %mid_pixel_load_1, i16 %window_550" [code/zero_dce.cpp:523]   --->   Operation 193 'store' 'store_ln523' <Predicate = (trunc_ln520 == 10)> <Delay = 1.58>
+ST_2 : Operation 194 [1/1] (1.58ns)   --->   "%store_ln522 = store i16 %top_pixel_load_1, i16 %window_549" [code/zero_dce.cpp:522]   --->   Operation 194 'store' 'store_ln522' <Predicate = (trunc_ln520 == 10)> <Delay = 1.58>
+ST_2 : Operation 195 [1/1] (1.58ns)   --->   "%store_ln524 = store i16 %new_pixel_load, i16 %window_548" [code/zero_dce.cpp:524]   --->   Operation 195 'store' 'store_ln524' <Predicate = (trunc_ln520 == 10)> <Delay = 1.58>
+ST_2 : Operation 196 [1/1] (1.58ns)   --->   "%store_ln523 = store i16 %mid_pixel_load, i16 %window_547" [code/zero_dce.cpp:523]   --->   Operation 196 'store' 'store_ln523' <Predicate = (trunc_ln520 == 10)> <Delay = 1.58>
+ST_2 : Operation 197 [1/1] (1.58ns)   --->   "%store_ln522 = store i16 %top_pixel_load, i16 %window_546" [code/zero_dce.cpp:522]   --->   Operation 197 'store' 'store_ln522' <Predicate = (trunc_ln520 == 10)> <Delay = 1.58>
+ST_2 : Operation 198 [1/1] (0.00ns)   --->   "%br_ln524 = br void %arrayidx11021.1.exit.i" [code/zero_dce.cpp:524]   --->   Operation 198 'br' 'br_ln524' <Predicate = (trunc_ln520 == 10)> <Delay = 0.00>
+ST_2 : Operation 199 [1/1] (1.58ns)   --->   "%store_ln524 = store i16 %new_pixel_load_1, i16 %window_557" [code/zero_dce.cpp:524]   --->   Operation 199 'store' 'store_ln524' <Predicate = (trunc_ln520 == 8)> <Delay = 1.58>
+ST_2 : Operation 200 [1/1] (1.58ns)   --->   "%store_ln523 = store i16 %mid_pixel_load_1, i16 %window_556" [code/zero_dce.cpp:523]   --->   Operation 200 'store' 'store_ln523' <Predicate = (trunc_ln520 == 8)> <Delay = 1.58>
+ST_2 : Operation 201 [1/1] (1.58ns)   --->   "%store_ln522 = store i16 %top_pixel_load_1, i16 %window_555" [code/zero_dce.cpp:522]   --->   Operation 201 'store' 'store_ln522' <Predicate = (trunc_ln520 == 8)> <Delay = 1.58>
+ST_2 : Operation 202 [1/1] (1.58ns)   --->   "%store_ln524 = store i16 %new_pixel_load, i16 %window_554" [code/zero_dce.cpp:524]   --->   Operation 202 'store' 'store_ln524' <Predicate = (trunc_ln520 == 8)> <Delay = 1.58>
+ST_2 : Operation 203 [1/1] (1.58ns)   --->   "%store_ln523 = store i16 %mid_pixel_load, i16 %window_553" [code/zero_dce.cpp:523]   --->   Operation 203 'store' 'store_ln523' <Predicate = (trunc_ln520 == 8)> <Delay = 1.58>
+ST_2 : Operation 204 [1/1] (1.58ns)   --->   "%store_ln522 = store i16 %top_pixel_load, i16 %window_552" [code/zero_dce.cpp:522]   --->   Operation 204 'store' 'store_ln522' <Predicate = (trunc_ln520 == 8)> <Delay = 1.58>
+ST_2 : Operation 205 [1/1] (0.00ns)   --->   "%br_ln524 = br void %arrayidx11021.1.exit.i" [code/zero_dce.cpp:524]   --->   Operation 205 'br' 'br_ln524' <Predicate = (trunc_ln520 == 8)> <Delay = 0.00>
+ST_2 : Operation 206 [1/1] (1.58ns)   --->   "%store_ln524 = store i16 %new_pixel_load_1, i16 %window_563" [code/zero_dce.cpp:524]   --->   Operation 206 'store' 'store_ln524' <Predicate = (trunc_ln520 == 6)> <Delay = 1.58>
+ST_2 : Operation 207 [1/1] (1.58ns)   --->   "%store_ln523 = store i16 %mid_pixel_load_1, i16 %window_562" [code/zero_dce.cpp:523]   --->   Operation 207 'store' 'store_ln523' <Predicate = (trunc_ln520 == 6)> <Delay = 1.58>
+ST_2 : Operation 208 [1/1] (1.58ns)   --->   "%store_ln522 = store i16 %top_pixel_load_1, i16 %window_561" [code/zero_dce.cpp:522]   --->   Operation 208 'store' 'store_ln522' <Predicate = (trunc_ln520 == 6)> <Delay = 1.58>
+ST_2 : Operation 209 [1/1] (1.58ns)   --->   "%store_ln524 = store i16 %new_pixel_load, i16 %window_560" [code/zero_dce.cpp:524]   --->   Operation 209 'store' 'store_ln524' <Predicate = (trunc_ln520 == 6)> <Delay = 1.58>
+ST_2 : Operation 210 [1/1] (1.58ns)   --->   "%store_ln523 = store i16 %mid_pixel_load, i16 %window_559" [code/zero_dce.cpp:523]   --->   Operation 210 'store' 'store_ln523' <Predicate = (trunc_ln520 == 6)> <Delay = 1.58>
+ST_2 : Operation 211 [1/1] (1.58ns)   --->   "%store_ln522 = store i16 %top_pixel_load, i16 %window_558" [code/zero_dce.cpp:522]   --->   Operation 211 'store' 'store_ln522' <Predicate = (trunc_ln520 == 6)> <Delay = 1.58>
+ST_2 : Operation 212 [1/1] (0.00ns)   --->   "%br_ln524 = br void %arrayidx11021.1.exit.i" [code/zero_dce.cpp:524]   --->   Operation 212 'br' 'br_ln524' <Predicate = (trunc_ln520 == 6)> <Delay = 0.00>
+ST_2 : Operation 213 [1/1] (1.58ns)   --->   "%store_ln524 = store i16 %new_pixel_load_1, i16 %window_569" [code/zero_dce.cpp:524]   --->   Operation 213 'store' 'store_ln524' <Predicate = (trunc_ln520 == 4)> <Delay = 1.58>
+ST_2 : Operation 214 [1/1] (1.58ns)   --->   "%store_ln523 = store i16 %mid_pixel_load_1, i16 %window_568" [code/zero_dce.cpp:523]   --->   Operation 214 'store' 'store_ln523' <Predicate = (trunc_ln520 == 4)> <Delay = 1.58>
+ST_2 : Operation 215 [1/1] (1.58ns)   --->   "%store_ln522 = store i16 %top_pixel_load_1, i16 %window_567" [code/zero_dce.cpp:522]   --->   Operation 215 'store' 'store_ln522' <Predicate = (trunc_ln520 == 4)> <Delay = 1.58>
+ST_2 : Operation 216 [1/1] (1.58ns)   --->   "%store_ln524 = store i16 %new_pixel_load, i16 %window_566" [code/zero_dce.cpp:524]   --->   Operation 216 'store' 'store_ln524' <Predicate = (trunc_ln520 == 4)> <Delay = 1.58>
+ST_2 : Operation 217 [1/1] (1.58ns)   --->   "%store_ln523 = store i16 %mid_pixel_load, i16 %window_565" [code/zero_dce.cpp:523]   --->   Operation 217 'store' 'store_ln523' <Predicate = (trunc_ln520 == 4)> <Delay = 1.58>
+ST_2 : Operation 218 [1/1] (1.58ns)   --->   "%store_ln522 = store i16 %top_pixel_load, i16 %window_564" [code/zero_dce.cpp:522]   --->   Operation 218 'store' 'store_ln522' <Predicate = (trunc_ln520 == 4)> <Delay = 1.58>
+ST_2 : Operation 219 [1/1] (0.00ns)   --->   "%br_ln524 = br void %arrayidx11021.1.exit.i" [code/zero_dce.cpp:524]   --->   Operation 219 'br' 'br_ln524' <Predicate = (trunc_ln520 == 4)> <Delay = 0.00>
+ST_2 : Operation 220 [1/1] (1.58ns)   --->   "%store_ln524 = store i16 %new_pixel_load_1, i16 %window_575" [code/zero_dce.cpp:524]   --->   Operation 220 'store' 'store_ln524' <Predicate = (trunc_ln520 == 2)> <Delay = 1.58>
+ST_2 : Operation 221 [1/1] (1.58ns)   --->   "%store_ln523 = store i16 %mid_pixel_load_1, i16 %window_574" [code/zero_dce.cpp:523]   --->   Operation 221 'store' 'store_ln523' <Predicate = (trunc_ln520 == 2)> <Delay = 1.58>
+ST_2 : Operation 222 [1/1] (1.58ns)   --->   "%store_ln522 = store i16 %top_pixel_load_1, i16 %window_573" [code/zero_dce.cpp:522]   --->   Operation 222 'store' 'store_ln522' <Predicate = (trunc_ln520 == 2)> <Delay = 1.58>
+ST_2 : Operation 223 [1/1] (1.58ns)   --->   "%store_ln524 = store i16 %new_pixel_load, i16 %window_572" [code/zero_dce.cpp:524]   --->   Operation 223 'store' 'store_ln524' <Predicate = (trunc_ln520 == 2)> <Delay = 1.58>
+ST_2 : Operation 224 [1/1] (1.58ns)   --->   "%store_ln523 = store i16 %mid_pixel_load, i16 %window_571" [code/zero_dce.cpp:523]   --->   Operation 224 'store' 'store_ln523' <Predicate = (trunc_ln520 == 2)> <Delay = 1.58>
+ST_2 : Operation 225 [1/1] (1.58ns)   --->   "%store_ln522 = store i16 %top_pixel_load, i16 %window_570" [code/zero_dce.cpp:522]   --->   Operation 225 'store' 'store_ln522' <Predicate = (trunc_ln520 == 2)> <Delay = 1.58>
+ST_2 : Operation 226 [1/1] (0.00ns)   --->   "%br_ln524 = br void %arrayidx11021.1.exit.i" [code/zero_dce.cpp:524]   --->   Operation 226 'br' 'br_ln524' <Predicate = (trunc_ln520 == 2)> <Delay = 0.00>
+ST_2 : Operation 227 [1/1] (1.58ns)   --->   "%store_ln524 = store i16 %new_pixel_load_1, i16 %window_581" [code/zero_dce.cpp:524]   --->   Operation 227 'store' 'store_ln524' <Predicate = (trunc_ln520 == 0)> <Delay = 1.58>
+ST_2 : Operation 228 [1/1] (1.58ns)   --->   "%store_ln523 = store i16 %mid_pixel_load_1, i16 %window_580" [code/zero_dce.cpp:523]   --->   Operation 228 'store' 'store_ln523' <Predicate = (trunc_ln520 == 0)> <Delay = 1.58>
+ST_2 : Operation 229 [1/1] (1.58ns)   --->   "%store_ln522 = store i16 %top_pixel_load_1, i16 %window_579" [code/zero_dce.cpp:522]   --->   Operation 229 'store' 'store_ln522' <Predicate = (trunc_ln520 == 0)> <Delay = 1.58>
+ST_2 : Operation 230 [1/1] (1.58ns)   --->   "%store_ln524 = store i16 %new_pixel_load, i16 %window_578" [code/zero_dce.cpp:524]   --->   Operation 230 'store' 'store_ln524' <Predicate = (trunc_ln520 == 0)> <Delay = 1.58>
+ST_2 : Operation 231 [1/1] (1.58ns)   --->   "%store_ln523 = store i16 %mid_pixel_load, i16 %window_577" [code/zero_dce.cpp:523]   --->   Operation 231 'store' 'store_ln523' <Predicate = (trunc_ln520 == 0)> <Delay = 1.58>
+ST_2 : Operation 232 [1/1] (1.58ns)   --->   "%store_ln522 = store i16 %top_pixel_load, i16 %window_576" [code/zero_dce.cpp:522]   --->   Operation 232 'store' 'store_ln522' <Predicate = (trunc_ln520 == 0)> <Delay = 1.58>
+ST_2 : Operation 233 [1/1] (0.00ns)   --->   "%br_ln524 = br void %arrayidx11021.1.exit.i" [code/zero_dce.cpp:524]   --->   Operation 233 'br' 'br_ln524' <Predicate = (trunc_ln520 == 0)> <Delay = 0.00>
+ST_2 : Operation 234 [1/1] (1.58ns)   --->   "%store_ln524 = store i16 %new_pixel_load_1, i16 %window_587" [code/zero_dce.cpp:524]   --->   Operation 234 'store' 'store_ln524' <Predicate = (trunc_ln520 != 0 & trunc_ln520 != 2 & trunc_ln520 != 4 & trunc_ln520 != 6 & trunc_ln520 != 8 & trunc_ln520 != 10 & trunc_ln520 != 12)> <Delay = 1.58>
+ST_2 : Operation 235 [1/1] (1.58ns)   --->   "%store_ln523 = store i16 %mid_pixel_load_1, i16 %window_586" [code/zero_dce.cpp:523]   --->   Operation 235 'store' 'store_ln523' <Predicate = (trunc_ln520 != 0 & trunc_ln520 != 2 & trunc_ln520 != 4 & trunc_ln520 != 6 & trunc_ln520 != 8 & trunc_ln520 != 10 & trunc_ln520 != 12)> <Delay = 1.58>
+ST_2 : Operation 236 [1/1] (1.58ns)   --->   "%store_ln522 = store i16 %top_pixel_load_1, i16 %window_585" [code/zero_dce.cpp:522]   --->   Operation 236 'store' 'store_ln522' <Predicate = (trunc_ln520 != 0 & trunc_ln520 != 2 & trunc_ln520 != 4 & trunc_ln520 != 6 & trunc_ln520 != 8 & trunc_ln520 != 10 & trunc_ln520 != 12)> <Delay = 1.58>
+ST_2 : Operation 237 [1/1] (1.58ns)   --->   "%store_ln524 = store i16 %new_pixel_load, i16 %window_584" [code/zero_dce.cpp:524]   --->   Operation 237 'store' 'store_ln524' <Predicate = (trunc_ln520 != 0 & trunc_ln520 != 2 & trunc_ln520 != 4 & trunc_ln520 != 6 & trunc_ln520 != 8 & trunc_ln520 != 10 & trunc_ln520 != 12)> <Delay = 1.58>
+ST_2 : Operation 238 [1/1] (1.58ns)   --->   "%store_ln523 = store i16 %mid_pixel_load, i16 %window_583" [code/zero_dce.cpp:523]   --->   Operation 238 'store' 'store_ln523' <Predicate = (trunc_ln520 != 0 & trunc_ln520 != 2 & trunc_ln520 != 4 & trunc_ln520 != 6 & trunc_ln520 != 8 & trunc_ln520 != 10 & trunc_ln520 != 12)> <Delay = 1.58>
+ST_2 : Operation 239 [1/1] (1.58ns)   --->   "%store_ln522 = store i16 %top_pixel_load, i16 %window_582" [code/zero_dce.cpp:522]   --->   Operation 239 'store' 'store_ln522' <Predicate = (trunc_ln520 != 0 & trunc_ln520 != 2 & trunc_ln520 != 4 & trunc_ln520 != 6 & trunc_ln520 != 8 & trunc_ln520 != 10 & trunc_ln520 != 12)> <Delay = 1.58>
+ST_2 : Operation 240 [1/1] (0.00ns)   --->   "%br_ln524 = br void %arrayidx11021.1.exit.i" [code/zero_dce.cpp:524]   --->   Operation 240 'br' 'br_ln524' <Predicate = (trunc_ln520 != 0 & trunc_ln520 != 2 & trunc_ln520 != 4 & trunc_ln520 != 6 & trunc_ln520 != 8 & trunc_ln520 != 10 & trunc_ln520 != 12)> <Delay = 0.00>
+
+
+============================================================
++ Verbose Summary: Timing violations
+============================================================
+Target clock period: 10.000ns, clock uncertainty: 2.700ns.
+
+ <State 1>: 4.956ns
+The critical path consists of the following:
+	'store' operation 0 bit ('store_ln520', code/zero_dce.cpp:520) of constant 0 on local variable 'ch', code/zero_dce.cpp:520 [245]  (1.588 ns)
+	'load' operation 5 bit ('ch', code/zero_dce.cpp:520) on local variable 'ch', code/zero_dce.cpp:520 [248]  (0.000 ns)
+	'add' operation 5 bit ('add_ln520', code/zero_dce.cpp:520) [338]  (1.780 ns)
+	'store' operation 0 bit ('store_ln520', code/zero_dce.cpp:520) of variable 'add_ln520', code/zero_dce.cpp:520 on local variable 'ch', code/zero_dce.cpp:520 [339]  (1.588 ns)
+
+ <State 2>: 3.910ns
+The critical path consists of the following:
+	'load' operation 16 bit ('new_pixel_load_1', code/zero_dce.cpp:524) on array 'new_pixel' [271]  (2.322 ns)
+	'store' operation 0 bit ('store_ln524', code/zero_dce.cpp:524) of variable 'new_pixel_load_1', code/zero_dce.cpp:524 on local variable 'window_545' [274]  (1.588 ns)
+
+
+============================================================
++ Verbose Summary: Binding
+============================================================
+N/A
+* FSMD analyzer results:
+  - Output states:
+ - Input state : 
+  - Chain level:
+	State 1
+	State 2
+
+
+============================================================
++ Verbose Summary: Datapath Resource usage 
+============================================================
+N/A

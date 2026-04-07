@@ -1,0 +1,124 @@
+
+
+================================================================
+== Vitis HLS Report for 'downsample_to_ddr'
+================================================================
+* Date:           Wed Feb 25 14:51:10 2026
+
+* Version:        2024.2 (Build 5238294 on Nov  8 2024)
+* Project:        zero_dce_prj
+* Solution:       solution1 (Vivado IP Flow Target)
+* Product family: zynq
+* Target device:  xc7z020-clg400-1
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+----------+----------+------------+
+    |  Clock |  Target  | Estimated| Uncertainty|
+    +--------+----------+----------+------------+
+    |ap_clk  |  10.00 ns|  7.300 ns|     2.70 ns|
+    +--------+----------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-----+-----+---------+
+    |  Latency (cycles) |  Latency (absolute) |  Interval | Pipeline|
+    |   min   |   max   |    min   |    max   | min | max |   Type  |
+    +---------+---------+----------+----------+-----+-----+---------+
+    |        ?|        ?|         ?|         ?|    ?|    ?|       no|
+    +---------+---------+----------+----------+-----+-----+---------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        N/A
+
+============================================================
++ Verbose Summary: Synthesis Manager
+============================================================
+InlineROM: 1
+ExposeGlobal: 0
+============================================================
++ Verbose Summary: CDFG Model
+============================================================
+IsTopModel: 0
+ResetActiveHigh: 1
+IsCombinational: 0
+IsDatapathOnly: 0
+HasWiredReturn: 1
+HasMFsm: 0
+HasVarLatency: 1
+IsPipeline: 0
+IsRtlPipelined: 0
+IsInstanceOverlapped: 0
+IsDontTouch: 0
+HasImplIP: 0
+IsGatedGlobalClock: 0
+
+
+============================================================
++ Verbose Summary: Schedule
+============================================================
+* Number of FSM states : 2
+* Pipeline : 0
+* Dataflow Pipeline: 0
+
+* FSM state transitions: 
+1 --> 2 
+2 --> 
+
+* FSM state operations: 
+
+State 1 <SV = 0> <Delay = 5.86>
+ST_1 : Operation 3 [1/1] (0.00ns)   --->   "%out_width_read = read i32 @_ssdm_op_Read.ap_auto.i32, i32 %out_width"   --->   Operation 3 'read' 'out_width_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 4 [1/1] (0.00ns)   --->   "%out_height_read = read i32 @_ssdm_op_Read.ap_auto.i32, i32 %out_height"   --->   Operation 4 'read' 'out_height_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 5 [1/1] (0.00ns)   --->   "%width_read = read i10 @_ssdm_op_Read.ap_auto.i10, i10 %width"   --->   Operation 5 'read' 'width_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 6 [1/1] (0.00ns)   --->   "%height_read = read i9 @_ssdm_op_Read.ap_auto.i9, i9 %height"   --->   Operation 6 'read' 'height_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 7 [1/1] (0.00ns)   --->   "%lowres_ddr_read = read i64 @_ssdm_op_Read.ap_auto.i64, i64 %lowres_ddr"   --->   Operation 7 'read' 'lowres_ddr_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 8 [1/1] (0.00ns)   --->   "%in_img_read = read i64 @_ssdm_op_Read.ap_auto.i64, i64 %in_img"   --->   Operation 8 'read' 'in_img_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 9 [2/2] (5.86ns)   --->   "%call_ln243 = call void @downsample_12x, i32 %gmem0, i64 %in_img_read, i128 %gmem1, i64 %lowres_ddr_read, i32 %out_height_read, i32 %out_width_read, i9 %height_read, i10 %width_read" [code/zero_dce.cpp:243]   --->   Operation 9 'call' 'call_ln243' <Predicate = true> <Delay = 5.86> <CoreType = "Generic">   --->   Generic Core
+
+State 2 <SV = 1> <Delay = 2.55>
+ST_2 : Operation 10 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i128 %gmem1, void @empty_10, i32 0, i32 0, void @empty_13, i32 0, i32 64000, void @empty_21, void @empty_47, void @empty_13, i32 16, i32 16, i32 16, i32 16, void @empty_13, void @empty_13, i32 4294967295, i32 0, i32 0"   --->   Operation 10 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 11 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i32 %gmem0, void @empty_10, i32 0, i32 0, void @empty_13, i32 0, i32 192000, void @empty_16, void @empty_47, void @empty_13, i32 16, i32 16, i32 16, i32 16, void @empty_13, void @empty_13, i32 4294967295, i32 0, i32 0"   --->   Operation 11 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_2 : Operation 12 [1/2] (2.55ns)   --->   "%call_ln243 = call void @downsample_12x, i32 %gmem0, i64 %in_img_read, i128 %gmem1, i64 %lowres_ddr_read, i32 %out_height_read, i32 %out_width_read, i9 %height_read, i10 %width_read" [code/zero_dce.cpp:243]   --->   Operation 12 'call' 'call_ln243' <Predicate = true> <Delay = 2.55> <CoreType = "Generic">   --->   Generic Core
+ST_2 : Operation 13 [1/1] (0.00ns)   --->   "%ret_ln244 = ret" [code/zero_dce.cpp:244]   --->   Operation 13 'ret' 'ret_ln244' <Predicate = true> <Delay = 0.00>
+
+
+============================================================
++ Verbose Summary: Timing violations
+============================================================
+Target clock period: 10.000ns, clock uncertainty: 2.700ns.
+
+ <State 1>: 5.860ns
+The critical path consists of the following:
+	wire read operation ('out_width_read') on port 'out_width' [9]  (0.000 ns)
+	'call' operation 0 bit ('call_ln243', code/zero_dce.cpp:243) to 'downsample_12x' [17]  (5.860 ns)
+
+ <State 2>: 2.552ns
+The critical path consists of the following:
+	'call' operation 0 bit ('call_ln243', code/zero_dce.cpp:243) to 'downsample_12x' [17]  (2.552 ns)
+
+
+============================================================
++ Verbose Summary: Binding
+============================================================
+N/A
+* FSMD analyzer results:
+  - Output states:
+ - Input state : 
+  - Chain level:
+	State 1
+	State 2
+
+
+============================================================
++ Verbose Summary: Datapath Resource usage 
+============================================================
+N/A

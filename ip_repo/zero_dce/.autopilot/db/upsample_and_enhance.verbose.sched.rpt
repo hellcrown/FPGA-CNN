@@ -1,0 +1,178 @@
+
+
+================================================================
+== Vitis HLS Report for 'upsample_and_enhance'
+================================================================
+* Date:           Wed Feb 25 14:51:23 2026
+
+* Version:        2024.2 (Build 5238294 on Nov  8 2024)
+* Project:        zero_dce_prj
+* Solution:       solution1 (Vivado IP Flow Target)
+* Product family: zynq
+* Target device:  xc7z020-clg400-1
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+----------+----------+------------+
+    |  Clock |  Target  | Estimated| Uncertainty|
+    +--------+----------+----------+------------+
+    |ap_clk  |  10.00 ns|  7.936 ns|     2.70 ns|
+    +--------+----------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-----+-----+---------+
+    |  Latency (cycles) |  Latency (absolute) |  Interval | Pipeline|
+    |   min   |   max   |    min   |    max   | min | max |   Type  |
+    +---------+---------+----------+----------+-----+-----+---------+
+    |      318|        ?|  3.180 us|         ?|  318|    ?|       no|
+    +---------+---------+----------+----------+-----+-----+---------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        N/A
+
+============================================================
++ Verbose Summary: Synthesis Manager
+============================================================
+InlineROM: 1
+ExposeGlobal: 0
+============================================================
++ Verbose Summary: CDFG Model
+============================================================
+IsTopModel: 0
+ResetActiveHigh: 1
+IsCombinational: 0
+IsDatapathOnly: 0
+HasWiredReturn: 1
+HasMFsm: 0
+HasVarLatency: 1
+IsPipeline: 0
+IsRtlPipelined: 0
+IsInstanceOverlapped: 0
+IsDontTouch: 0
+HasImplIP: 0
+IsGatedGlobalClock: 0
+
+
+============================================================
++ Verbose Summary: Schedule
+============================================================
+* Number of FSM states : 8
+* Pipeline : 0
+* Dataflow Pipeline: 0
+
+* FSM state transitions: 
+1 --> 2 
+2 --> 3 
+3 --> 4 
+4 --> 5 
+5 --> 6 
+6 --> 7 
+7 --> 8 
+8 --> 
+
+* FSM state operations: 
+
+State 1 <SV = 0> <Delay = 0.00>
+ST_1 : Operation 9 [1/1] (0.00ns)   --->   "%high_w_read = read i10 @_ssdm_op_Read.ap_auto.i10, i10 %high_w"   --->   Operation 9 'read' 'high_w_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 10 [1/1] (0.00ns)   --->   "%high_h_read = read i9 @_ssdm_op_Read.ap_auto.i9, i9 %high_h"   --->   Operation 10 'read' 'high_h_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 11 [1/1] (0.00ns)   --->   "%low_w_read = read i31 @_ssdm_op_Read.ap_auto.i31, i31 %low_w"   --->   Operation 11 'read' 'low_w_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 12 [1/1] (0.00ns)   --->   "%low_h_read = read i31 @_ssdm_op_Read.ap_auto.i31, i31 %low_h"   --->   Operation 12 'read' 'low_h_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 13 [1/1] (0.00ns)   --->   "%curve_high_read = read i64 @_ssdm_op_Read.ap_auto.i64, i64 %curve_high"   --->   Operation 13 'read' 'curve_high_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 14 [1/1] (0.00ns)   --->   "%curve_low_read = read i64 @_ssdm_op_Read.ap_auto.i64, i64 %curve_low"   --->   Operation 14 'read' 'curve_low_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 15 [2/2] (0.00ns)   --->   "%call_ln1121 = call void @upsample_curves, i128 %gmem2, i64 %curve_low_read, i64 %curve_high_read, i31 %low_h_read, i31 %low_w_read, i9 %high_h_read, i10 %high_w_read" [code/zero_dce.cpp:1121]   --->   Operation 15 'call' 'call_ln1121' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
+
+State 2 <SV = 1> <Delay = 1.82>
+ST_2 : Operation 16 [1/2] (1.82ns)   --->   "%call_ln1121 = call void @upsample_curves, i128 %gmem2, i64 %curve_low_read, i64 %curve_high_read, i31 %low_h_read, i31 %low_w_read, i9 %high_h_read, i10 %high_w_read" [code/zero_dce.cpp:1121]   --->   Operation 16 'call' 'call_ln1121' <Predicate = true> <Delay = 1.82> <CoreType = "Generic">   --->   Generic Core
+
+State 3 <SV = 2> <Delay = 4.52>
+ST_3 : Operation 17 [1/1] (0.00ns)   --->   "%in_img_read = read i64 @_ssdm_op_Read.ap_auto.i64, i64 %in_img"   --->   Operation 17 'read' 'in_img_read' <Predicate = true> <Delay = 0.00>
+ST_3 : Operation 18 [1/1] (0.00ns)   --->   "%img_buf_read = read i64 @_ssdm_op_Read.ap_auto.i64, i64 %img_buf"   --->   Operation 18 'read' 'img_buf_read' <Predicate = true> <Delay = 0.00>
+ST_3 : Operation 19 [2/2] (4.52ns)   --->   "%call_ln1122 = call void @input_to_img_buf, i32 %gmem0, i64 %in_img_read, i128 %gmem2, i64 %img_buf_read, i9 %high_h_read, i10 %high_w_read" [code/zero_dce.cpp:1122]   --->   Operation 19 'call' 'call_ln1122' <Predicate = true> <Delay = 4.52> <CoreType = "Generic">   --->   Generic Core
+
+State 4 <SV = 3> <Delay = 0.00>
+ST_4 : Operation 20 [1/2] (0.00ns)   --->   "%call_ln1122 = call void @input_to_img_buf, i32 %gmem0, i64 %in_img_read, i128 %gmem2, i64 %img_buf_read, i9 %high_h_read, i10 %high_w_read" [code/zero_dce.cpp:1122]   --->   Operation 20 'call' 'call_ln1122' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
+
+State 5 <SV = 4> <Delay = 4.52>
+ST_5 : Operation 21 [2/2] (4.52ns)   --->   "%call_ln1123 = call void @enhance_image, i128 %gmem2, i64 %img_buf_read, i64 %curve_high_read, i9 %high_h_read, i10 %high_w_read" [code/zero_dce.cpp:1123]   --->   Operation 21 'call' 'call_ln1123' <Predicate = true> <Delay = 4.52> <CoreType = "Generic">   --->   Generic Core
+
+State 6 <SV = 5> <Delay = 0.00>
+ST_6 : Operation 22 [1/2] (0.00ns)   --->   "%call_ln1123 = call void @enhance_image, i128 %gmem2, i64 %img_buf_read, i64 %curve_high_read, i9 %high_h_read, i10 %high_w_read" [code/zero_dce.cpp:1123]   --->   Operation 22 'call' 'call_ln1123' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
+
+State 7 <SV = 6> <Delay = 4.52>
+ST_7 : Operation 23 [1/1] (0.00ns)   --->   "%out_img_read = read i64 @_ssdm_op_Read.ap_auto.i64, i64 %out_img"   --->   Operation 23 'read' 'out_img_read' <Predicate = true> <Delay = 0.00>
+ST_7 : Operation 24 [2/2] (4.52ns)   --->   "%call_ln1124 = call void @output_from_buf, i128 %gmem2, i64 %img_buf_read, i32 %gmem0, i64 %out_img_read, i9 %high_h_read, i10 %high_w_read" [code/zero_dce.cpp:1124]   --->   Operation 24 'call' 'call_ln1124' <Predicate = true> <Delay = 4.52> <CoreType = "Generic">   --->   Generic Core
+
+State 8 <SV = 7> <Delay = 0.00>
+ST_8 : Operation 25 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i128 %gmem2, void @empty_10, i32 0, i32 0, void @empty_13, i32 0, i32 12000, void @empty_22, void @empty_47, void @empty_13, i32 16, i32 16, i32 16, i32 16, void @empty_13, void @empty_13, i32 4294967295, i32 0, i32 0"   --->   Operation 25 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_8 : Operation 26 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i32 %gmem0, void @empty_10, i32 0, i32 0, void @empty_13, i32 0, i32 192000, void @empty_16, void @empty_47, void @empty_13, i32 16, i32 16, i32 16, i32 16, void @empty_13, void @empty_13, i32 4294967295, i32 0, i32 0"   --->   Operation 26 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_8 : Operation 27 [1/2] (0.00ns)   --->   "%call_ln1124 = call void @output_from_buf, i128 %gmem2, i64 %img_buf_read, i32 %gmem0, i64 %out_img_read, i9 %high_h_read, i10 %high_w_read" [code/zero_dce.cpp:1124]   --->   Operation 27 'call' 'call_ln1124' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
+ST_8 : Operation 28 [1/1] (0.00ns)   --->   "%ret_ln1125 = ret" [code/zero_dce.cpp:1125]   --->   Operation 28 'ret' 'ret_ln1125' <Predicate = true> <Delay = 0.00>
+
+
+============================================================
++ Verbose Summary: Timing violations
+============================================================
+Target clock period: 10.000ns, clock uncertainty: 2.700ns.
+
+ <State 1>: 0.000ns
+The critical path consists of the following:
+
+ <State 2>: 1.823ns
+The critical path consists of the following:
+	'call' operation 0 bit ('call_ln1121', code/zero_dce.cpp:1121) to 'upsample_curves' [23]  (1.823 ns)
+
+ <State 3>: 4.520ns
+The critical path consists of the following:
+	wire read operation ('in_img_read') on port 'in_img' [17]  (0.000 ns)
+	'call' operation 0 bit ('call_ln1122', code/zero_dce.cpp:1122) to 'input_to_img_buf' [24]  (4.520 ns)
+
+ <State 4>: 0.000ns
+The critical path consists of the following:
+
+ <State 5>: 4.520ns
+The critical path consists of the following:
+	'call' operation 0 bit ('call_ln1123', code/zero_dce.cpp:1123) to 'enhance_image' [25]  (4.520 ns)
+
+ <State 6>: 0.000ns
+The critical path consists of the following:
+
+ <State 7>: 4.520ns
+The critical path consists of the following:
+	wire read operation ('out_img_read') on port 'out_img' [16]  (0.000 ns)
+	'call' operation 0 bit ('call_ln1124', code/zero_dce.cpp:1124) to 'output_from_buf' [26]  (4.520 ns)
+
+ <State 8>: 0.000ns
+The critical path consists of the following:
+
+
+============================================================
++ Verbose Summary: Binding
+============================================================
+N/A
+* FSMD analyzer results:
+  - Output states:
+ - Input state : 
+  - Chain level:
+	State 1
+	State 2
+	State 3
+	State 4
+	State 5
+	State 6
+	State 7
+	State 8
+
+
+============================================================
++ Verbose Summary: Datapath Resource usage 
+============================================================
+N/A

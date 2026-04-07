@@ -1,0 +1,500 @@
+
+
+================================================================
+== Vitis HLS Report for 'depthwise_3x3_linebuffer_200_16_10_Pipeline_VITIS_LOOP_435_3_VITIS_LOOP_437_4'
+================================================================
+* Date:           Wed Feb 25 14:51:29 2026
+
+* Version:        2024.2 (Build 5238294 on Nov  8 2024)
+* Project:        zero_dce_prj
+* Solution:       solution1 (Vivado IP Flow Target)
+* Product family: zynq
+* Target device:  xc7z020-clg400-1
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+----------+----------+------------+
+    |  Clock |  Target  | Estimated| Uncertainty|
+    +--------+----------+----------+------------+
+    |ap_clk  |  10.00 ns|  7.299 ns|     2.70 ns|
+    +--------+----------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-----+-----+------------------------------------------------+
+    |  Latency (cycles) |  Latency (absolute) |  Interval |                    Pipeline                    |
+    |   min   |   max   |    min   |    max   | min | max |                      Type                      |
+    +---------+---------+----------+----------+-----+-----+------------------------------------------------+
+    |       50|       50|  0.500 us|  0.500 us|   49|   49|  loop auto-rewind stp (delay=0 clock cycles(s))|
+    +---------+---------+----------+----------+-----+-----+------------------------------------------------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        +-------------------------------------+---------+---------+----------+-----------+-----------+------+----------+
+        |                                     |  Latency (cycles) | Iteration|  Initiation Interval  | Trip |          |
+        |              Loop Name              |   min   |   max   |  Latency |  achieved |   target  | Count| Pipelined|
+        +-------------------------------------+---------+---------+----------+-----------+-----------+------+----------+
+        |- VITIS_LOOP_435_3_VITIS_LOOP_437_4  |       48|       48|         2|          1|          1|    48|       yes|
+        +-------------------------------------+---------+---------+----------+-----------+-----------+------+----------+
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+-----+--------+-------+-----+
+|       Name      | BRAM_18K| DSP |   FF   |  LUT  | URAM|
++-----------------+---------+-----+--------+-------+-----+
+|DSP              |        -|    -|       -|      -|    -|
+|Expression       |        -|    -|       0|     70|    -|
+|FIFO             |        -|    -|       -|      -|    -|
+|Instance         |        -|    -|       0|    408|    -|
+|Memory           |        -|    -|       -|      -|    -|
+|Multiplexer      |        -|    -|       0|     72|    -|
+|Register         |        -|    -|    1606|      -|    -|
++-----------------+---------+-----+--------+-------+-----+
+|Total            |        0|    0|    1606|    550|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Available        |      280|  220|  106400|  53200|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Utilization (%)  |        0|    0|       1|      1|    0|
++-----------------+---------+-----+--------+-------+-----+
+
++ Detail: 
+    * Instance: 
+    +----------------------------+-----------------------+---------+----+---+----+-----+
+    |          Instance          |         Module        | BRAM_18K| DSP| FF| LUT| URAM|
+    +----------------------------+-----------------------+---------+----+---+----+-----+
+    |sparsemux_33_4_16_1_1_U391  |sparsemux_33_4_16_1_1  |        0|   0|  0|  65|    0|
+    |sparsemux_33_4_16_1_1_U392  |sparsemux_33_4_16_1_1  |        0|   0|  0|  65|    0|
+    |sparsemux_33_4_16_1_1_U393  |sparsemux_33_4_16_1_1  |        0|   0|  0|  65|    0|
+    |sparsemux_33_4_16_1_1_U394  |sparsemux_33_4_16_1_1  |        0|   0|  0|  65|    0|
+    |sparsemux_33_4_16_1_1_U395  |sparsemux_33_4_16_1_1  |        0|   0|  0|  65|    0|
+    |sparsemux_33_4_16_1_1_U396  |sparsemux_33_4_16_1_1  |        0|   0|  0|  65|    0|
+    |sparsemux_7_2_16_1_1_U397   |sparsemux_7_2_16_1_1   |        0|   0|  0|   9|    0|
+    |sparsemux_7_2_16_1_1_U398   |sparsemux_7_2_16_1_1   |        0|   0|  0|   9|    0|
+    +----------------------------+-----------------------+---------+----+---+----+-----+
+    |Total                       |                       |        0|   0|  0| 408|    0|
+    +----------------------------+-----------------------+---------+----+---+----+-----+
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +---------------------------+----------+----+---+----+------------+------------+
+    |       Variable Name       | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +---------------------------+----------+----+---+----+------------+------------+
+    |add_ln435_2_fu_1748_p2     |         +|   0|  0|  14|           6|           1|
+    |add_ln435_fu_1760_p2       |         +|   0|  0|  13|           5|           1|
+    |add_ln437_fu_2008_p2       |         +|   0|  0|  10|           2|           1|
+    |icmp_ln435_fu_1742_p2      |      icmp|   0|  0|  14|           6|           6|
+    |icmp_ln437_fu_1766_p2      |      icmp|   0|  0|  10|           2|           2|
+    |select_ln435_2_fu_1780_p3  |    select|   0|  0|   5|           1|           5|
+    |select_ln435_fu_1772_p3    |    select|   0|  0|   2|           1|           1|
+    |ap_enable_pp0              |       xor|   0|  0|   2|           1|           2|
+    +---------------------------+----------+----+---+----+------------+------------+
+    |Total                      |          |   0|  0|  70|          24|          19|
+    +---------------------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +--------------------------------------+----+-----------+-----+-----------+
+    |                 Name                 | LUT| Input Size| Bits| Total Bits|
+    +--------------------------------------+----+-----------+-----+-----------+
+    |ap_done_int                           |   9|          2|    1|          2|
+    |ap_enable_reg_pp0_iter1               |   9|          2|    1|          2|
+    |ap_sig_allocacmp_ch_load              |   9|          2|    5|         10|
+    |ap_sig_allocacmp_i_load               |   9|          2|    2|          4|
+    |ap_sig_allocacmp_indvar_flatten_load  |   9|          2|    6|         12|
+    |ch_fu_372                             |   9|          2|    5|         10|
+    |i_fu_368                              |   9|          2|    2|          4|
+    |indvar_flatten_fu_376                 |   9|          2|    6|         12|
+    +--------------------------------------+----+-----------+-----+-----------+
+    |Total                                 |  72|         16|   28|         56|
+    +--------------------------------------+----+-----------+-----+-----------+
+
+    * Register: 
+    +-------------------------+----+----+-----+-----------+
+    |           Name          | FF | LUT| Bits| Const Bits|
+    +-------------------------+----+----+-----+-----------+
+    |ap_CS_fsm                |   1|   0|    1|          0|
+    |ap_done_reg              |   1|   0|    1|          0|
+    |ap_enable_reg_pp0_iter1  |   1|   0|    1|          0|
+    |ch_fu_372                |   5|   0|    5|          0|
+    |i_fu_368                 |   2|   0|    2|          0|
+    |indvar_flatten_fu_376    |   6|   0|    6|          0|
+    |select_ln435_reg_3933    |   2|   0|    2|          0|
+    |tmp_337_i_reg_3956       |  16|   0|   16|          0|
+    |tmp_i_190_reg_3951       |  16|   0|   16|          0|
+    |tmp_i_reg_3946           |  16|   0|   16|          0|
+    |trunc_ln435_reg_3939     |   4|   0|    4|          0|
+    |window_177_fu_756        |  16|   0|   16|          0|
+    |window_178_fu_752        |  16|   0|   16|          0|
+    |window_179_fu_748        |  16|   0|   16|          0|
+    |window_180_fu_744        |  16|   0|   16|          0|
+    |window_181_fu_740        |  16|   0|   16|          0|
+    |window_182_fu_736        |  16|   0|   16|          0|
+    |window_183_fu_732        |  16|   0|   16|          0|
+    |window_184_fu_728        |  16|   0|   16|          0|
+    |window_185_fu_724        |  16|   0|   16|          0|
+    |window_186_fu_720        |  16|   0|   16|          0|
+    |window_187_fu_716        |  16|   0|   16|          0|
+    |window_188_fu_712        |  16|   0|   16|          0|
+    |window_189_fu_708        |  16|   0|   16|          0|
+    |window_190_fu_704        |  16|   0|   16|          0|
+    |window_191_fu_700        |  16|   0|   16|          0|
+    |window_192_fu_696        |  16|   0|   16|          0|
+    |window_193_fu_692        |  16|   0|   16|          0|
+    |window_194_fu_688        |  16|   0|   16|          0|
+    |window_195_fu_684        |  16|   0|   16|          0|
+    |window_196_fu_680        |  16|   0|   16|          0|
+    |window_197_fu_676        |  16|   0|   16|          0|
+    |window_198_fu_672        |  16|   0|   16|          0|
+    |window_199_fu_668        |  16|   0|   16|          0|
+    |window_200_fu_664        |  16|   0|   16|          0|
+    |window_201_fu_660        |  16|   0|   16|          0|
+    |window_202_fu_656        |  16|   0|   16|          0|
+    |window_203_fu_652        |  16|   0|   16|          0|
+    |window_204_fu_648        |  16|   0|   16|          0|
+    |window_205_fu_644        |  16|   0|   16|          0|
+    |window_206_fu_640        |  16|   0|   16|          0|
+    |window_207_fu_636        |  16|   0|   16|          0|
+    |window_208_fu_632        |  16|   0|   16|          0|
+    |window_209_fu_628        |  16|   0|   16|          0|
+    |window_210_fu_624        |  16|   0|   16|          0|
+    |window_211_fu_620        |  16|   0|   16|          0|
+    |window_212_fu_616        |  16|   0|   16|          0|
+    |window_213_fu_612        |  16|   0|   16|          0|
+    |window_214_fu_608        |  16|   0|   16|          0|
+    |window_215_fu_604        |  16|   0|   16|          0|
+    |window_216_fu_600        |  16|   0|   16|          0|
+    |window_217_fu_596        |  16|   0|   16|          0|
+    |window_218_fu_592        |  16|   0|   16|          0|
+    |window_219_fu_588        |  16|   0|   16|          0|
+    |window_220_fu_584        |  16|   0|   16|          0|
+    |window_221_fu_580        |  16|   0|   16|          0|
+    |window_222_fu_576        |  16|   0|   16|          0|
+    |window_223_fu_572        |  16|   0|   16|          0|
+    |window_224_fu_568        |  16|   0|   16|          0|
+    |window_225_fu_564        |  16|   0|   16|          0|
+    |window_226_fu_560        |  16|   0|   16|          0|
+    |window_227_fu_556        |  16|   0|   16|          0|
+    |window_228_fu_552        |  16|   0|   16|          0|
+    |window_229_fu_548        |  16|   0|   16|          0|
+    |window_230_fu_544        |  16|   0|   16|          0|
+    |window_231_fu_540        |  16|   0|   16|          0|
+    |window_232_fu_536        |  16|   0|   16|          0|
+    |window_233_fu_532        |  16|   0|   16|          0|
+    |window_234_fu_528        |  16|   0|   16|          0|
+    |window_235_fu_524        |  16|   0|   16|          0|
+    |window_236_fu_520        |  16|   0|   16|          0|
+    |window_237_fu_516        |  16|   0|   16|          0|
+    |window_238_fu_512        |  16|   0|   16|          0|
+    |window_239_fu_508        |  16|   0|   16|          0|
+    |window_240_fu_504        |  16|   0|   16|          0|
+    |window_241_fu_500        |  16|   0|   16|          0|
+    |window_242_fu_496        |  16|   0|   16|          0|
+    |window_243_fu_492        |  16|   0|   16|          0|
+    |window_244_fu_488        |  16|   0|   16|          0|
+    |window_245_fu_484        |  16|   0|   16|          0|
+    |window_246_fu_480        |  16|   0|   16|          0|
+    |window_247_fu_476        |  16|   0|   16|          0|
+    |window_248_fu_472        |  16|   0|   16|          0|
+    |window_249_fu_468        |  16|   0|   16|          0|
+    |window_250_fu_464        |  16|   0|   16|          0|
+    |window_251_fu_460        |  16|   0|   16|          0|
+    |window_252_fu_456        |  16|   0|   16|          0|
+    |window_253_fu_452        |  16|   0|   16|          0|
+    |window_254_fu_448        |  16|   0|   16|          0|
+    |window_255_fu_444        |  16|   0|   16|          0|
+    |window_256_fu_440        |  16|   0|   16|          0|
+    |window_257_fu_436        |  16|   0|   16|          0|
+    |window_258_fu_432        |  16|   0|   16|          0|
+    |window_259_fu_428        |  16|   0|   16|          0|
+    |window_260_fu_424        |  16|   0|   16|          0|
+    |window_261_fu_420        |  16|   0|   16|          0|
+    |window_262_fu_416        |  16|   0|   16|          0|
+    |window_263_fu_412        |  16|   0|   16|          0|
+    |window_264_fu_408        |  16|   0|   16|          0|
+    |window_265_fu_404        |  16|   0|   16|          0|
+    |window_266_fu_400        |  16|   0|   16|          0|
+    |window_267_fu_396        |  16|   0|   16|          0|
+    |window_268_fu_392        |  16|   0|   16|          0|
+    |window_269_fu_388        |  16|   0|   16|          0|
+    |window_270_fu_384        |  16|   0|   16|          0|
+    |window_271_fu_380        |  16|   0|   16|          0|
+    |window_fu_760            |  16|   0|   16|          0|
+    +-------------------------+----+----+-----+-----------+
+    |Total                    |1606|   0| 1606|          0|
+    +-------------------------+----+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++------------------------------+-----+-----+------------+---------------------------------------------------------------------------------+--------------+
+|           RTL Ports          | Dir | Bits|  Protocol  |                                  Source Object                                  |    C Type    |
++------------------------------+-----+-----+------------+---------------------------------------------------------------------------------+--------------+
+|ap_clk                        |   in|    1|  ap_ctrl_hs|  depthwise_3x3_linebuffer<200, 16>.10_Pipeline_VITIS_LOOP_435_3_VITIS_LOOP_437_4|  return value|
+|ap_rst                        |   in|    1|  ap_ctrl_hs|  depthwise_3x3_linebuffer<200, 16>.10_Pipeline_VITIS_LOOP_435_3_VITIS_LOOP_437_4|  return value|
+|ap_start                      |   in|    1|  ap_ctrl_hs|  depthwise_3x3_linebuffer<200, 16>.10_Pipeline_VITIS_LOOP_435_3_VITIS_LOOP_437_4|  return value|
+|ap_done                       |  out|    1|  ap_ctrl_hs|  depthwise_3x3_linebuffer<200, 16>.10_Pipeline_VITIS_LOOP_435_3_VITIS_LOOP_437_4|  return value|
+|ap_idle                       |  out|    1|  ap_ctrl_hs|  depthwise_3x3_linebuffer<200, 16>.10_Pipeline_VITIS_LOOP_435_3_VITIS_LOOP_437_4|  return value|
+|ap_ready                      |  out|    1|  ap_ctrl_hs|  depthwise_3x3_linebuffer<200, 16>.10_Pipeline_VITIS_LOOP_435_3_VITIS_LOOP_437_4|  return value|
+|window_225_load               |   in|   16|     ap_none|                                                                  window_225_load|        scalar|
+|window_226_load               |   in|   16|     ap_none|                                                                  window_226_load|        scalar|
+|window_227_load               |   in|   16|     ap_none|                                                                  window_227_load|        scalar|
+|window_228_load               |   in|   16|     ap_none|                                                                  window_228_load|        scalar|
+|window_229_load               |   in|   16|     ap_none|                                                                  window_229_load|        scalar|
+|window_230_load               |   in|   16|     ap_none|                                                                  window_230_load|        scalar|
+|window_231_load               |   in|   16|     ap_none|                                                                  window_231_load|        scalar|
+|window_232_load               |   in|   16|     ap_none|                                                                  window_232_load|        scalar|
+|window_233_load               |   in|   16|     ap_none|                                                                  window_233_load|        scalar|
+|window_234_load               |   in|   16|     ap_none|                                                                  window_234_load|        scalar|
+|window_235_load               |   in|   16|     ap_none|                                                                  window_235_load|        scalar|
+|window_236_load               |   in|   16|     ap_none|                                                                  window_236_load|        scalar|
+|window_237_load               |   in|   16|     ap_none|                                                                  window_237_load|        scalar|
+|window_238_load               |   in|   16|     ap_none|                                                                  window_238_load|        scalar|
+|window_239_load               |   in|   16|     ap_none|                                                                  window_239_load|        scalar|
+|window_240_load               |   in|   16|     ap_none|                                                                  window_240_load|        scalar|
+|window_273_load               |   in|   16|     ap_none|                                                                  window_273_load|        scalar|
+|window_274_load               |   in|   16|     ap_none|                                                                  window_274_load|        scalar|
+|window_275_load               |   in|   16|     ap_none|                                                                  window_275_load|        scalar|
+|window_276_load               |   in|   16|     ap_none|                                                                  window_276_load|        scalar|
+|window_277_load               |   in|   16|     ap_none|                                                                  window_277_load|        scalar|
+|window_278_load               |   in|   16|     ap_none|                                                                  window_278_load|        scalar|
+|window_279_load               |   in|   16|     ap_none|                                                                  window_279_load|        scalar|
+|window_280_load               |   in|   16|     ap_none|                                                                  window_280_load|        scalar|
+|window_281_load               |   in|   16|     ap_none|                                                                  window_281_load|        scalar|
+|window_282_load               |   in|   16|     ap_none|                                                                  window_282_load|        scalar|
+|window_283_load               |   in|   16|     ap_none|                                                                  window_283_load|        scalar|
+|window_284_load               |   in|   16|     ap_none|                                                                  window_284_load|        scalar|
+|window_285_load               |   in|   16|     ap_none|                                                                  window_285_load|        scalar|
+|window_286_load               |   in|   16|     ap_none|                                                                  window_286_load|        scalar|
+|window_287_load               |   in|   16|     ap_none|                                                                  window_287_load|        scalar|
+|window_288_load               |   in|   16|     ap_none|                                                                  window_288_load|        scalar|
+|window_321_load               |   in|   16|     ap_none|                                                                  window_321_load|        scalar|
+|window_322_load               |   in|   16|     ap_none|                                                                  window_322_load|        scalar|
+|window_323_load               |   in|   16|     ap_none|                                                                  window_323_load|        scalar|
+|window_324_load               |   in|   16|     ap_none|                                                                  window_324_load|        scalar|
+|window_325_load               |   in|   16|     ap_none|                                                                  window_325_load|        scalar|
+|window_326_load               |   in|   16|     ap_none|                                                                  window_326_load|        scalar|
+|window_327_load               |   in|   16|     ap_none|                                                                  window_327_load|        scalar|
+|window_328_load               |   in|   16|     ap_none|                                                                  window_328_load|        scalar|
+|window_329_load               |   in|   16|     ap_none|                                                                  window_329_load|        scalar|
+|window_330_load               |   in|   16|     ap_none|                                                                  window_330_load|        scalar|
+|window_331_load               |   in|   16|     ap_none|                                                                  window_331_load|        scalar|
+|window_332_load               |   in|   16|     ap_none|                                                                  window_332_load|        scalar|
+|window_333_load               |   in|   16|     ap_none|                                                                  window_333_load|        scalar|
+|window_334_load               |   in|   16|     ap_none|                                                                  window_334_load|        scalar|
+|window_335_load               |   in|   16|     ap_none|                                                                  window_335_load|        scalar|
+|window_336_load               |   in|   16|     ap_none|                                                                  window_336_load|        scalar|
+|window_load_out               |  out|   16|      ap_vld|                                                                  window_load_out|       pointer|
+|window_load_out_ap_vld        |  out|    1|      ap_vld|                                                                  window_load_out|       pointer|
+|window_194_load_out           |  out|   16|      ap_vld|                                                              window_194_load_out|       pointer|
+|window_194_load_out_ap_vld    |  out|    1|      ap_vld|                                                              window_194_load_out|       pointer|
+|window_195_load_out           |  out|   16|      ap_vld|                                                              window_195_load_out|       pointer|
+|window_195_load_out_ap_vld    |  out|    1|      ap_vld|                                                              window_195_load_out|       pointer|
+|window_196_load_out           |  out|   16|      ap_vld|                                                              window_196_load_out|       pointer|
+|window_196_load_out_ap_vld    |  out|    1|      ap_vld|                                                              window_196_load_out|       pointer|
+|window_197_load_out           |  out|   16|      ap_vld|                                                              window_197_load_out|       pointer|
+|window_197_load_out_ap_vld    |  out|    1|      ap_vld|                                                              window_197_load_out|       pointer|
+|window_198_load_out           |  out|   16|      ap_vld|                                                              window_198_load_out|       pointer|
+|window_198_load_out_ap_vld    |  out|    1|      ap_vld|                                                              window_198_load_out|       pointer|
+|window_199_load_out           |  out|   16|      ap_vld|                                                              window_199_load_out|       pointer|
+|window_199_load_out_ap_vld    |  out|    1|      ap_vld|                                                              window_199_load_out|       pointer|
+|window_200_load_out           |  out|   16|      ap_vld|                                                              window_200_load_out|       pointer|
+|window_200_load_out_ap_vld    |  out|    1|      ap_vld|                                                              window_200_load_out|       pointer|
+|window_201_load_out           |  out|   16|      ap_vld|                                                              window_201_load_out|       pointer|
+|window_201_load_out_ap_vld    |  out|    1|      ap_vld|                                                              window_201_load_out|       pointer|
+|window_202_load_out           |  out|   16|      ap_vld|                                                              window_202_load_out|       pointer|
+|window_202_load_out_ap_vld    |  out|    1|      ap_vld|                                                              window_202_load_out|       pointer|
+|window_203_load_out           |  out|   16|      ap_vld|                                                              window_203_load_out|       pointer|
+|window_203_load_out_ap_vld    |  out|    1|      ap_vld|                                                              window_203_load_out|       pointer|
+|window_204_load_out           |  out|   16|      ap_vld|                                                              window_204_load_out|       pointer|
+|window_204_load_out_ap_vld    |  out|    1|      ap_vld|                                                              window_204_load_out|       pointer|
+|window_205_load_out           |  out|   16|      ap_vld|                                                              window_205_load_out|       pointer|
+|window_205_load_out_ap_vld    |  out|    1|      ap_vld|                                                              window_205_load_out|       pointer|
+|window_206_load_out           |  out|   16|      ap_vld|                                                              window_206_load_out|       pointer|
+|window_206_load_out_ap_vld    |  out|    1|      ap_vld|                                                              window_206_load_out|       pointer|
+|window_207_load_out           |  out|   16|      ap_vld|                                                              window_207_load_out|       pointer|
+|window_207_load_out_ap_vld    |  out|    1|      ap_vld|                                                              window_207_load_out|       pointer|
+|window_208_load_out           |  out|   16|      ap_vld|                                                              window_208_load_out|       pointer|
+|window_208_load_out_ap_vld    |  out|    1|      ap_vld|                                                              window_208_load_out|       pointer|
+|window_209_load_1_out         |  out|   16|      ap_vld|                                                            window_209_load_1_out|       pointer|
+|window_209_load_1_out_ap_vld  |  out|    1|      ap_vld|                                                            window_209_load_1_out|       pointer|
+|window_210_load_1_out         |  out|   16|      ap_vld|                                                            window_210_load_1_out|       pointer|
+|window_210_load_1_out_ap_vld  |  out|    1|      ap_vld|                                                            window_210_load_1_out|       pointer|
+|window_211_load_1_out         |  out|   16|      ap_vld|                                                            window_211_load_1_out|       pointer|
+|window_211_load_1_out_ap_vld  |  out|    1|      ap_vld|                                                            window_211_load_1_out|       pointer|
+|window_212_load_1_out         |  out|   16|      ap_vld|                                                            window_212_load_1_out|       pointer|
+|window_212_load_1_out_ap_vld  |  out|    1|      ap_vld|                                                            window_212_load_1_out|       pointer|
+|window_213_load_1_out         |  out|   16|      ap_vld|                                                            window_213_load_1_out|       pointer|
+|window_213_load_1_out_ap_vld  |  out|    1|      ap_vld|                                                            window_213_load_1_out|       pointer|
+|window_214_load_1_out         |  out|   16|      ap_vld|                                                            window_214_load_1_out|       pointer|
+|window_214_load_1_out_ap_vld  |  out|    1|      ap_vld|                                                            window_214_load_1_out|       pointer|
+|window_215_load_1_out         |  out|   16|      ap_vld|                                                            window_215_load_1_out|       pointer|
+|window_215_load_1_out_ap_vld  |  out|    1|      ap_vld|                                                            window_215_load_1_out|       pointer|
+|window_216_load_1_out         |  out|   16|      ap_vld|                                                            window_216_load_1_out|       pointer|
+|window_216_load_1_out_ap_vld  |  out|    1|      ap_vld|                                                            window_216_load_1_out|       pointer|
+|window_217_load_1_out         |  out|   16|      ap_vld|                                                            window_217_load_1_out|       pointer|
+|window_217_load_1_out_ap_vld  |  out|    1|      ap_vld|                                                            window_217_load_1_out|       pointer|
+|window_218_load_1_out         |  out|   16|      ap_vld|                                                            window_218_load_1_out|       pointer|
+|window_218_load_1_out_ap_vld  |  out|    1|      ap_vld|                                                            window_218_load_1_out|       pointer|
+|window_219_load_1_out         |  out|   16|      ap_vld|                                                            window_219_load_1_out|       pointer|
+|window_219_load_1_out_ap_vld  |  out|    1|      ap_vld|                                                            window_219_load_1_out|       pointer|
+|window_220_load_1_out         |  out|   16|      ap_vld|                                                            window_220_load_1_out|       pointer|
+|window_220_load_1_out_ap_vld  |  out|    1|      ap_vld|                                                            window_220_load_1_out|       pointer|
+|window_221_load_1_out         |  out|   16|      ap_vld|                                                            window_221_load_1_out|       pointer|
+|window_221_load_1_out_ap_vld  |  out|    1|      ap_vld|                                                            window_221_load_1_out|       pointer|
+|window_222_load_1_out         |  out|   16|      ap_vld|                                                            window_222_load_1_out|       pointer|
+|window_222_load_1_out_ap_vld  |  out|    1|      ap_vld|                                                            window_222_load_1_out|       pointer|
+|window_223_load_1_out         |  out|   16|      ap_vld|                                                            window_223_load_1_out|       pointer|
+|window_223_load_1_out_ap_vld  |  out|    1|      ap_vld|                                                            window_223_load_1_out|       pointer|
+|window_224_load_1_out         |  out|   16|      ap_vld|                                                            window_224_load_1_out|       pointer|
+|window_224_load_1_out_ap_vld  |  out|    1|      ap_vld|                                                            window_224_load_1_out|       pointer|
+|window_241_load_out           |  out|   16|      ap_vld|                                                              window_241_load_out|       pointer|
+|window_241_load_out_ap_vld    |  out|    1|      ap_vld|                                                              window_241_load_out|       pointer|
+|window_242_load_out           |  out|   16|      ap_vld|                                                              window_242_load_out|       pointer|
+|window_242_load_out_ap_vld    |  out|    1|      ap_vld|                                                              window_242_load_out|       pointer|
+|window_243_load_out           |  out|   16|      ap_vld|                                                              window_243_load_out|       pointer|
+|window_243_load_out_ap_vld    |  out|    1|      ap_vld|                                                              window_243_load_out|       pointer|
+|window_244_load_out           |  out|   16|      ap_vld|                                                              window_244_load_out|       pointer|
+|window_244_load_out_ap_vld    |  out|    1|      ap_vld|                                                              window_244_load_out|       pointer|
+|window_245_load_out           |  out|   16|      ap_vld|                                                              window_245_load_out|       pointer|
+|window_245_load_out_ap_vld    |  out|    1|      ap_vld|                                                              window_245_load_out|       pointer|
+|window_246_load_out           |  out|   16|      ap_vld|                                                              window_246_load_out|       pointer|
+|window_246_load_out_ap_vld    |  out|    1|      ap_vld|                                                              window_246_load_out|       pointer|
+|window_247_load_out           |  out|   16|      ap_vld|                                                              window_247_load_out|       pointer|
+|window_247_load_out_ap_vld    |  out|    1|      ap_vld|                                                              window_247_load_out|       pointer|
+|window_248_load_out           |  out|   16|      ap_vld|                                                              window_248_load_out|       pointer|
+|window_248_load_out_ap_vld    |  out|    1|      ap_vld|                                                              window_248_load_out|       pointer|
+|window_249_load_out           |  out|   16|      ap_vld|                                                              window_249_load_out|       pointer|
+|window_249_load_out_ap_vld    |  out|    1|      ap_vld|                                                              window_249_load_out|       pointer|
+|window_250_load_out           |  out|   16|      ap_vld|                                                              window_250_load_out|       pointer|
+|window_250_load_out_ap_vld    |  out|    1|      ap_vld|                                                              window_250_load_out|       pointer|
+|window_251_load_out           |  out|   16|      ap_vld|                                                              window_251_load_out|       pointer|
+|window_251_load_out_ap_vld    |  out|    1|      ap_vld|                                                              window_251_load_out|       pointer|
+|window_252_load_out           |  out|   16|      ap_vld|                                                              window_252_load_out|       pointer|
+|window_252_load_out_ap_vld    |  out|    1|      ap_vld|                                                              window_252_load_out|       pointer|
+|window_253_load_out           |  out|   16|      ap_vld|                                                              window_253_load_out|       pointer|
+|window_253_load_out_ap_vld    |  out|    1|      ap_vld|                                                              window_253_load_out|       pointer|
+|window_254_load_out           |  out|   16|      ap_vld|                                                              window_254_load_out|       pointer|
+|window_254_load_out_ap_vld    |  out|    1|      ap_vld|                                                              window_254_load_out|       pointer|
+|window_255_load_out           |  out|   16|      ap_vld|                                                              window_255_load_out|       pointer|
+|window_255_load_out_ap_vld    |  out|    1|      ap_vld|                                                              window_255_load_out|       pointer|
+|window_256_load_out           |  out|   16|      ap_vld|                                                              window_256_load_out|       pointer|
+|window_256_load_out_ap_vld    |  out|    1|      ap_vld|                                                              window_256_load_out|       pointer|
+|window_257_load_1_out         |  out|   16|      ap_vld|                                                            window_257_load_1_out|       pointer|
+|window_257_load_1_out_ap_vld  |  out|    1|      ap_vld|                                                            window_257_load_1_out|       pointer|
+|window_258_load_1_out         |  out|   16|      ap_vld|                                                            window_258_load_1_out|       pointer|
+|window_258_load_1_out_ap_vld  |  out|    1|      ap_vld|                                                            window_258_load_1_out|       pointer|
+|window_259_load_1_out         |  out|   16|      ap_vld|                                                            window_259_load_1_out|       pointer|
+|window_259_load_1_out_ap_vld  |  out|    1|      ap_vld|                                                            window_259_load_1_out|       pointer|
+|window_260_load_1_out         |  out|   16|      ap_vld|                                                            window_260_load_1_out|       pointer|
+|window_260_load_1_out_ap_vld  |  out|    1|      ap_vld|                                                            window_260_load_1_out|       pointer|
+|window_261_load_1_out         |  out|   16|      ap_vld|                                                            window_261_load_1_out|       pointer|
+|window_261_load_1_out_ap_vld  |  out|    1|      ap_vld|                                                            window_261_load_1_out|       pointer|
+|window_262_load_1_out         |  out|   16|      ap_vld|                                                            window_262_load_1_out|       pointer|
+|window_262_load_1_out_ap_vld  |  out|    1|      ap_vld|                                                            window_262_load_1_out|       pointer|
+|window_263_load_1_out         |  out|   16|      ap_vld|                                                            window_263_load_1_out|       pointer|
+|window_263_load_1_out_ap_vld  |  out|    1|      ap_vld|                                                            window_263_load_1_out|       pointer|
+|window_264_load_1_out         |  out|   16|      ap_vld|                                                            window_264_load_1_out|       pointer|
+|window_264_load_1_out_ap_vld  |  out|    1|      ap_vld|                                                            window_264_load_1_out|       pointer|
+|window_265_load_1_out         |  out|   16|      ap_vld|                                                            window_265_load_1_out|       pointer|
+|window_265_load_1_out_ap_vld  |  out|    1|      ap_vld|                                                            window_265_load_1_out|       pointer|
+|window_266_load_1_out         |  out|   16|      ap_vld|                                                            window_266_load_1_out|       pointer|
+|window_266_load_1_out_ap_vld  |  out|    1|      ap_vld|                                                            window_266_load_1_out|       pointer|
+|window_267_load_1_out         |  out|   16|      ap_vld|                                                            window_267_load_1_out|       pointer|
+|window_267_load_1_out_ap_vld  |  out|    1|      ap_vld|                                                            window_267_load_1_out|       pointer|
+|window_268_load_1_out         |  out|   16|      ap_vld|                                                            window_268_load_1_out|       pointer|
+|window_268_load_1_out_ap_vld  |  out|    1|      ap_vld|                                                            window_268_load_1_out|       pointer|
+|window_269_load_1_out         |  out|   16|      ap_vld|                                                            window_269_load_1_out|       pointer|
+|window_269_load_1_out_ap_vld  |  out|    1|      ap_vld|                                                            window_269_load_1_out|       pointer|
+|window_270_load_1_out         |  out|   16|      ap_vld|                                                            window_270_load_1_out|       pointer|
+|window_270_load_1_out_ap_vld  |  out|    1|      ap_vld|                                                            window_270_load_1_out|       pointer|
+|window_271_load_1_out         |  out|   16|      ap_vld|                                                            window_271_load_1_out|       pointer|
+|window_271_load_1_out_ap_vld  |  out|    1|      ap_vld|                                                            window_271_load_1_out|       pointer|
+|window_272_load_1_out         |  out|   16|      ap_vld|                                                            window_272_load_1_out|       pointer|
+|window_272_load_1_out_ap_vld  |  out|    1|      ap_vld|                                                            window_272_load_1_out|       pointer|
+|window_289_load_out           |  out|   16|      ap_vld|                                                              window_289_load_out|       pointer|
+|window_289_load_out_ap_vld    |  out|    1|      ap_vld|                                                              window_289_load_out|       pointer|
+|window_290_load_out           |  out|   16|      ap_vld|                                                              window_290_load_out|       pointer|
+|window_290_load_out_ap_vld    |  out|    1|      ap_vld|                                                              window_290_load_out|       pointer|
+|window_291_load_out           |  out|   16|      ap_vld|                                                              window_291_load_out|       pointer|
+|window_291_load_out_ap_vld    |  out|    1|      ap_vld|                                                              window_291_load_out|       pointer|
+|window_292_load_out           |  out|   16|      ap_vld|                                                              window_292_load_out|       pointer|
+|window_292_load_out_ap_vld    |  out|    1|      ap_vld|                                                              window_292_load_out|       pointer|
+|window_293_load_out           |  out|   16|      ap_vld|                                                              window_293_load_out|       pointer|
+|window_293_load_out_ap_vld    |  out|    1|      ap_vld|                                                              window_293_load_out|       pointer|
+|window_294_load_out           |  out|   16|      ap_vld|                                                              window_294_load_out|       pointer|
+|window_294_load_out_ap_vld    |  out|    1|      ap_vld|                                                              window_294_load_out|       pointer|
+|window_295_load_out           |  out|   16|      ap_vld|                                                              window_295_load_out|       pointer|
+|window_295_load_out_ap_vld    |  out|    1|      ap_vld|                                                              window_295_load_out|       pointer|
+|window_296_load_out           |  out|   16|      ap_vld|                                                              window_296_load_out|       pointer|
+|window_296_load_out_ap_vld    |  out|    1|      ap_vld|                                                              window_296_load_out|       pointer|
+|window_297_load_out           |  out|   16|      ap_vld|                                                              window_297_load_out|       pointer|
+|window_297_load_out_ap_vld    |  out|    1|      ap_vld|                                                              window_297_load_out|       pointer|
+|window_298_load_out           |  out|   16|      ap_vld|                                                              window_298_load_out|       pointer|
+|window_298_load_out_ap_vld    |  out|    1|      ap_vld|                                                              window_298_load_out|       pointer|
+|window_299_load_out           |  out|   16|      ap_vld|                                                              window_299_load_out|       pointer|
+|window_299_load_out_ap_vld    |  out|    1|      ap_vld|                                                              window_299_load_out|       pointer|
+|window_300_load_out           |  out|   16|      ap_vld|                                                              window_300_load_out|       pointer|
+|window_300_load_out_ap_vld    |  out|    1|      ap_vld|                                                              window_300_load_out|       pointer|
+|window_301_load_out           |  out|   16|      ap_vld|                                                              window_301_load_out|       pointer|
+|window_301_load_out_ap_vld    |  out|    1|      ap_vld|                                                              window_301_load_out|       pointer|
+|window_302_load_out           |  out|   16|      ap_vld|                                                              window_302_load_out|       pointer|
+|window_302_load_out_ap_vld    |  out|    1|      ap_vld|                                                              window_302_load_out|       pointer|
+|window_303_load_out           |  out|   16|      ap_vld|                                                              window_303_load_out|       pointer|
+|window_303_load_out_ap_vld    |  out|    1|      ap_vld|                                                              window_303_load_out|       pointer|
+|window_304_load_out           |  out|   16|      ap_vld|                                                              window_304_load_out|       pointer|
+|window_304_load_out_ap_vld    |  out|    1|      ap_vld|                                                              window_304_load_out|       pointer|
+|window_305_load_1_out         |  out|   16|      ap_vld|                                                            window_305_load_1_out|       pointer|
+|window_305_load_1_out_ap_vld  |  out|    1|      ap_vld|                                                            window_305_load_1_out|       pointer|
+|window_306_load_1_out         |  out|   16|      ap_vld|                                                            window_306_load_1_out|       pointer|
+|window_306_load_1_out_ap_vld  |  out|    1|      ap_vld|                                                            window_306_load_1_out|       pointer|
+|window_307_load_1_out         |  out|   16|      ap_vld|                                                            window_307_load_1_out|       pointer|
+|window_307_load_1_out_ap_vld  |  out|    1|      ap_vld|                                                            window_307_load_1_out|       pointer|
+|window_308_load_1_out         |  out|   16|      ap_vld|                                                            window_308_load_1_out|       pointer|
+|window_308_load_1_out_ap_vld  |  out|    1|      ap_vld|                                                            window_308_load_1_out|       pointer|
+|window_309_load_1_out         |  out|   16|      ap_vld|                                                            window_309_load_1_out|       pointer|
+|window_309_load_1_out_ap_vld  |  out|    1|      ap_vld|                                                            window_309_load_1_out|       pointer|
+|window_310_load_1_out         |  out|   16|      ap_vld|                                                            window_310_load_1_out|       pointer|
+|window_310_load_1_out_ap_vld  |  out|    1|      ap_vld|                                                            window_310_load_1_out|       pointer|
+|window_311_load_1_out         |  out|   16|      ap_vld|                                                            window_311_load_1_out|       pointer|
+|window_311_load_1_out_ap_vld  |  out|    1|      ap_vld|                                                            window_311_load_1_out|       pointer|
+|window_312_load_1_out         |  out|   16|      ap_vld|                                                            window_312_load_1_out|       pointer|
+|window_312_load_1_out_ap_vld  |  out|    1|      ap_vld|                                                            window_312_load_1_out|       pointer|
+|window_313_load_1_out         |  out|   16|      ap_vld|                                                            window_313_load_1_out|       pointer|
+|window_313_load_1_out_ap_vld  |  out|    1|      ap_vld|                                                            window_313_load_1_out|       pointer|
+|window_314_load_1_out         |  out|   16|      ap_vld|                                                            window_314_load_1_out|       pointer|
+|window_314_load_1_out_ap_vld  |  out|    1|      ap_vld|                                                            window_314_load_1_out|       pointer|
+|window_315_load_1_out         |  out|   16|      ap_vld|                                                            window_315_load_1_out|       pointer|
+|window_315_load_1_out_ap_vld  |  out|    1|      ap_vld|                                                            window_315_load_1_out|       pointer|
+|window_316_load_1_out         |  out|   16|      ap_vld|                                                            window_316_load_1_out|       pointer|
+|window_316_load_1_out_ap_vld  |  out|    1|      ap_vld|                                                            window_316_load_1_out|       pointer|
+|window_317_load_1_out         |  out|   16|      ap_vld|                                                            window_317_load_1_out|       pointer|
+|window_317_load_1_out_ap_vld  |  out|    1|      ap_vld|                                                            window_317_load_1_out|       pointer|
+|window_318_load_1_out         |  out|   16|      ap_vld|                                                            window_318_load_1_out|       pointer|
+|window_318_load_1_out_ap_vld  |  out|    1|      ap_vld|                                                            window_318_load_1_out|       pointer|
+|window_319_load_1_out         |  out|   16|      ap_vld|                                                            window_319_load_1_out|       pointer|
+|window_319_load_1_out_ap_vld  |  out|    1|      ap_vld|                                                            window_319_load_1_out|       pointer|
+|window_320_load_1_out         |  out|   16|      ap_vld|                                                            window_320_load_1_out|       pointer|
+|window_320_load_1_out_ap_vld  |  out|    1|      ap_vld|                                                            window_320_load_1_out|       pointer|
++------------------------------+-----+-----+------------+---------------------------------------------------------------------------------+--------------+
+

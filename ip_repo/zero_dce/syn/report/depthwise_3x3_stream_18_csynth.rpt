@@ -1,0 +1,369 @@
+
+
+================================================================
+== Vitis HLS Report for 'depthwise_3x3_stream_18'
+================================================================
+* Date:           Tue Feb 24 18:23:03 2026
+
+* Version:        2024.2 (Build 5238294 on Nov  8 2024)
+* Project:        zero_dce_prj
+* Solution:       solution1 (Vivado IP Flow Target)
+* Product family: zynq
+* Target device:  xc7z020-clg400-1
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+---------+----------+------------+
+    |  Clock |  Target | Estimated| Uncertainty|
+    +--------+---------+----------+------------+
+    |ap_clk  |  7.50 ns|  5.475 ns|     2.03 ns|
+    +--------+---------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-----+-----+---------+
+    |  Latency (cycles) |  Latency (absolute) |  Interval | Pipeline|
+    |   min   |   max   |    min   |    max   | min | max |   Type  |
+    +---------+---------+----------+----------+-----+-----+---------+
+    |        ?|        ?|         ?|         ?|    ?|    ?|       no|
+    +---------+---------+----------+----------+-----+-----+---------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        +---------------------------+---------+---------+-----------+-----------+-----------+-------+----------+
+        |                           |  Latency (cycles) | Iteration |  Initiation Interval  |  Trip |          |
+        |         Loop Name         |   min   |   max   |  Latency  |  achieved |   target  | Count | Pipelined|
+        +---------------------------+---------+---------+-----------+-----------+-----------+-------+----------+
+        |- VITIS_LOOP_624_1         |        ?|        ?|     20 ~ ?|          -|          -|      ?|        no|
+        | + VITIS_LOOP_625_2        |       18|        ?|  18 ~ 1754|          -|          -|  1 ~ ?|        no|
+        |  ++ VITIS_LOOP_646_4      |     1728|     1728|        108|          -|          -|     16|        no|
+        |   +++ VITIS_LOOP_656_5    |      105|      105|         35|          -|          -|      3|        no|
+        |    ++++ VITIS_LOOP_657_6  |       33|       33|         11|          -|          -|      3|        no|
+        +---------------------------+---------+---------+-----------+-----------+-----------+-------+----------+
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+-----+--------+-------+-----+
+|       Name      | BRAM_18K| DSP |   FF   |  LUT  | URAM|
++-----------------+---------+-----+--------+-------+-----+
+|DSP              |        -|    1|       -|      -|    -|
+|Expression       |        -|    -|       0|    783|    -|
+|FIFO             |        -|    -|       -|      -|    -|
+|Instance         |        -|    1|      67|     65|    -|
+|Memory           |       17|    -|      37|     11|    0|
+|Multiplexer      |        -|    -|       0|    768|    -|
+|Register         |        -|    -|    1337|      -|    -|
++-----------------+---------+-----+--------+-------+-----+
+|Total            |       17|    2|    1441|   1627|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Available        |      280|  220|  106400|  53200|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Utilization (%)  |        6|   ~0|       1|      3|    0|
++-----------------+---------+-----+--------+-------+-----+
+
++ Detail: 
+    * Instance: 
+    +-------------------------+--------------------+---------+----+----+----+-----+
+    |         Instance        |       Module       | BRAM_18K| DSP| FF | LUT| URAM|
+    +-------------------------+--------------------+---------+----+----+----+-----+
+    |mul_10s_9ns_10_1_1_U262  |mul_10s_9ns_10_1_1  |        0|   0|   0|  63|    0|
+    |mul_16s_9s_25_2_1_U263   |mul_16s_9s_25_2_1   |        0|   1|  67|   2|    0|
+    +-------------------------+--------------------+---------+----+----+----+-----+
+    |Total                    |                    |        0|   1|  67|  65|    0|
+    +-------------------------+--------------------+---------+----+----+----+-----+
+
+    * DSP: 
+    +-------------------------------------+--------------------------------+--------------+
+    |               Instance              |             Module             |  Expression  |
+    +-------------------------------------+--------------------------------+--------------+
+    |mac_muladd_8ns_2ns_10ns_10_4_1_U264  |mac_muladd_8ns_2ns_10ns_10_4_1  |  i0 * i1 + i2|
+    +-------------------------------------+--------------------------------+--------------+
+
+    * Memory: 
+    +-------------------+-----------------------------------------------------+---------+----+----+-----+------+-----+------+-------------+
+    |       Memory      |                        Module                       | BRAM_18K| FF | LUT| URAM| Words| Bits| Banks| W*Bits*Banks|
+    +-------------------+-----------------------------------------------------+---------+----+----+-----+------+-----+------+-------------+
+    |e_conv6_depth_b_U  |depthwise_3x3_stream_18_e_conv6_depth_b_ROM_AUTO_1R  |        0|   7|   7|    0|    64|    7|     1|          448|
+    |e_conv6_depth_w_U  |depthwise_3x3_stream_18_e_conv6_depth_w_ROM_AUTO_1R  |        1|   0|   0|    0|   576|    8|     1|         4608|
+    |outp_U             |depthwise_3x3_stream_3_outp_RAM_AUTO_1R1W            |        0|  30|   4|    0|    16|   15|     1|          240|
+    |line_buf_U         |depthwise_3x3_stream_line_buf_RAM_2P_BRAM_1R1W       |       16|   0|   0|    0|  9600|   16|     1|       153600|
+    +-------------------+-----------------------------------------------------+---------+----+----+-----+------+-----+------+-------------+
+    |Total              |                                                     |       17|  37|  11|    0| 10256|   46|     4|       158896|
+    +-------------------+-----------------------------------------------------+---------+----+----+-----+------+-----+------+-------------+
+
+    * FIFO: 
+    N/A
+
+    * Expression: 
+    +--------------------------------+----------+----+---+----+------------+------------+
+    |          Variable Name         | Operation| DSP| FF| LUT| Bitwidth P0| Bitwidth P1|
+    +--------------------------------+----------+----+---+----+------------+------------+
+    |acc_17_fu_1718_p2               |         +|   0|  0|  23|          16|          16|
+    |add_fu_882_p2                   |         +|   0|  0|  39|          32|           1|
+    |add_ln625_fu_965_p2             |         +|   0|  0|  38|          31|           1|
+    |add_ln633_fu_975_p2             |         +|   0|  0|  13|          10|          10|
+    |add_ln646_fu_1368_p2            |         +|   0|  0|  13|           5|           1|
+    |add_ln656_3_fu_1407_p2          |         +|   0|  0|  15|           8|           8|
+    |add_ln656_fu_1419_p2            |         +|   0|  0|  10|           2|           1|
+    |add_ln657_fu_1468_p2            |         +|   0|  0|  10|           2|           1|
+    |add_ln668_fu_1482_p2            |         +|   0|  0|  39|          32|          32|
+    |add_ln674_4_fu_1545_p2          |         +|   0|  0|  17|          14|          14|
+    |add_ln679_4_fu_1502_p2          |         +|   0|  0|  13|           4|           4|
+    |add_ln679_fu_1511_p2            |         +|   0|  0|  15|           8|           8|
+    |add_ln682_4_fu_1724_p2          |         +|   0|  0|  24|          17|          17|
+    |grp_fu_1867_p2                  |         +|   0|  0|  13|          10|           2|
+    |prod_7_fu_1623_p2               |         +|   0|  0|  23|          16|          16|
+    |y_8_fu_933_p2                   |         +|   0|  0|  38|          31|           1|
+    |empty_186_fu_1437_p2            |         -|   0|  0|  13|           4|           4|
+    |and_ln672_fu_1525_p2            |       and|   0|  0|   2|           1|           1|
+    |and_ln681_2_fu_1684_p2          |       and|   0|  0|   2|           1|           1|
+    |and_ln681_fu_1668_p2            |       and|   0|  0|   2|           1|           1|
+    |and_ln682_fu_1752_p2            |       and|   0|  0|   2|           1|           1|
+    |ap_block_state3                 |       and|   0|  0|   2|           1|           1|
+    |ap_block_state41                |       and|   0|  0|   2|           1|           1|
+    |ap_condition_1402               |       and|   0|  0|   2|           1|           1|
+    |ap_predicate_op159_read_state3  |       and|   0|  0|   2|           1|           1|
+    |cmp18_fu_954_p2                 |      icmp|   0|  0|  38|          31|           1|
+    |cmp5_fu_939_p2                  |      icmp|   0|  0|  38|          31|          31|
+    |icmp_ln49_fu_1447_p2            |      icmp|   0|  0|  23|          16|           1|
+    |icmp_ln624_fu_928_p2            |      icmp|   0|  0|  39|          32|          32|
+    |icmp_ln625_fu_960_p2            |      icmp|   0|  0|  38|          31|          31|
+    |icmp_ln646_fu_1362_p2           |      icmp|   0|  0|  14|           5|           6|
+    |icmp_ln656_fu_1413_p2           |      icmp|   0|  0|  10|           2|           2|
+    |icmp_ln657_fu_1462_p2           |      icmp|   0|  0|  10|           2|           2|
+    |icmp_ln672_4_fu_1497_p2         |      icmp|   0|  0|  39|          32|          32|
+    |icmp_ln672_fu_1491_p2           |      icmp|   0|  0|  39|          32|           1|
+    |ap_block_state1                 |        or|   0|  0|   2|           1|           1|
+    |or_ln681_4_fu_1697_p2           |        or|   0|  0|   2|           1|           1|
+    |or_ln681_6_fu_1642_p2           |        or|   0|  0|   2|           1|           1|
+    |or_ln681_7_fu_1674_p2           |        or|   0|  0|   2|           1|           1|
+    |or_ln681_fu_1663_p2             |        or|   0|  0|   2|           1|           1|
+    |acc_18_fu_1772_p3               |    select|   0|  0|  16|           1|          16|
+    |prod_8_fu_1703_p3               |    select|   0|  0|  16|           1|          16|
+    |select_ln49_fu_1453_p3          |    select|   0|  0|  15|           1|          15|
+    |select_ln681_fu_1689_p3         |    select|   0|  0|  17|           1|          15|
+    |select_ln682_fu_1764_p3         |    select|   0|  0|  17|           1|          15|
+    |val_4_fu_1558_p3                |    select|   0|  0|  16|           1|          16|
+    |xor_ln672_fu_1520_p2            |       xor|   0|  0|   2|           1|           2|
+    |xor_ln681_10_fu_1652_p2         |       xor|   0|  0|   2|           1|           1|
+    |xor_ln681_11_fu_1657_p2         |       xor|   0|  0|   2|           1|           2|
+    |xor_ln681_12_fu_1678_p2         |       xor|   0|  0|   2|           1|           2|
+    |xor_ln681_9_fu_1647_p2          |       xor|   0|  0|   2|           1|           2|
+    |xor_ln681_fu_1637_p2            |       xor|   0|  0|   2|           1|           2|
+    |xor_ln682_4_fu_1758_p2          |       xor|   0|  0|   2|           1|           1|
+    |xor_ln682_fu_1746_p2            |       xor|   0|  0|   2|           1|           2|
+    +--------------------------------+----------+----+---+----+------------+------------+
+    |Total                           |          |   0|  0| 783|         483|         396|
+    +--------------------------------+----------+----+---+----+------------+------------+
+
+    * Multiplexer: 
+    +-------------------------+-----+-----------+-----+-----------+
+    |           Name          | LUT | Input Size| Bits| Total Bits|
+    +-------------------------+-----+-----------+-----+-----------+
+    |acc_14_reg_834           |    9|          2|   16|         32|
+    |acc_15_reg_855           |    9|          2|   16|         32|
+    |ap_NS_fsm                |  185|         42|    1|         42|
+    |ap_done                  |    9|          2|    1|          2|
+    |c_reg_810                |    9|          2|    5|         10|
+    |height_blk_n             |    9|          2|    1|          2|
+    |idx_bot_fu_272           |    9|          2|   32|         64|
+    |idx_mid_4_fu_264         |    9|          2|   32|         64|
+    |idx_top_4_fu_268         |    9|          2|   32|         64|
+    |kx_reg_844               |    9|          2|    2|          4|
+    |ky_reg_822               |    9|          2|    2|          4|
+    |line_buf_address1_local  |   81|         17|   14|        238|
+    |line_buf_d1_local        |   81|         17|   16|        272|
+    |low_height_c4_blk_n      |    9|          2|    1|          2|
+    |low_width_c17_blk_n      |    9|          2|    1|          2|
+    |outp_address0_local      |   53|         10|    4|         40|
+    |outp_address1_local      |   48|          9|    4|         36|
+    |phi_ln624_reg_867        |   14|          3|   32|         96|
+    |real_start               |    9|          2|    1|          2|
+    |s_add6_blk_n             |    9|          2|    1|          2|
+    |storemerge10_reg_678     |    9|          2|   16|         32|
+    |storemerge11_reg_666     |    9|          2|   16|         32|
+    |storemerge12_reg_654     |    9|          2|   16|         32|
+    |storemerge13_reg_642     |    9|          2|   16|         32|
+    |storemerge14_reg_630     |    9|          2|   16|         32|
+    |storemerge15_reg_618     |    9|          2|   16|         32|
+    |storemerge1_reg_786      |    9|          2|   16|         32|
+    |storemerge2_reg_774      |    9|          2|   16|         32|
+    |storemerge3_reg_762      |    9|          2|   16|         32|
+    |storemerge4_reg_750      |    9|          2|   16|         32|
+    |storemerge5_reg_738      |    9|          2|   16|         32|
+    |storemerge6_reg_726      |    9|          2|   16|         32|
+    |storemerge7_reg_714      |    9|          2|   16|         32|
+    |storemerge8_reg_702      |    9|          2|   16|         32|
+    |storemerge9_reg_690      |    9|          2|   16|         32|
+    |storemerge_reg_798       |    9|          2|   16|         32|
+    |temp_s1_i13_blk_n        |    9|          2|    1|          2|
+    |width_blk_n              |    9|          2|    1|          2|
+    |x_reg_607                |    9|          2|   31|         62|
+    |y_fu_260                 |    9|          2|   31|         62|
+    +-------------------------+-----+-----------+-----+-----------+
+    |Total                    |  768|        166|  534|       1650|
+    +-------------------------+-----+-----------+-----+-----------+
+
+    * Register: 
+    +---------------------------+----+----+-----+-----------+
+    |            Name           | FF | LUT| Bits| Const Bits|
+    +---------------------------+----+----+-----+-----------+
+    |acc_14_reg_834             |  16|   0|   16|          0|
+    |acc_15_reg_855             |  16|   0|   16|          0|
+    |add_ln625_reg_2043         |  31|   0|   31|          0|
+    |add_ln646_reg_2216         |   5|   0|    5|          0|
+    |add_ln656_3_reg_2241       |   8|   0|    8|          0|
+    |add_ln656_reg_2249         |   2|   0|    2|          0|
+    |add_ln657_reg_2262         |   2|   0|    2|          0|
+    |add_ln674_4_reg_2307       |  14|   0|   14|          0|
+    |add_ln679_reg_2282         |   8|   0|    8|          0|
+    |add_reg_1914               |  32|   0|   32|          0|
+    |and_ln672_reg_2292         |   1|   0|    1|          0|
+    |ap_CS_fsm                  |  41|   0|   41|          0|
+    |ap_done_reg                |   1|   0|    1|          0|
+    |c_reg_810                  |   5|   0|    5|          0|
+    |cmp18_reg_2036             |   1|   0|    1|          0|
+    |cmp5_reg_2027              |   1|   0|    1|          0|
+    |cur_y_idx_8_reg_2287       |   2|   0|    2|          0|
+    |empty_186_reg_2254         |   4|   0|    4|          0|
+    |height_11_reg_1909         |  31|   0|   31|          0|
+    |icmp_ln672_4_reg_2277      |   1|   0|    1|          0|
+    |icmp_ln672_reg_2272        |   1|   0|    1|          0|
+    |idx_bot_12_reg_2004        |  32|   0|   32|          0|
+    |idx_bot_fu_272             |  32|   0|   32|          0|
+    |idx_mid_4_fu_264           |  32|   0|   32|          0|
+    |idx_mid_reg_2009           |  32|   0|   32|          0|
+    |idx_top_4_fu_268           |  32|   0|   32|          0|
+    |idx_top_reg_2014           |  32|   0|   32|          0|
+    |kx_reg_844                 |   2|   0|    2|          0|
+    |ky_reg_822                 |   2|   0|    2|          0|
+    |line_buf_addr_49_reg_2053  |  10|   0|   14|          4|
+    |line_buf_addr_50_reg_2058  |  10|   0|   14|          4|
+    |line_buf_addr_51_reg_2063  |  10|   0|   14|          4|
+    |line_buf_addr_52_reg_2068  |  10|   0|   14|          4|
+    |line_buf_addr_53_reg_2073  |  10|   0|   14|          4|
+    |line_buf_addr_54_reg_2078  |  10|   0|   14|          4|
+    |line_buf_addr_55_reg_2083  |  10|   0|   14|          4|
+    |line_buf_addr_56_reg_2088  |  10|   0|   14|          4|
+    |line_buf_addr_57_reg_2093  |  10|   0|   14|          4|
+    |line_buf_addr_58_reg_2098  |  10|   0|   14|          4|
+    |line_buf_addr_59_reg_2103  |  10|   0|   14|          4|
+    |line_buf_addr_60_reg_2108  |  10|   0|   14|          4|
+    |line_buf_addr_61_reg_2113  |  10|   0|   14|          4|
+    |line_buf_addr_62_reg_2118  |  10|   0|   14|          4|
+    |line_buf_addr_63_reg_2123  |  10|   0|   14|          4|
+    |line_buf_addr_reg_2048     |  10|   0|   14|          4|
+    |mul_ln633_reg_2031         |  10|   0|   10|          0|
+    |outp_load_46_reg_2377      |  15|   0|   15|          0|
+    |outp_load_47_reg_2382      |  15|   0|   15|          0|
+    |outp_load_48_reg_2387      |  15|   0|   15|          0|
+    |outp_load_49_reg_2392      |  15|   0|   15|          0|
+    |outp_load_50_reg_2397      |  15|   0|   15|          0|
+    |outp_load_51_reg_2402      |  15|   0|   15|          0|
+    |outp_load_52_reg_2407      |  15|   0|   15|          0|
+    |outp_load_53_reg_2412      |  15|   0|   15|          0|
+    |outp_load_54_reg_2417      |  15|   0|   15|          0|
+    |outp_load_55_reg_2422      |  15|   0|   15|          0|
+    |outp_load_56_reg_2427      |  15|   0|   15|          0|
+    |outp_load_57_reg_2432      |  15|   0|   15|          0|
+    |outp_load_58_reg_2437      |  15|   0|   15|          0|
+    |outp_load_reg_2372         |  15|   0|   15|          0|
+    |phi_ln624_reg_867          |  32|   0|   32|          0|
+    |prod_7_reg_2355            |  16|   0|   16|          0|
+    |start_once_reg             |   1|   0|    1|          0|
+    |storemerge10_reg_678       |  16|   0|   16|          0|
+    |storemerge11_reg_666       |  16|   0|   16|          0|
+    |storemerge12_reg_654       |  16|   0|   16|          0|
+    |storemerge13_reg_642       |  16|   0|   16|          0|
+    |storemerge14_reg_630       |  16|   0|   16|          0|
+    |storemerge15_reg_618       |  16|   0|   16|          0|
+    |storemerge1_reg_786        |  16|   0|   16|          0|
+    |storemerge2_reg_774        |  16|   0|   16|          0|
+    |storemerge3_reg_762        |  16|   0|   16|          0|
+    |storemerge4_reg_750        |  16|   0|   16|          0|
+    |storemerge5_reg_738        |  16|   0|   16|          0|
+    |storemerge6_reg_726        |  16|   0|   16|          0|
+    |storemerge7_reg_714        |  16|   0|   16|          0|
+    |storemerge8_reg_702        |  16|   0|   16|          0|
+    |storemerge9_reg_690        |  16|   0|   16|          0|
+    |storemerge_reg_798         |  16|   0|   16|          0|
+    |tmp_135_reg_2342           |   1|   0|    1|          0|
+    |tmp_137_reg_2349           |   1|   0|    1|          0|
+    |tmp_138_reg_2360           |   1|   0|    1|          0|
+    |trunc_ln668_reg_2267       |  10|   0|   10|          0|
+    |val_4_reg_2322             |  16|   0|   16|          0|
+    |w_reg_2327                 |   8|   0|    8|          0|
+    |width_11_reg_1904          |  31|   0|   31|          0|
+    |x_reg_607                  |  31|   0|   31|          0|
+    |y_8_reg_2022               |  31|   0|   31|          0|
+    |y_fu_260                   |  31|   0|   31|          0|
+    |zext_ln624_reg_1999        |  31|   0|   32|          1|
+    |zext_ln625_reg_2128        |  31|   0|   32|          1|
+    |zext_ln646_reg_2221        |   5|   0|   64|         59|
+    |zext_ln656_4_reg_2231      |   5|   0|   14|          9|
+    +---------------------------+----+----+-----+-----------+
+    |Total                      |1337|   0| 1471|        134|
+    +---------------------------+----+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++------------------------------+-----+-----+------------+-------------------------+--------------+
+|           RTL Ports          | Dir | Bits|  Protocol  |      Source Object      |    C Type    |
++------------------------------+-----+-----+------------+-------------------------+--------------+
+|ap_clk                        |   in|    1|  ap_ctrl_hs|  depthwise_3x3_stream.18|  return value|
+|ap_rst                        |   in|    1|  ap_ctrl_hs|  depthwise_3x3_stream.18|  return value|
+|ap_start                      |   in|    1|  ap_ctrl_hs|  depthwise_3x3_stream.18|  return value|
+|start_full_n                  |   in|    1|  ap_ctrl_hs|  depthwise_3x3_stream.18|  return value|
+|ap_done                       |  out|    1|  ap_ctrl_hs|  depthwise_3x3_stream.18|  return value|
+|ap_continue                   |   in|    1|  ap_ctrl_hs|  depthwise_3x3_stream.18|  return value|
+|ap_idle                       |  out|    1|  ap_ctrl_hs|  depthwise_3x3_stream.18|  return value|
+|ap_ready                      |  out|    1|  ap_ctrl_hs|  depthwise_3x3_stream.18|  return value|
+|start_out                     |  out|    1|  ap_ctrl_hs|  depthwise_3x3_stream.18|  return value|
+|start_write                   |  out|    1|  ap_ctrl_hs|  depthwise_3x3_stream.18|  return value|
+|s_add6_dout                   |   in|  256|     ap_fifo|                   s_add6|       pointer|
+|s_add6_empty_n                |   in|    1|     ap_fifo|                   s_add6|       pointer|
+|s_add6_read                   |  out|    1|     ap_fifo|                   s_add6|       pointer|
+|s_add6_num_data_valid         |   in|    4|     ap_fifo|                   s_add6|       pointer|
+|s_add6_fifo_cap               |   in|    4|     ap_fifo|                   s_add6|       pointer|
+|temp_s1_i13_din               |  out|  256|     ap_fifo|              temp_s1_i13|       pointer|
+|temp_s1_i13_full_n            |   in|    1|     ap_fifo|              temp_s1_i13|       pointer|
+|temp_s1_i13_write             |  out|    1|     ap_fifo|              temp_s1_i13|       pointer|
+|temp_s1_i13_num_data_valid    |   in|    6|     ap_fifo|              temp_s1_i13|       pointer|
+|temp_s1_i13_fifo_cap          |   in|    6|     ap_fifo|              temp_s1_i13|       pointer|
+|height_dout                   |   in|   31|     ap_fifo|                   height|       pointer|
+|height_empty_n                |   in|    1|     ap_fifo|                   height|       pointer|
+|height_read                   |  out|    1|     ap_fifo|                   height|       pointer|
+|height_num_data_valid         |   in|    3|     ap_fifo|                   height|       pointer|
+|height_fifo_cap               |   in|    3|     ap_fifo|                   height|       pointer|
+|width_dout                    |   in|   31|     ap_fifo|                    width|       pointer|
+|width_empty_n                 |   in|    1|     ap_fifo|                    width|       pointer|
+|width_read                    |  out|    1|     ap_fifo|                    width|       pointer|
+|width_num_data_valid          |   in|    3|     ap_fifo|                    width|       pointer|
+|width_fifo_cap                |   in|    3|     ap_fifo|                    width|       pointer|
+|low_height_c4_din             |  out|   31|     ap_fifo|            low_height_c4|       pointer|
+|low_height_c4_full_n          |   in|    1|     ap_fifo|            low_height_c4|       pointer|
+|low_height_c4_write           |  out|    1|     ap_fifo|            low_height_c4|       pointer|
+|low_height_c4_num_data_valid  |   in|    3|     ap_fifo|            low_height_c4|       pointer|
+|low_height_c4_fifo_cap        |   in|    3|     ap_fifo|            low_height_c4|       pointer|
+|low_width_c17_din             |  out|   31|     ap_fifo|            low_width_c17|       pointer|
+|low_width_c17_full_n          |   in|    1|     ap_fifo|            low_width_c17|       pointer|
+|low_width_c17_write           |  out|    1|     ap_fifo|            low_width_c17|       pointer|
+|low_width_c17_num_data_valid  |   in|    3|     ap_fifo|            low_width_c17|       pointer|
+|low_width_c17_fifo_cap        |   in|    3|     ap_fifo|            low_width_c17|       pointer|
++------------------------------+-----+-----+------------+-------------------------+--------------+
+

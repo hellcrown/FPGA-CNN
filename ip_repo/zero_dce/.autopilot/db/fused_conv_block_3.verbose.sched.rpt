@@ -1,0 +1,169 @@
+
+
+================================================================
+== Vitis HLS Report for 'fused_conv_block_3'
+================================================================
+* Date:           Tue Feb 24 08:49:45 2026
+
+* Version:        2024.2 (Build 5238294 on Nov  8 2024)
+* Project:        zero_dce_prj
+* Solution:       solution1 (Vivado IP Flow Target)
+* Product family: zynq
+* Target device:  xc7z020-clg400-1
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+----------+----------+------------+
+    |  Clock |  Target  | Estimated| Uncertainty|
+    +--------+----------+----------+------------+
+    |ap_clk  |  10.00 ns|  6.915 ns|     2.70 ns|
+    +--------+----------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-----+-----+---------+
+    |  Latency (cycles) |  Latency (absolute) |  Interval | Pipeline|
+    |   min   |   max   |    min   |    max   | min | max |   Type  |
+    +---------+---------+----------+----------+-----+-----+---------+
+    |        ?|        ?|         ?|         ?|    ?|    ?|       no|
+    +---------+---------+----------+----------+-----+-----+---------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        N/A
+
+============================================================
++ Verbose Summary: Synthesis Manager
+============================================================
+InlineROM: 1
+ExposeGlobal: 0
+============================================================
++ Verbose Summary: CDFG Model
+============================================================
+IsTopModel: 0
+ResetActiveHigh: 1
+IsCombinational: 0
+IsDatapathOnly: 0
+HasWiredReturn: 1
+HasMFsm: 0
+HasVarLatency: 1
+IsPipeline: 0
+IsRtlPipelined: 0
+IsInstanceOverlapped: 0
+IsDontTouch: 0
+HasImplIP: 0
+IsGatedGlobalClock: 0
+
+
+============================================================
++ Verbose Summary: Schedule
+============================================================
+* Number of FSM states : 6
+* Pipeline : 0
+* Dataflow Pipeline: 0
+
+* FSM state transitions: 
+1 --> 2 
+2 --> 3 
+3 --> 4 
+4 --> 5 
+5 --> 6 
+6 --> 
+
+* FSM state operations: 
+
+State 1 <SV = 0> <Delay = 2.52>
+ST_1 : Operation 7 [1/1] (0.00ns)   --->   "%width_read = read i31 @_ssdm_op_Read.ap_auto.i31, i31 %width"   --->   Operation 7 'read' 'width_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 8 [1/1] (0.00ns)   --->   "%height_read = read i31 @_ssdm_op_Read.ap_auto.i31, i31 %height"   --->   Operation 8 'read' 'height_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 9 [1/1] (0.00ns)   --->   "%temp_s1 = alloca i64 1" [code/zero_dce.cpp:943]   --->   Operation 9 'alloca' 'temp_s1' <Predicate = true> <Delay = 0.00> <CoreInst = "FIFO_LUTRAM">   --->   Core 79 'FIFO_LUTRAM' <Latency = 0> <II = 1> <Delay = 3.72> <Storage> <Opcode : 'read' 'write' 'nbread' 'nbwrite'> <Ports = 0> <Width = 256> <Depth = 32> <FIFO>
+ST_1 : Operation 10 [1/1] (0.00ns)   --->   "%temp_s2 = alloca i64 1" [code/zero_dce.cpp:947]   --->   Operation 10 'alloca' 'temp_s2' <Predicate = true> <Delay = 0.00> <CoreInst = "FIFO_LUTRAM">   --->   Core 79 'FIFO_LUTRAM' <Latency = 0> <II = 1> <Delay = 3.72> <Storage> <Opcode : 'read' 'write' 'nbread' 'nbwrite'> <Ports = 0> <Width = 256> <Depth = 32> <FIFO>
+ST_1 : Operation 11 [2/2] (2.52ns)   --->   "%call_ln951 = call void @depthwise_3x3_stream.6, i256 %s_x1_main, i256 %temp_s1, i8 %dw_weights, i7 %dw_bias, i31 %height_read, i31 %width_read" [code/zero_dce.cpp:951]   --->   Operation 11 'call' 'call_ln951' <Predicate = true> <Delay = 2.52> <CoreType = "Generic">   --->   Generic Core
+
+State 2 <SV = 1> <Delay = 2.55>
+ST_2 : Operation 12 [1/2] (2.55ns)   --->   "%call_ln951 = call void @depthwise_3x3_stream.6, i256 %s_x1_main, i256 %temp_s1, i8 %dw_weights, i7 %dw_bias, i31 %height_read, i31 %width_read" [code/zero_dce.cpp:951]   --->   Operation 12 'call' 'call_ln951' <Predicate = true> <Delay = 2.55> <CoreType = "Generic">   --->   Generic Core
+
+State 3 <SV = 2> <Delay = 6.91>
+ST_3 : Operation 13 [1/1] (0.00ns)   --->   "%width_cast = zext i31 %width_read"   --->   Operation 13 'zext' 'width_cast' <Predicate = true> <Delay = 0.00>
+ST_3 : Operation 14 [1/1] (0.00ns)   --->   "%height_cast = zext i31 %height_read"   --->   Operation 14 'zext' 'height_cast' <Predicate = true> <Delay = 0.00>
+ST_3 : Operation 15 [2/2] (6.91ns)   --->   "%call_ln952 = call void @pointwise_1x1_stream.7, i256 %temp_s1, i256 %temp_s2, i8 %pw_weights, i7 %pw_bias, i31 %height_read, i31 %width_read" [code/zero_dce.cpp:952]   --->   Operation 15 'call' 'call_ln952' <Predicate = true> <Delay = 6.91> <CoreType = "Generic">   --->   Generic Core
+ST_3 : Operation 16 [2/2] (6.91ns)   --->   "%npix = mul i32 %width_cast, i32 %height_cast" [code/zero_dce.cpp:954]   --->   Operation 16 'mul' 'npix' <Predicate = true> <Delay = 6.91> <CoreInst = "Multiplier">   --->   Core 3 'Multiplier' <Latency = 1> <II = 1> <Delay = 6.91> <FuncUnit> <Opcode : 'mul'> <InPorts = 2> <OutPorts = 1>
+
+State 4 <SV = 3> <Delay = 6.91>
+ST_4 : Operation 17 [1/2] (2.55ns)   --->   "%call_ln952 = call void @pointwise_1x1_stream.7, i256 %temp_s1, i256 %temp_s2, i8 %pw_weights, i7 %pw_bias, i31 %height_read, i31 %width_read" [code/zero_dce.cpp:952]   --->   Operation 17 'call' 'call_ln952' <Predicate = true> <Delay = 2.55> <CoreType = "Generic">   --->   Generic Core
+ST_4 : Operation 18 [1/2] (6.91ns)   --->   "%npix = mul i32 %width_cast, i32 %height_cast" [code/zero_dce.cpp:954]   --->   Operation 18 'mul' 'npix' <Predicate = true> <Delay = 6.91> <CoreInst = "Multiplier">   --->   Core 3 'Multiplier' <Latency = 1> <II = 1> <Delay = 6.91> <FuncUnit> <Opcode : 'mul'> <InPorts = 2> <OutPorts = 1>
+
+State 5 <SV = 4> <Delay = 4.14>
+ST_5 : Operation 19 [2/2] (4.14ns)   --->   "%call_ln955 = call void @activation_and_pack.8, i256 %temp_s2, i256 %s_x2, i32 %npix" [code/zero_dce.cpp:955]   --->   Operation 19 'call' 'call_ln955' <Predicate = true> <Delay = 4.14> <CoreType = "Generic">   --->   Generic Core
+
+State 6 <SV = 5> <Delay = 0.00>
+ST_6 : Operation 20 [1/1] (0.00ns)   --->   "%specmemcore_ln0 = specmemcore void @_ssdm_op_SpecMemCore, i256 %s_x2, i64 666, i64 9, i64 18446744073709551615"   --->   Operation 20 'specmemcore' 'specmemcore_ln0' <Predicate = true> <Delay = 0.00>
+ST_6 : Operation 21 [1/1] (0.00ns)   --->   "%specmemcore_ln0 = specmemcore void @_ssdm_op_SpecMemCore, i256 %s_x1_main, i64 666, i64 9, i64 18446744073709551615"   --->   Operation 21 'specmemcore' 'specmemcore_ln0' <Predicate = true> <Delay = 0.00>
+ST_6 : Operation 22 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i256 %s_x2, void @empty_16, i32 0, i32 0, void @empty_13, i32 0, i32 0, void @empty_13, void @empty_13, void @empty_13, i32 0, i32 0, i32 0, i32 0, void @empty_13, void @empty_13, i32 4294967295, i32 0, i32 0"   --->   Operation 22 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_6 : Operation 23 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i256 %s_x1_main, void @empty_16, i32 0, i32 0, void @empty_13, i32 0, i32 0, void @empty_13, void @empty_13, void @empty_13, i32 0, i32 0, i32 0, i32 0, void @empty_13, void @empty_13, i32 4294967295, i32 0, i32 0"   --->   Operation 23 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_6 : Operation 24 [1/1] (0.00ns)   --->   "%empty_136 = specchannel i32 @_ssdm_op_SpecChannel, void @temp_s1_str, i32 1, void @p_str, void @p_str, i32 32, i32 32, i256 %temp_s1, i256 %temp_s1"   --->   Operation 24 'specchannel' 'empty_136' <Predicate = true> <Delay = 0.00>
+ST_6 : Operation 25 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i256 %temp_s1, void @empty_16, i32 0, i32 0, void @empty_13, i32 0, i32 0, void @empty_13, void @empty_13, void @empty_13, i32 0, i32 0, i32 0, i32 0, void @empty_13, void @empty_13, i32 4294967295, i32 0, i32 0"   --->   Operation 25 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_6 : Operation 26 [1/1] (0.00ns)   --->   "%empty_137 = specchannel i32 @_ssdm_op_SpecChannel, void @temp_s2_str, i32 1, void @p_str, void @p_str, i32 32, i32 32, i256 %temp_s2, i256 %temp_s2"   --->   Operation 26 'specchannel' 'empty_137' <Predicate = true> <Delay = 0.00>
+ST_6 : Operation 27 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i256 %temp_s2, void @empty_16, i32 0, i32 0, void @empty_13, i32 0, i32 0, void @empty_13, void @empty_13, void @empty_13, i32 0, i32 0, i32 0, i32 0, void @empty_13, void @empty_13, i32 4294967295, i32 0, i32 0"   --->   Operation 27 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_6 : Operation 28 [1/1] (0.00ns)   --->   "%specmemcore_ln945 = specmemcore void @_ssdm_op_SpecMemCore, i256 %temp_s1, i64 666, i64 9, i64 18446744073709551615" [code/zero_dce.cpp:945]   --->   Operation 28 'specmemcore' 'specmemcore_ln945' <Predicate = true> <Delay = 0.00>
+ST_6 : Operation 29 [1/1] (0.00ns)   --->   "%specmemcore_ln949 = specmemcore void @_ssdm_op_SpecMemCore, i256 %temp_s2, i64 666, i64 9, i64 18446744073709551615" [code/zero_dce.cpp:949]   --->   Operation 29 'specmemcore' 'specmemcore_ln949' <Predicate = true> <Delay = 0.00>
+ST_6 : Operation 30 [1/2] (0.00ns)   --->   "%call_ln955 = call void @activation_and_pack.8, i256 %temp_s2, i256 %s_x2, i32 %npix" [code/zero_dce.cpp:955]   --->   Operation 30 'call' 'call_ln955' <Predicate = true> <Delay = 0.00> <CoreType = "Generic">   --->   Generic Core
+ST_6 : Operation 31 [1/1] (0.00ns)   --->   "%ret_ln956 = ret" [code/zero_dce.cpp:956]   --->   Operation 31 'ret' 'ret_ln956' <Predicate = true> <Delay = 0.00>
+
+
+============================================================
++ Verbose Summary: Timing violations
+============================================================
+Target clock period: 10.000ns, clock uncertainty: 2.700ns.
+
+ <State 1>: 2.522ns
+The critical path consists of the following:
+	wire read operation ('width_read') on port 'width' [9]  (0.000 ns)
+	'call' operation 0 bit ('call_ln951', code/zero_dce.cpp:951) to 'depthwise_3x3_stream.6' [25]  (2.522 ns)
+
+ <State 2>: 2.552ns
+The critical path consists of the following:
+	'call' operation 0 bit ('call_ln951', code/zero_dce.cpp:951) to 'depthwise_3x3_stream.6' [25]  (2.552 ns)
+
+ <State 3>: 6.912ns
+The critical path consists of the following:
+	'call' operation 0 bit ('call_ln952', code/zero_dce.cpp:952) to 'pointwise_1x1_stream.7' [26]  (6.912 ns)
+
+ <State 4>: 6.912ns
+The critical path consists of the following:
+	'mul' operation 32 bit ('npix', code/zero_dce.cpp:954) [27]  (6.912 ns)
+
+ <State 5>: 4.140ns
+The critical path consists of the following:
+	'call' operation 0 bit ('call_ln955', code/zero_dce.cpp:955) to 'activation_and_pack.8' [28]  (4.140 ns)
+
+ <State 6>: 0.000ns
+The critical path consists of the following:
+
+
+============================================================
++ Verbose Summary: Binding
+============================================================
+N/A
+* FSMD analyzer results:
+  - Output states:
+ - Input state : 
+  - Chain level:
+	State 1
+	State 2
+	State 3
+	State 4
+	State 5
+	State 6
+
+
+============================================================
++ Verbose Summary: Datapath Resource usage 
+============================================================
+N/A

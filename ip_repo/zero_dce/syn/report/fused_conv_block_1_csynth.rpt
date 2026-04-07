@@ -1,0 +1,163 @@
+
+
+================================================================
+== Vitis HLS Report for 'fused_conv_block_1'
+================================================================
+* Date:           Tue Feb 24 08:49:51 2026
+
+* Version:        2024.2 (Build 5238294 on Nov  8 2024)
+* Project:        zero_dce_prj
+* Solution:       solution1 (Vivado IP Flow Target)
+* Product family: zynq
+* Target device:  xc7z020-clg400-1
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+----------+----------+------------+
+    |  Clock |  Target  | Estimated| Uncertainty|
+    +--------+----------+----------+------------+
+    |ap_clk  |  10.00 ns|  6.923 ns|     2.70 ns|
+    +--------+----------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+----------+----------+-----+-----+---------+
+    |  Latency (cycles) |  Latency (absolute) |  Interval | Pipeline|
+    |   min   |   max   |    min   |    max   | min | max |   Type  |
+    +---------+---------+----------+----------+-----+-----+---------+
+    |        ?|        ?|         ?|         ?|    ?|    ?|       no|
+    +---------+---------+----------+----------+-----+-----+---------+
+
+    + Detail: 
+        * Instance: 
+        +----------------------------------+------------------------+---------+---------+----------+----------+-----+-----+---------+
+        |                                  |                        |  Latency (cycles) |  Latency (absolute) |  Interval | Pipeline|
+        |             Instance             |         Module         |   min   |   max   |    min   |    max   | min | max |   Type  |
+        +----------------------------------+------------------------+---------+---------+----------+----------+-----+-----+---------+
+        |grp_depthwise_3x3_stream_5_fu_80  |depthwise_3x3_stream_5  |        ?|        ?|         ?|         ?|    ?|    ?|       no|
+        |grp_pointwise_1x1_stream_fu_95    |pointwise_1x1_stream    |        ?|        ?|         ?|         ?|    ?|    ?|       no|
+        |grp_activation_and_pack_fu_107    |activation_and_pack     |        ?|        ?|         ?|         ?|    ?|    ?|       no|
+        +----------------------------------+------------------------+---------+---------+----------+----------+-----+-----+---------+
+
+        * Loop: 
+        N/A
+
+
+
+================================================================
+== Utilization Estimates
+================================================================
+* Summary: 
++-----------------+---------+-----+--------+-------+-----+
+|       Name      | BRAM_18K| DSP |   FF   |  LUT  | URAM|
++-----------------+---------+-----+--------+-------+-----+
+|DSP              |        -|    -|       -|      -|    -|
+|Expression       |        -|    -|       -|      -|    -|
+|FIFO             |        -|    -|     198|    170|    -|
+|Instance         |       19|    3|    2662|   3278|    0|
+|Memory           |        -|    -|       -|      -|    -|
+|Multiplexer      |        -|    -|       0|     82|    -|
+|Register         |        -|    -|      41|      -|    -|
++-----------------+---------+-----+--------+-------+-----+
+|Total            |       19|    3|    2901|   3530|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Available        |      280|  220|  106400|  53200|    0|
++-----------------+---------+-----+--------+-------+-----+
+|Utilization (%)  |        6|    1|       2|      6|    0|
++-----------------+---------+-----+--------+-------+-----+
+
++ Detail: 
+    * Instance: 
+    +----------------------------------+------------------------+---------+----+------+------+-----+
+    |             Instance             |         Module         | BRAM_18K| DSP|  FF  |  LUT | URAM|
+    +----------------------------------+------------------------+---------+----+------+------+-----+
+    |grp_activation_and_pack_fu_107    |activation_and_pack     |        0|   0|   612|   699|    0|
+    |grp_depthwise_3x3_stream_5_fu_80  |depthwise_3x3_stream_5  |       17|   2|  1217|  1499|    0|
+    |grp_pointwise_1x1_stream_fu_95    |pointwise_1x1_stream    |        2|   1|   833|  1080|    0|
+    +----------------------------------+------------------------+---------+----+------+------+-----+
+    |Total                             |                        |       19|   3|  2662|  3278|    0|
+    +----------------------------------+------------------------+---------+----+------+------+-----+
+
+    * DSP: 
+    N/A
+
+    * Memory: 
+    N/A
+
+    * FIFO: 
+    +----------------+---------+----+----+-----+------+-----+---------+
+    |      Name      | BRAM_18K| FF | LUT| URAM| Depth| Bits| Size:D*B|
+    +----------------+---------+----+----+-----+------+-----+---------+
+    |temp_s1_fifo_U  |        0|  99|   0|    -|    32|  256|     8192|
+    |temp_s2_fifo_U  |        0|  99|   0|    -|    32|  256|     8192|
+    +----------------+---------+----+----+-----+------+-----+---------+
+    |Total           |        0| 198|   0|    0|    64|  512|    16384|
+    +----------------+---------+----+----+-----+------+-----+---------+
+
+    * Expression: 
+    N/A
+
+    * Multiplexer: 
+    +---------------+----+-----------+-----+-----------+
+    |      Name     | LUT| Input Size| Bits| Total Bits|
+    +---------------+----+-----------+-----+-----------+
+    |ap_NS_fsm      |  37|          7|    1|          7|
+    |grp_fu_172_ce  |   9|          2|    1|          2|
+    |temp_s1_read   |   9|          2|    1|          2|
+    |temp_s1_write  |   9|          2|    1|          2|
+    |temp_s2_read   |   9|          2|    1|          2|
+    |temp_s2_write  |   9|          2|    1|          2|
+    +---------------+----+-----------+-----+-----------+
+    |Total          |  82|         17|    6|         17|
+    +---------------+----+-----------+-----+-----------+
+
+    * Register: 
+    +-----------------------------------------------+----+----+-----+-----------+
+    |                      Name                     | FF | LUT| Bits| Const Bits|
+    +-----------------------------------------------+----+----+-----+-----------+
+    |ap_CS_fsm                                      |   6|   0|    6|          0|
+    |grp_activation_and_pack_fu_107_ap_start_reg    |   1|   0|    1|          0|
+    |grp_depthwise_3x3_stream_5_fu_80_ap_start_reg  |   1|   0|    1|          0|
+    |grp_pointwise_1x1_stream_fu_95_ap_start_reg    |   1|   0|    1|          0|
+    |npix_reg_167                                   |  32|   0|   32|          0|
+    +-----------------------------------------------+----+----+-----+-----------+
+    |Total                                          |  41|   0|   41|          0|
+    +-----------------------------------------------+----+----+-----+-----------+
+
+
+
+================================================================
+== Interface
+================================================================
+* Summary: 
++--------------------+-----+-----+------------+--------------------+--------------+
+|      RTL Ports     | Dir | Bits|  Protocol  |    Source Object   |    C Type    |
++--------------------+-----+-----+------------+--------------------+--------------+
+|ap_clk              |   in|    1|  ap_ctrl_hs|  fused_conv_block.1|  return value|
+|ap_rst              |   in|    1|  ap_ctrl_hs|  fused_conv_block.1|  return value|
+|ap_start            |   in|    1|  ap_ctrl_hs|  fused_conv_block.1|  return value|
+|ap_done             |  out|    1|  ap_ctrl_hs|  fused_conv_block.1|  return value|
+|ap_idle             |  out|    1|  ap_ctrl_hs|  fused_conv_block.1|  return value|
+|ap_ready            |  out|    1|  ap_ctrl_hs|  fused_conv_block.1|  return value|
+|grp_fu_448_p_din0   |  out|   31|  ap_ctrl_hs|  fused_conv_block.1|  return value|
+|grp_fu_448_p_din1   |  out|   31|  ap_ctrl_hs|  fused_conv_block.1|  return value|
+|grp_fu_448_p_dout0  |   in|   32|  ap_ctrl_hs|  fused_conv_block.1|  return value|
+|grp_fu_448_p_ce     |  out|    1|  ap_ctrl_hs|  fused_conv_block.1|  return value|
+|grp_fu_829_p_din0   |  out|   31|  ap_ctrl_hs|  fused_conv_block.1|  return value|
+|grp_fu_829_p_din1   |  out|   31|  ap_ctrl_hs|  fused_conv_block.1|  return value|
+|grp_fu_829_p_dout0  |   in|   32|  ap_ctrl_hs|  fused_conv_block.1|  return value|
+|grp_fu_829_p_ce     |  out|    1|  ap_ctrl_hs|  fused_conv_block.1|  return value|
+|s_add7_dout         |   in|  256|     ap_fifo|              s_add7|       pointer|
+|s_add7_empty_n      |   in|    1|     ap_fifo|              s_add7|       pointer|
+|s_add7_read         |  out|    1|     ap_fifo|              s_add7|       pointer|
+|s_curve_pw_din      |  out|  256|     ap_fifo|          s_curve_pw|       pointer|
+|s_curve_pw_full_n   |   in|    1|     ap_fifo|          s_curve_pw|       pointer|
+|s_curve_pw_write    |  out|    1|     ap_fifo|          s_curve_pw|       pointer|
+|height              |   in|   31|     ap_none|              height|        scalar|
+|width               |   in|   31|     ap_none|               width|        scalar|
++--------------------+-----+-----+------------+--------------------+--------------+
+

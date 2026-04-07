@@ -1,0 +1,151 @@
+
+
+================================================================
+== Vitis HLS Report for 'process_network_stream_Block_entry_proc'
+================================================================
+* Date:           Tue Feb 24 18:22:48 2026
+
+* Version:        2024.2 (Build 5238294 on Nov  8 2024)
+* Project:        zero_dce_prj
+* Solution:       solution1 (Vivado IP Flow Target)
+* Product family: zynq
+* Target device:  xc7z020-clg400-1
+
+
+================================================================
+== Performance Estimates
+================================================================
++ Timing: 
+    * Summary: 
+    +--------+---------+----------+------------+
+    |  Clock |  Target | Estimated| Uncertainty|
+    +--------+---------+----------+------------+
+    |ap_clk  |  7.50 ns|  3.950 ns|     2.03 ns|
+    +--------+---------+----------+------------+
+
++ Latency: 
+    * Summary: 
+    +---------+---------+-----------+-----------+-----+-----+---------+
+    |  Latency (cycles) |   Latency (absolute)  |  Interval | Pipeline|
+    |   min   |   max   |    min    |    max    | min | max |   Type  |
+    +---------+---------+-----------+-----------+-----+-----+---------+
+    |        4|        4|  30.000 ns|  30.000 ns|    4|    4|       no|
+    +---------+---------+-----------+-----------+-----+-----+---------+
+
+    + Detail: 
+        * Instance: 
+        N/A
+
+        * Loop: 
+        N/A
+
+============================================================
++ Verbose Summary: Synthesis Manager
+============================================================
+InlineROM: 1
+ExposeGlobal: 0
+============================================================
++ Verbose Summary: CDFG Model
+============================================================
+IsTopModel: 0
+ResetActiveHigh: 1
+IsCombinational: 2
+IsDatapathOnly: 0
+HasWiredReturn: 1
+HasMFsm: 0
+HasVarLatency: 1
+IsPipeline: 0
+IsRtlPipelined: 0
+IsInstanceOverlapped: 0
+IsDontTouch: 0
+HasImplIP: 0
+IsGatedGlobalClock: 0
+
+
+============================================================
++ Verbose Summary: Schedule
+============================================================
+* Number of FSM states : 5
+* Pipeline : 0
+* Dataflow Pipeline: 0
+
+* FSM state transitions: 
+1 --> 2 
+2 --> 3 
+3 --> 4 
+4 --> 5 
+5 --> 
+
+* FSM state operations: 
+
+State 1 <SV = 0> <Delay = 3.95>
+ST_1 : Operation 6 [1/1] (0.00ns)   --->   "%low_width_read = read i31 @_ssdm_op_Read.ap_auto.i31, i31 %low_width"   --->   Operation 6 'read' 'low_width_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 7 [1/1] (0.00ns)   --->   "%low_height_read = read i31 @_ssdm_op_Read.ap_auto.i31, i31 %low_height"   --->   Operation 7 'read' 'low_height_read' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 8 [1/1] ( I:2.73ns O:2.73ns )   --->   "%write_ln0 = write void @_ssdm_op_Write.ap_fifo.i31P0A, i31 %low_width_c28, i31 %low_width_read"   --->   Operation 8 'write' 'write_ln0' <Predicate = true> <Delay = 2.73> <CoreInst = "FIFO_SRL">   --->   Core 80 'FIFO_SRL' <Latency = 0> <II = 1> <Delay = 3.63> <Storage> <Opcode : 'read' 'write' 'nbread' 'nbwrite'> <Ports = 0> <Width = 31> <Depth = 3> <FIFO>
+ST_1 : Operation 9 [1/1] ( I:2.73ns O:2.73ns )   --->   "%write_ln72 = write void @_ssdm_op_Write.ap_fifo.i31P0A, i31 %low_height_c15, i31 %low_height_read" [code/zero_dce.cpp:72]   --->   Operation 9 'write' 'write_ln72' <Predicate = true> <Delay = 2.73> <CoreInst = "FIFO_SRL">   --->   Core 80 'FIFO_SRL' <Latency = 0> <II = 1> <Delay = 3.63> <Storage> <Opcode : 'read' 'write' 'nbread' 'nbwrite'> <Ports = 0> <Width = 31> <Depth = 3> <FIFO>
+ST_1 : Operation 10 [1/1] (0.00ns)   --->   "%zext_ln72 = zext i31 %low_width_read" [code/zero_dce.cpp:72]   --->   Operation 10 'zext' 'zext_ln72' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 11 [1/1] (0.00ns)   --->   "%zext_ln72_1 = zext i31 %low_height_read" [code/zero_dce.cpp:72]   --->   Operation 11 'zext' 'zext_ln72_1' <Predicate = true> <Delay = 0.00>
+ST_1 : Operation 12 [5/5] (3.95ns)   --->   "%mul_ln72 = mul i32 %zext_ln72, i32 %zext_ln72_1" [code/zero_dce.cpp:72]   --->   Operation 12 'mul' 'mul_ln72' <Predicate = true> <Delay = 3.95> <CoreInst = "Multiplier">   --->   Core 3 'Multiplier' <Latency = 4> <II = 1> <Delay = 3.95> <FuncUnit> <Opcode : 'mul'> <InPorts = 2> <OutPorts = 1>
+
+State 2 <SV = 1> <Delay = 3.95>
+ST_2 : Operation 13 [4/5] (3.95ns)   --->   "%mul_ln72 = mul i32 %zext_ln72, i32 %zext_ln72_1" [code/zero_dce.cpp:72]   --->   Operation 13 'mul' 'mul_ln72' <Predicate = true> <Delay = 3.95> <CoreInst = "Multiplier">   --->   Core 3 'Multiplier' <Latency = 4> <II = 1> <Delay = 3.95> <FuncUnit> <Opcode : 'mul'> <InPorts = 2> <OutPorts = 1>
+
+State 3 <SV = 2> <Delay = 3.95>
+ST_3 : Operation 14 [3/5] (3.95ns)   --->   "%mul_ln72 = mul i32 %zext_ln72, i32 %zext_ln72_1" [code/zero_dce.cpp:72]   --->   Operation 14 'mul' 'mul_ln72' <Predicate = true> <Delay = 3.95> <CoreInst = "Multiplier">   --->   Core 3 'Multiplier' <Latency = 4> <II = 1> <Delay = 3.95> <FuncUnit> <Opcode : 'mul'> <InPorts = 2> <OutPorts = 1>
+
+State 4 <SV = 3> <Delay = 3.95>
+ST_4 : Operation 15 [2/5] (3.95ns)   --->   "%mul_ln72 = mul i32 %zext_ln72, i32 %zext_ln72_1" [code/zero_dce.cpp:72]   --->   Operation 15 'mul' 'mul_ln72' <Predicate = true> <Delay = 3.95> <CoreInst = "Multiplier">   --->   Core 3 'Multiplier' <Latency = 4> <II = 1> <Delay = 3.95> <FuncUnit> <Opcode : 'mul'> <InPorts = 2> <OutPorts = 1>
+
+State 5 <SV = 4> <Delay = 3.95>
+ST_5 : Operation 16 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i31 %low_width_c28, void @ap_fifo_str, i32 0, i32 0, void @p_str, i32 0, i32 0, void @p_str, void @p_str, void @p_str, i32 2, i32 2, i32 16, i32 16, void @p_str, void @ScalarProp_str, i32 4294967295, i32 0, i32 0"   --->   Operation 16 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_5 : Operation 17 [1/1] (0.00ns)   --->   "%specinterface_ln0 = specinterface void @_ssdm_op_SpecInterface, i31 %low_height_c15, void @ap_fifo_str, i32 0, i32 0, void @p_str, i32 0, i32 0, void @p_str, void @p_str, void @p_str, i32 2, i32 2, i32 16, i32 16, void @p_str, void @ScalarProp_str, i32 4294967295, i32 0, i32 0"   --->   Operation 17 'specinterface' 'specinterface_ln0' <Predicate = true> <Delay = 0.00>
+ST_5 : Operation 18 [1/5] (3.95ns)   --->   "%mul_ln72 = mul i32 %zext_ln72, i32 %zext_ln72_1" [code/zero_dce.cpp:72]   --->   Operation 18 'mul' 'mul_ln72' <Predicate = true> <Delay = 3.95> <CoreInst = "Multiplier">   --->   Core 3 'Multiplier' <Latency = 4> <II = 1> <Delay = 3.95> <FuncUnit> <Opcode : 'mul'> <InPorts = 2> <OutPorts = 1>
+ST_5 : Operation 19 [1/1] (0.00ns)   --->   "%ret_ln72 = ret i32 %mul_ln72" [code/zero_dce.cpp:72]   --->   Operation 19 'ret' 'ret_ln72' <Predicate = true> <Delay = 0.00>
+
+
+============================================================
++ Verbose Summary: Timing violations
+============================================================
+Target clock period: 7.500ns, clock uncertainty: 2.025ns.
+
+ <State 1>: 3.950ns
+The critical path consists of the following:
+	wire read operation ('low_width_read') on port 'low_width' [6]  (0.000 ns)
+	'mul' operation 32 bit ('mul_ln72', code/zero_dce.cpp:72) [13]  (3.950 ns)
+
+ <State 2>: 3.950ns
+The critical path consists of the following:
+	'mul' operation 32 bit ('mul_ln72', code/zero_dce.cpp:72) [13]  (3.950 ns)
+
+ <State 3>: 3.950ns
+The critical path consists of the following:
+	'mul' operation 32 bit ('mul_ln72', code/zero_dce.cpp:72) [13]  (3.950 ns)
+
+ <State 4>: 3.950ns
+The critical path consists of the following:
+	'mul' operation 32 bit ('mul_ln72', code/zero_dce.cpp:72) [13]  (3.950 ns)
+
+ <State 5>: 3.950ns
+The critical path consists of the following:
+	'mul' operation 32 bit ('mul_ln72', code/zero_dce.cpp:72) [13]  (3.950 ns)
+
+
+============================================================
++ Verbose Summary: Binding
+============================================================
+N/A
+* FSMD analyzer results:
+  - Output states:
+ - Input state : 
+  - Chain level:
+	State 1
+	State 2
+	State 3
+	State 4
+	State 5
+
+
+============================================================
++ Verbose Summary: Datapath Resource usage 
+============================================================
+N/A
